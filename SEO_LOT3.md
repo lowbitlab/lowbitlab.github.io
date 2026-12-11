@@ -23,7 +23,7 @@ Remarques sur les suggestions :
 
 | Page | Produit(s) | Prix retenu | Gratuit cité |
 |------|-----------|-------------|--------------|
-| 21 | Les 9 packs Honeyfield (tableau) + Honeyfield Complete | voir tableau des prix | Free Cozy Farm Pixel Starter, Free Farm Animals Sample, Free Cozy Nature Sample |
+| 21 | Les 10 packs Honeyfield (tableau) + Honeyfield Complete | voir tableau des prix | Free Cozy Farm Pixel Starter, Free Farm Animals Sample, Free Cozy Nature Sample |
 | 22 | Cozy Nature Tileset 16x16 (Honeyfield Core Nature) | 4.99 USD | Free Cozy Farm Pixel Starter |
 | 23 | Honeyfield Farm Animals | 4.99 USD | Free Farm Animals Sample |
 
@@ -44,19 +44,21 @@ Tous les packs payants affichaient ce jour-là « On Sale! 1% Off ». Le prix re
 | Honeyfield Fields & Crops | https://lowbitlab-pixelart.itch.io/honeyfield-fields-crops | 7.99 | 7.91 |
 | Cozy Market & Festivals 16x16 | https://lowbitlab-pixelart.itch.io/honeyfield-market-festivals | 7.99 | 7.91 |
 | Honeyfield Cozy Farm Audio | https://lowbitlab-pixelart.itch.io/honeyfield-cozy-farm-audio | 7.99 | 7.91 |
-| Honeyfield Complete (bundle) | https://itch.io/s/231199/honeyfield-complete-every-cozy-pixel-pack | 19.99 (« Regularly $56.91 », « Save 64% ») | — |
+| Cozy Winter Festival 16x16 (ajouté le 12 déc. 2026, voir note 4) | https://lowbitlab-pixelart.itch.io/honeyfield-cozy-winter-festival | 5.99 | 5.93 |
+| Honeyfield Complete (bundle) | https://itch.io/s/231199/honeyfield-complete-every-cozy-pixel-pack | 19.99 (« for 10 games », « 19.99 USD instead of 62.90 USD bought one by one », « Save 68% » ; relu le 12 déc. 2026) | — |
 | Free Cozy Farm Pixel Starter | https://lowbitlab-pixelart.itch.io/free-cozy-farm-pixel-starter-honeyfield | Name your own price (0) | — |
 | Free Farm Animals Sample | https://lowbitlab-pixelart.itch.io/free-farm-animals-sample-honeyfield | Name your own price (0) | — |
 | Free Cozy Nature Sample | https://lowbitlab-pixelart.itch.io/free-cozy-nature-sample-honeyfield | Name your own price (0) | — |
 | Free Market & Festival Sample (lu, non cité) | https://lowbitlab-pixelart.itch.io/free-market-festival-sample-honeyfield | Name your own price (0) | — |
 | Honeyfield Farm Walk (démo, lue, non citée) | https://lowbitlab-pixelart.itch.io/honeyfield-farm-walk | gratuit | — |
 
-Somme des 9 prix normaux : 56.91 USD, identique au « Regularly $56.91 » de la page bundle.
+Somme des 10 prix normaux : 62.90 USD (56.91 + 5.99), identique au total de la page bundle relue le 12 déc. 2026. Le 11 déc., le bundle comptait 9 packs pour 56.91 USD (Save 64%).
 
 ## Licences lues (texte exact des pages)
 
 - Core Nature, Farm Buildings, Rural Houses, Cozy Interiors, Farm Animals, Farm Tools & Artisan Machines, Market & Festivals : "Use it in commercial and non-commercial games, royalty free, no credit required. Do not resell or redistribute the raw files."
 - Fields & Crops : "Use it in commercial and non-commercial games, royalty free. Do not resell or redistribute the raw files." (pas de "no credit required" ; la page 21 le dit.)
+- Cozy Winter Festival : "Licence: use in commercial and non-commercial games; no resale or redistribution of the raw files." (ni "royalty free" ni "no credit required" ; la page 21 le dit.)
 - Cozy Farm Audio : "Licence: use in any commercial or non-commercial project, credit welcome, no resale or redistribution of the files. The source recordings are CC0 (listed in SOURCES.csv)." La page décrit 313 sons "cut from real recordings" ; la page 21 reprend « cut from real recordings ».
 - Free Cozy Farm Pixel Starter : "Free for commercial and non-commercial games and apps, royalty free, no credit required. Please do not resell or redistribute the raw files."
 - Free Farm Animals Sample : "You may use the sample in commercial and non-commercial games. Do not resell or redistribute the raw files."
@@ -102,3 +104,4 @@ Somme des 9 prix normaux : 56.91 USD, identique au « Regularly $56.91 » de la 
 1. Les soldes de 1 % sur tous les packs Honeyfield : si un prix normal change, mettre à jour le tableau de la page 21, la page 22, la page 23 et leurs JSON-LD.
 2. La page Free Farm Animals Sample affiche sur une image « 23 animations, 90 frames, 7 sprites » ; non repris.
 3. Le footer des 3 nouvelles pages cite les deux boutiques (Honeyfield pixel art et PS1) ; celui des pages des lots 1 et 2 n'a pas changé.
+4. Correction du 12 déc. 2026 (00:55 SGT) : Honeyfield Complete contient désormais 10 packs avec Cozy Winter Festival 16x16 (99 sprites, 46 animations, grille 16x16 ; prix normal 5.99, 5.93 avec la remise de 1 %). Page et bundle relus ce jour-là ; page 21 (tableau, « all ten », 62.90, phrase licences) et description JSON-LD du bundle mises à jour. Il a son propre échantillon gratuit (honeyfield-cozy-winter-festival-free-sample), non cité.
