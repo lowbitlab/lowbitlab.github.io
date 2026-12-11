@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Pixel art farm animals: sizes, frames and sprite sheets at 16x16</title>
+<meta name="description" content="How to make pixel art farm animals that read at 16x16: canvas sizes, four directions, frame counts and timing for walk, idle, eat and sleep, and importing sprite sheets in Godot 4 and Unity.">
+<link rel="canonical" href="https://lowbitlab.github.io/pixel-art-farm-animals/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="Pixel art farm animals: sizes, frames and sprite sheets at 16x16">
+<meta property="og:description" content="How to make pixel art farm animals that read at 16x16: canvas sizes, four directions, frame counts and timing for walk, idle, eat and sleep, and importing sprite sheets in Godot 4 and Unity.">
+<meta property="og:url" content="https://lowbitlab.github.io/pixel-art-farm-animals/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTQ4NDcyMy8zMzA3MTUzNi5wbmc=/original/gS6%2F68.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Pixel art farm animals: sizes, directions and frame counts",
+ "description": "How to make pixel art farm animals that read at 16x16: canvas sizes, four directions, frame counts and timing for walk, idle, eat and sleep, and importing sprite sheets in Godot 4 and Unity.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTQ4NDcyMy8zMzA3MTUzNi5wbmc=/original/gS6%2F68.png",
+ "url": "https://lowbitlab.github.io/pixel-art-farm-animals/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/pixel-art-farm-animals/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Pick the canvas size",
+   "text": "16 x 16 for hens, ducks, rabbits, cats, dogs and young animals; 32 x 32 for cows, horses, pigs, sheep and goats, at the same pixel scale."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Draw four directions",
+   "text": "Down, up, left and right; mirror left for right and repaint the light."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Set frame counts and timing",
+   "text": "Walk 4 frames at 200 ms, idle 4 at 250 ms, eat 4 at 125 ms, sleep 2 at 1 s."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Animate the basics",
+   "text": "Drop the body one pixel on contact frames, keep the feet planted, animate the silhouette, give idle a small loop and anchor at the feet."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Lay out the sprite sheet",
+   "text": "One sheet per animal, one row per animation, the same canvas for every frame, alpha 0 or 255."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Import in Godot 4",
+   "text": "Add frames from a sprite sheet to a SpriteFrames resource on an AnimatedSprite2D, with nearest filtering."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "name": "Import in Unity",
+   "text": "Sprite Mode Multiple, Filter Mode Point, Compression None, slice by cell size and build one clip per row."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Honeyfield Farm Animals",
+ "description": "22 animated pixel art farm animals at 16x16 and 32x32: idle, walk and eat in four directions and sleep, 271 animations and 1,046 frames, Godot 4 SpriteFrames and Unity sliced sheets.",
+ "image": "https://img.itch.zone/aW1nLzMzMzk0ODczLnBuZw==/original/IARwP%2F.png",
+ "url": "https://lowbitlab-pixelart.itch.io/honeyfield-farm-animals",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-pixelart.itch.io/honeyfield-farm-animals",
+  "price": "4.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Free Farm Animals Sample 16x16 (Honeyfield)",
+ "description": "Free sample of Honeyfield Farm Animals: the white hen with idle, walk and peck in four directions, sleep and laying, the chick, eggs, a nest box and a heart bubble.",
+ "image": "https://img.itch.zone/aW1nLzMzMzkzNzY2LnBuZw==/original/DtdcLJ.png",
+ "url": "https://lowbitlab-pixelart.itch.io/free-farm-animals-sample-honeyfield",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-pixelart.itch.io/free-farm-animals-sample-honeyfield",
+  "price": "0",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>Pixel art farm animals: sizes, directions and frame counts</h1>
+<p class="answer">Pixel art farm animals read well with small animals on a 16 x 16 canvas and large ones such as cows and horses on 32 x 32, drawn in four directions with four-frame walk, idle and eat loops and a two-frame sleep. Draw one sprite sheet per animal with one row per animation, then import it with nearest or Point filtering into an AnimatedSprite2D in Godot 4 or as sliced sprites in Unity.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<p>The numbers on this page are the ones we use in our own farm animal sprites, so you can check them against the images. For tile sizes and engine settings in general, see our <a href="../16x16-vs-32x32-tileset/">16x16 vs 32x32 tileset guide</a>.</p>
+
+<section id="size">
+<h2>What size each animal should be</h2>
+<p>On a 16 px grid, an animal's size is decided by how it should read next to the player and a door, not by the tile. A door is usually 16 x 32 px and a top-down character 16 x 32 or a little less, so:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Animal</th><th>Canvas</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Hen, chick, duck, rabbit, cat</td><td>16 x 16</td><td>Smaller than a character's legs; they fit inside one tile and pass through gaps</td></tr>
+<tr><td>Dog</td><td>16 x 16</td><td>Follows the player without hiding it</td></tr>
+<tr><td>Calf, lamb, piglet, kid</td><td>16 x 16</td><td>Half the adult, so mother and young read as a pair</td></tr>
+<tr><td>Cow, horse, pig, sheep, goat</td><td>32 x 32</td><td>Wider than the player; two tiles long seen from the side</td></tr>
+</tbody>
+</table>
+</div>
+<p>The art pixel stays the same size for every canvas. Never draw a cow at 32 x 32 and shrink it into 16 x 16: it loses its outline and stops matching the hens beside it.</p>
+</section>
+
+<section id="directions">
+<h2>Directions: four is enough</h2>
+<p>Top-down farm games move animals on a grid or close to it, so four directions (down, up, left, right) cover every move. Eight directions double the drawing and are hard to read at 16 x 16, where a diagonal and a side view differ by two or three pixels.</p>
+<p>You can save a quarter of the work by drawing left and mirroring it for right. Mirroring also flips the light, though: if the light comes from the top left, a mirrored sprite is lit from the top right. Repaint the highlights and shadows on the mirrored copy so the whole farm shares one light.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTQ4NTE0NS8zMzQwNjUzNC5wbmc=/original/w4wqM6.png" width="1280" height="720" alt="A white pixel art hen at 16 by 16 shown in three rows, idle, walk and peck, each facing down, up, left and right, enlarged on a cream background">
+<figcaption>One animal, three animations, four directions each.</figcaption>
+</figure>
+
+<section id="frames">
+<h2>Frame counts and timing that read well at 16 x 16</h2>
+<p>Small sprites need few frames. More frames at 16 x 16 mostly move the same pixels back and forth and blur the motion. These are the counts and speeds we use:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Animation</th><th>Frames</th><th>Time per frame</th><th>Frames per second</th></tr></thead>
+<tbody>
+<tr><td>Walk</td><td>4</td><td>200 ms</td><td>5</td></tr>
+<tr><td>Idle</td><td>4</td><td>250 ms</td><td>4</td></tr>
+<tr><td>Eat or peck</td><td>4</td><td>125 ms</td><td>8</td></tr>
+<tr><td>Sleep</td><td>2</td><td>1 s</td><td>1</td></tr>
+</tbody>
+</table>
+</div>
+<p>With 13 animations per adult (idle, walk and eat in four directions, plus sleep), a full set is 50 frames for one animal. A single special loop, such as a hen laying an egg or a dog wagging its tail, adds more personality than extra walk frames.</p>
+</section>
+
+<section id="basics">
+<h2>Animation basics for small animals</h2>
+<ol>
+<li>Mark the contact frames. In a four-frame walk, two frames show the feet striking the ground; drop the body one pixel on those two and the animal looks like it has weight.</li>
+<li>Keep the feet planted. Move the sprite in the game by a fixed number of pixels per frame that matches the stride, otherwise the animal slides. Store that step with the sheet so code and art agree.</li>
+<li>Animate the silhouette first. At 16 x 16 the outline is most of what the player sees: a head that dips, a tail that lifts, ears that turn.</li>
+<li>Give idle a tiny loop: a blink, a head turn, a breath of one pixel. A frozen animal reads as an object.</li>
+<li>Set the anchor at the feet, in the same place on every frame, so the animal sorts correctly in front of and behind fences and buildings.</li>
+<li>Keep one or two colours for a soft shadow under the body, drawn separately or as a shared shadow sprite, so it stays on the ground when the animal jumps or hops.</li>
+</ol>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTQ4NDcyMy8zMzA3MTUzNi5wbmc=/original/gS6%2F68.png" width="1700" height="422" alt="Pixel art walk cycles of four frames for farm animals: white, brown and black hens, a duck, white and brown rabbits, a dog, ginger and grey cats, spotted and brown cows, a goat, a sheep with and without wool, a pig and a horse">
+<figcaption>Four-frame walk cycles, the body one pixel lower on the contact frames.</figcaption>
+</figure>
+
+<section id="sheet">
+<h2>Laying out and importing the sprite sheet</h2>
+<p>Use one sheet per animal, one row per animation, with every frame on the same canvas size: a row for idle down, a row for idle up, and so on. Keep alpha at 0 or 255 only; half-transparent edge pixels turn into a grey fringe when the sprite is scaled.</p>
+<p>In Godot 4, add an AnimatedSprite2D, create a new SpriteFrames resource in its Sprite Frames property, and in the SpriteFrames panel choose "Add frames from a Sprite Sheet". Set the number of horizontal and vertical images, select the frames of one row, and repeat for each animation. Set the speed of each animation in frames per second from the table above, and make sure the project's default texture filter is Nearest. The steps are in the <a href="https://docs.godotengine.org/en/stable/tutorials/2d/2d_sprite_animation.html" rel="noopener">Godot 2D sprite animation tutorial</a>.</p>
+<p>In Unity, import the sheet as a Sprite with Sprite Mode Multiple, Filter Mode Point, Compression None and the same Pixels Per Unit as your tiles, then use Slice, Grid By Cell Size in the Sprite Editor with a cell of 16 x 16 or 32 x 32. Put the pivot at the bottom centre, then build one animation clip per row and space the frames to match the timing.</p>
+</section>
+
+<section id="pack">
+<h2>Farm animals ready to use</h2>
+<p>The images on this page are from our <a href="https://lowbitlab-pixelart.itch.io/honeyfield-farm-animals" rel="noopener">Honeyfield Farm Animals</a> pack (normal price 4.99 USD on itch.io when checked on 11 Dec 2026): 22 animals, 16 adults of 11 kinds and 6 young, with 271 animations and 1,046 frames, 12 animal goods as icons and drops, barn and coop pieces and interior tiles. Each animal comes as a sheet with anchors, shadows and timing in JSON, a Godot 4 SpriteFrames resource for an AnimatedSprite2D, and Unity sliced sheets with pivots, Point filter and 16 pixels per unit. Its page's licence: use in commercial and non-commercial games, royalty free, no credit required, do not resell or redistribute the raw files.</p>
+<p>The <a href="https://lowbitlab-pixelart.itch.io/free-farm-animals-sample-honeyfield" rel="noopener">Free Farm Animals Sample</a> has the white hen complete (idle, walk and peck in four directions, sleep and laying an egg), the chick, eggs, a nest box and a heart bubble, in the same file layout. Its page says you may use it in commercial and non-commercial games, and not resell or redistribute the raw files. The other parts of a farm are covered in our <a href="../cozy-farm-pixel-art/">cozy farm pixel art guide</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../cozy-farm-pixel-art/">Cozy farm pixel art assets: what a cozy game needs</a></li>
+<li><a href="../16x16-vs-32x32-tileset/">16x16 vs 32x32 tilesets for top-down pixel art games</a></li>
+<li><a href="../stardew-style-tileset/">Stardew Valley style tilesets: 16x16 top-down tiles and cozy game assets</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets and Honeyfield cozy pixel art for indie games. <a href="https://lowbitlab-pixelart.itch.io/" rel="noopener">Honeyfield pixel art packs</a>. <a href="https://lowbitlab.itch.io/" rel="noopener">PS1-style packs</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
