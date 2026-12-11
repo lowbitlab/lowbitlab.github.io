@@ -25,11 +25,19 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [How to make a PS1 style game](https://lowbitlab.github.io/make-a-ps1-game/): resolution, texture size, polygon budget, nearest filtering, vertex snapping, affine warping, light, fog and sound.
 - [How to make PS1 style graphics in Godot 4](https://lowbitlab.github.io/godot-ps1-graphics/): project settings and a spatial shader with vertex snapping and affine textures.
 - [How to make PS1 graphics in Unity](https://lowbitlab.github.io/unity-ps1-graphics/): texture import settings, a low-resolution render texture and a URP shader.
+- [How to make PS1 style graphics in Blender](https://lowbitlab.github.io/blender-ps1-style/): polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, low-resolution renders and GLB export.
+- [PS1 texture size and PSX style textures](https://lowbitlab.github.io/ps1-textures/): the 256 x 256 limit, 4-bit and 8-bit palettes, 1 MB of VRAM, memory cost per size, and how to make PSX textures today.
+- [PS2 style graphics in Godot, Unity and Blender](https://lowbitlab.github.io/ps2-style-graphics/): what changes from PS1 (filtering, texture size, polygons, fog, bloom) and the settings in each tool.
+- [VHS effect and CRT shader](https://lowbitlab.github.io/vhs-crt-effect/): the layers of a tape and CRT look, a Godot 4 shader, Unity URP Full Screen Pass steps and a DaVinci Resolve method.
 - [PSX horror assets: what you need for a first horror game](https://lowbitlab.github.io/ps1-horror-asset-list/): a checklist of models, sounds and UI with free options.
 - [How to make a horror game in Godot or Unity, step by step](https://lowbitlab.github.io/make-a-horror-game/): scope, controller, flashlight, keys and doors, enemy, sound and playtesting.
+- [Puppet Combo style and the Haunted PS1 Demo Discs](https://lowbitlab.github.io/puppet-combo-style/): the ingredients of VHS-era PS1 slasher horror, how to make an original game in that spirit, and the Demo Disc editions.
+- [Backrooms game assets and liminal space 3D models](https://lowbitlab.github.io/backrooms-liminal-assets/): the modules a Backrooms level needs and how to build Level 0 on a grid.
+- [PS2 style horror games and the assets to make one](https://lowbitlab.github.io/ps2-style-horror/): what defines the look, step-by-step method and an asset checklist.
 - [Horror sound effects you can use in a commercial game](https://lowbitlab.github.io/horror-sound-effects-license/): CC0, CC BY, NC and royalty-free licences for sounds.
 - [Footstep sounds per surface in Godot, Unity and UE5](https://lowbitlab.github.io/footstep-sounds/): surface detection and random takes, with code.
 - [Free CC0 low-poly 3D models for commercial games](https://lowbitlab.github.io/free-cc0-low-poly-models/): Kenney, Quaternius, KayKit, Poly Haven and others, with their stated licences.
+- [Stardew Valley style tilesets: 16x16 top-down tiles](https://lowbitlab.github.io/stardew-style-tileset/): 16 x 16 tiles, 16x16 vs 32x32 with numbers, pixel-art engine settings and a cozy game asset list.
 - [Can I use this asset in a commercial game?](https://lowbitlab.github.io/asset-licenses/): CC0, CC BY, CC BY-SA, CC BY-NC and royalty-free explained.
 - [How to make money from indie games](https://lowbitlab.github.io/make-money-indie-games/): realistic income options with public sources.
 - [Selling game assets on itch.io: the steps that matter](https://lowbitlab.github.io/sell-game-assets-itch/): files, page, cover size, description, price, free samples and bundles.

@@ -1,0 +1,194 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS2 style graphics in Godot, Unity and Blender: what changes from PS1</title>
+<meta name="description" content="PS2 style graphics step by step in Godot 4, Unity and Blender: more polygons than PS1, 256 to 512 px textures, bilinear filtering, per-vertex light, fog and bloom, with the hardware facts behind each choice.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps2-style-graphics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS2 style graphics in Godot, Unity and Blender: what changes from PS1">
+<meta property="og:description" content="PS2 style graphics step by step in Godot 4, Unity and Blender: more polygons than PS1, 256 to 512 px textures, bilinear filtering, per-vertex light, fog and bloom, with the hardware facts behind each choice.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps2-style-graphics/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk2MS5wbmc=/original/rs6voB.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make PS2 style graphics in Godot, Unity and Blender",
+ "description": "PS2 style graphics step by step in Godot 4, Unity and Blender: more polygons than PS1, 256 to 512 px textures, bilinear filtering, per-vertex light, fog and bloom, with the hardware facts behind each choice.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk2MS5wbmc=/original/rs6voB.png",
+ "url": "https://lowbitlab.github.io/ps2-style-graphics/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Raise the budgets",
+   "text": "A few hundred to a few thousand triangles per object, textures of 256 to 512 px."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Filter textures",
+   "text": "Use bilinear or trilinear filtering with mipmaps instead of nearest."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Light per vertex",
+   "text": "Use per-vertex shading in Godot or per-vertex additional lights in Unity URP."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Lower the 3D resolution",
+   "text": "Render the 3D at about 0.4 to 0.5 scale with bilinear upscaling."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Add fog and bloom",
+   "text": "Enable fog and a light glow or bloom, and add film grain."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Remove modern extras",
+   "text": "Turn off real-time soft shadows, ambient occlusion, reflections and depth of field."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PS2 Horror Apartment",
+ "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+ "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+ "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+  "price": "7.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make PS2 style graphics in Godot, Unity and Blender</h1>
+<p class="answer">PS2 style graphics keep low-poly shapes but use what the PS2 could do and the PS1 could not: a few hundred to a few thousand triangles per object, 256 to 512 px textures with bilinear filtering and mipmaps, steady perspective-correct textures, light per vertex, fog and a soft bloom. In practice you render the 3D at a reduced resolution with smooth upscaling, light the scene with few lamps and turn off modern extras such as real-time soft shadows and ambient occlusion.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk2MS5wbmc=/original/rs6voB.png" width="1280" height="720" alt="Split view of a dim 1990s living room: on the left the final render with floral wallpaper, a floor lamp and a small CRT television; on the right the same camera as a green wireframe with large triangles on the walls and table and denser lines only on the curtains and radiator">
+<figcaption>PS2-style detail comes from textures and light more than from polygons: the wireframe on the right is still sparse.</figcaption>
+</figure>
+
+<section id="difference">
+<h2>What changes from PS1 to PS2</h2>
+<p>The PS2's Graphics Synthesizer did several things the PS1 could not. According to the <a href="https://en.wikipedia.org/wiki/PlayStation_2_technical_specifications" rel="noopener">PS2 technical specifications</a>, it had 4 MB of embedded video memory, a Z-buffer, perspective-correct texture mapping, bilinear and trilinear filtering with mipmapping, Gouraud shading and fog, and drew in 32-bit colour. The PS1, as documented in the <a href="https://psx-spx.consoledev.net/graphicsprocessingunitgpu/" rel="noopener">psx-spx hardware reference</a>, had 1 MB of video memory, no texture filtering and textures that were not perspective-correct. That list is the recipe for the PS2 look.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>PS1 style</th><th>PS2 style</th></tr></thead>
+<tbody>
+<tr><td>Triangles per object</td><td>Tens to a few hundred</td><td>A few hundred to a few thousand</td></tr>
+<tr><td>Texture size</td><td>64 to 128 px</td><td>256 to 512 px</td></tr>
+<tr><td>Texture filtering</td><td>None (nearest)</td><td>Bilinear or trilinear, with mipmaps</td></tr>
+<tr><td>Texture perspective</td><td>Warps (affine)</td><td>Correct, steady</td></tr>
+<tr><td>Vertices</td><td>Jitter on a coarse grid</td><td>Steady</td></tr>
+<tr><td>Colour</td><td>15-bit, dithered</td><td>32-bit, smooth gradients</td></tr>
+<tr><td>Light</td><td>Per vertex (Gouraud) on few vertices, so blocky</td><td>Per vertex (Gouraud) on more vertices, so smoother</td></tr>
+<tr><td>Screen</td><td>256 x 224 to 640 x 240</td><td>640 x 448 (NTSC) or 640 x 512 (PAL), among other modes</td></tr>
+<tr><td>Atmosphere</td><td>Fog to hide the draw distance</td><td>Fog, glow and bloom as a style</td></tr>
+</tbody>
+</table>
+</div>
+<p>In short: keep the low-poly shapes, but make textures bigger and soft, keep everything steady, light per vertex, and add fog and a gentle bloom. The PS1 rules are in the <a href="../make-a-ps1-game/">PS1 style guide</a> if you want to compare.</p>
+</section>
+
+<section id="godot">
+<h2>PS2 style graphics in Godot 4</h2>
+<ol>
+<li>On every StandardMaterial3D, set Sampling, Filter to Linear Mipmap and Shading Mode to Per-Vertex, which the <a href="https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html" rel="noopener">BaseMaterial3D reference</a> describes as cheaper shading at lower quality.</li>
+<li>Lower the 3D resolution: on the Viewport, keep Scaling 3D Mode on Bilinear and set Scaling 3D Scale to about 0.4. At 1920 x 1080 that renders the 3D at 768 x 432 and scales it up smoothly, while the interface stays sharp.</li>
+<li>In a WorldEnvironment, enable Fog with a low density and a colour close to the scene's darkest light.</li>
+<li>Enable Glow in the same Environment and raise Bloom slightly, so bright lamps and windows bleed into their surroundings.</li>
+<li>Turn off what the PS2 did not have: real-time soft shadows, screen-space ambient occlusion and reflections, depth of field.</li>
+</ol>
+</section>
+
+<section id="unity">
+<h2>PS2 style graphics in Unity</h2>
+<ol>
+<li>In the texture import settings, set Filter Mode to Bilinear or Trilinear, keep mipmaps on, and set Max Size to 256 or 512.</li>
+<li>In the URP Asset, lower Render Scale to about 0.4 to 0.5 and set Upscaling Filter to Bilinear; the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/urp-reference/universalrp-asset" rel="noopener">URP Asset reference</a> describes both.</li>
+<li>In the same asset, set Additional Lights to Per Vertex. The main light stays per pixel, so keep it dim and let point lights do the mood.</li>
+<li>Add fog in the Lighting window, and a Volume with a light Bloom and Film Grain.</li>
+<li>Bake lighting where you can, and turn off real-time shadows for small lights.</li>
+</ol>
+</section>
+
+<section id="blender">
+<h2>PS2 style models in Blender</h2>
+<ol>
+<li>Model with a budget of a few hundred triangles for small props up to a few thousand for large furniture and characters. Use more segments on curves than in PS1 style, but no subdivision.</li>
+<li>Use textures of 256 px for props and 512 px for large surfaces, and keep the Image Texture node on Linear, not Closest. The <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html" rel="noopener">Blender manual</a> lists both.</li>
+<li>Bake ambient occlusion and grime into vertex colours or into the texture: the PS2 look relies on dirt in corners rather than real-time shadows.</li>
+<li>Export as GLB with PNG textures, then set bilinear or trilinear filtering in the engine. The export settings are in the <a href="../blender-ps1-style/">Blender PS1 guide</a>; only the texture filter and budgets change.</li>
+</ol>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4NS5wbmc=/original/NB6OzH.png" width="1280" height="720" alt="Dim 1990s apartment living room lit by a single floor lamp: brown floral wallpaper, a small CRT television on a wooden stand, a radiator, a window with blinds and a round rug, with soft filtered textures and slight grain">
+<figcaption>Soft filtered textures, one warm light and grain: the PS2-era mood in one room.</figcaption>
+</figure>
+
+<section id="next">
+<h2>Reference models to compare budgets</h2>
+<p>The images on this page are from our <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> pack (7.99 USD on itch.io when checked on 11 Dec 2026), which gives concrete numbers for this style: props from 124 to 3,816 triangles, textures mostly 256 px (512 px on large surfaces) with vertex-colour grime and ambient occlusion. A free sample of 6 models in GLB, FBX and OBJ is in its download list if you want to open them in your engine and compare. What to build with this look is covered in <a href="../ps2-style-horror/">PS2 style horror games</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../ps2-style-horror/">PS2 style horror games and the assets to make one</a></li>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

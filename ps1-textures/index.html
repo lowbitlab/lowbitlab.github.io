@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS1 texture size and PSX style textures: 64, 128 or 256 px?</title>
+<meta name="description" content="What texture size the PS1 used (256 x 256 at most, 4-bit or 8-bit palettes, 1 MB of VRAM) and how to make PSX style textures today: size, colours, dithering and nearest filtering.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps1-textures/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS1 texture size and PSX style textures: 64, 128 or 256 px?">
+<meta property="og:description" content="What texture size the PS1 used (256 x 256 at most, 4-bit or 8-bit palettes, 1 MB of VRAM) and how to make PSX style textures today: size, colours, dithering and nearest filtering.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps1-textures/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTIwMzg5Mi8zMTE3NDI2NC5wbmc=/original/zkTRhO.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "PS1 texture size and how to make PSX style textures",
+ "description": "What texture size the PS1 used (256 x 256 at most, 4-bit or 8-bit palettes, 1 MB of VRAM) and how to make PSX style textures today: size, colours, dithering and nearest filtering.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTIwMzg5Mi8zMTE3NDI2NC5wbmc=/original/zkTRhO.png",
+ "url": "https://lowbitlab.github.io/ps1-textures/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/ps1-textures/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PSX Retro Textures",
+ "description": "64 seamless low-resolution PS1-style textures, each as a 128 x 128 master and a 64 x 64 version (PNG), at most 28 colours with light ordered dithering.",
+ "image": "https://img.itch.zone/aW1nLzMzMjYxMDY0LnBuZw==/original/GeoMLO.png",
+ "url": "https://lowbitlab.itch.io/psx-retro-textures",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/psx-retro-textures",
+  "price": "3.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>PS1 texture size and how to make PSX style textures</h1>
+<p class="answer">On the original PlayStation a texture could be at most 256 x 256 pixels, stored with a 16 or 256-colour palette or in 15-bit colour, and every texture had to share 1 MB of video memory with the frame buffer. For a PSX style today, use 64 x 64 to 128 x 128 px textures, limit each one to 16 to 32 colours, add little or no dithering and display them with nearest filtering.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTIwMzg5Mi8zMTE3NDI2NC5wbmc=/original/zkTRhO.png" width="1280" height="720" alt="Contact sheet of 32 small seamless textures with their names: concrete, plaster, red and grey brick, bathroom tiles, red and cream checker, wood planks, corrugated metal, steel grate, asphalt, dirt, gravel, mud, dry grass, wallpaper, carpet, ceiling panels, hazard stripes and mossy stone">
+<figcaption>Low-resolution tiles with a limited palette: the material reads from a few pixels.</figcaption>
+</figure>
+
+<section id="hardware">
+<h2>What texture size the PS1 used</h2>
+<p>The console's graphics chip reads textures from its video memory through texture pages, and the <a href="https://psx-spx.consoledev.net/graphicsprocessingunitgpu/" rel="noopener">psx-spx hardware reference</a> gives 256 x 256 as the maximum size of the texture window. Texture pixels could be stored in three depths: 4-bit and 8-bit, which point into a palette (a CLUT of 16 or 256 colours), or 15-bit direct colour. All of it, the frame buffer included, had to fit in 1 MB of VRAM.</p>
+<p>So there was no single PS1 texture size. There was a hard ceiling of 256 x 256 and a small memory to share, which pushed artists towards small textures with few colours. The table shows what each choice costs; the numbers are simple arithmetic (width x height x bits per pixel).</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Texture</th><th>4-bit, 16 colours</th><th>8-bit, 256 colours</th><th>15-bit direct</th></tr></thead>
+<tbody>
+<tr><td>32 x 32</td><td>0.5 KB</td><td>1 KB</td><td>2 KB</td></tr>
+<tr><td>64 x 64</td><td>2 KB</td><td>4 KB</td><td>8 KB</td></tr>
+<tr><td>128 x 128</td><td>8 KB</td><td>16 KB</td><td>32 KB</td></tr>
+<tr><td>256 x 256</td><td>32 KB</td><td>64 KB</td><td>128 KB</td></tr>
+</tbody>
+</table>
+</div>
+<p>For scale: one 320 x 240 frame at 16 bits per pixel takes 150 KB, and a game that draws into one buffer while showing the other needs two. That leaves about 720 KB of the 1 MB for every texture and palette in view.</p>
+</section>
+
+<section id="size">
+<h2>Which size to use today</h2>
+<p>A modern engine has no such limit, so the size is a style choice. These are the sizes that keep the look:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Use</th><th>Size</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Tiling walls, floors, ground</td><td>64 x 64</td><td>Texels stay visible at 320 x 240 and up close</td></tr>
+<tr><td>Props and furniture</td><td>64 x 64 or a share of a 128 px atlas</td><td>Matches the density of the walls</td></tr>
+<tr><td>Signs, screens, posters</td><td>128 x 128</td><td>Needs a little more detail to stay readable</td></tr>
+<tr><td>Character</td><td>128 x 128 for the whole body</td><td>Faces stay suggestive, which suits horror</td></tr>
+<tr><td>Skybox side</td><td>128 to 256 px</td><td>Large on screen, seen from far away</td></tr>
+</tbody>
+</table>
+</div>
+<p>Keep one texel density across the scene. If a 2 m wall gets 64 px (32 px per metre), a 50 cm box should get about 16 px. A sharp 1024 px texture next to 64 px walls breaks the style faster than any wrong shader.</p>
+</section>
+
+<section id="make">
+<h2>How to make PSX style textures</h2>
+<ol>
+<li>Start from a photo you have the rights to, or paint at four times the final size.</li>
+<li>Make it tile. Use an offset by half the width and height and paint out the seams.</li>
+<li>Scale down to 64 or 128 px. Try nearest neighbour and a smoother method, keep the one that reads better, then sharpen lightly.</li>
+<li>Reduce the colours. 16 to 32 colours per texture is a good target; in GIMP, Image, Mode, Indexed does it in one step.</li>
+<li>Add a light ordered dither, or none. Strong dithering on a small texture turns into noise.</li>
+<li>Save as PNG, never as JPEG: compression smears the few pixels you have.</li>
+<li>In the engine, set the filter to nearest (point) and turn off mipmaps or their smoothing.</li>
+</ol>
+<p>For a quick test on a photo, our free <a href="../ps1ify/">PS1-style filter</a> reduces the resolution and colours in the browser. In Blender, the matching setting is Closest interpolation on the Image Texture node, as shown in the <a href="../blender-ps1-style/">Blender PS1 guide</a>.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTIwMzg5Mi8zMTE3NDI2My5wbmc=/original/ybzpMC.png" width="1280" height="720" alt="Low-poly corridor rendered with 64 pixel textures: cracked pale green tiles on the walls, ceiling panels with fluorescent lights and a black and white checkered floor">
+<figcaption>The same textures in a corridor, with nearest filtering.</figcaption>
+</figure>
+
+<section id="mistakes">
+<h2>Common mistakes</h2>
+<p>Linear filtering on small textures blurs them into mush; the PS1 drew textures without filtering. Mipmaps with trilinear filtering do the same at a distance. Normal maps and roughness maps give a modern sheen the console could not draw, so keep materials flat and put the shading in the colour or in vertex colours. And a texture that is small but full of photo detail still looks modern: the palette reduction is what sells it.</p>
+</section>
+
+<section id="next">
+<h2>Ready-made PSX textures</h2>
+<p>Free options from several creators are in our <a href="../free-ps1-assets/">list of free PS1-style assets</a>, with the licence of each. Our own <a href="https://lowbitlab.itch.io/psx-retro-textures" rel="noopener">PSX Retro Textures</a> pack (3.99 USD on itch.io when checked on 11 Dec 2026) has 64 seamless textures, each as a 128 x 128 master and a 64 x 64 version, with at most 28 colours and light ordered dithering. A free sample of 8 textures in both sizes is in its download list. Its page says the textures are royalty-free for commercial and non-commercial games and projects, credit is appreciated but not required, and they may not be resold or redistributed as-is.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../ps2-style-graphics/">How to make PS2 style graphics in Godot, Unity and Blender</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Stardew Valley style tileset: 16x16 top-down tiles and 16x16 vs 32x32</title>
+<meta name="description" content="Stardew Valley maps use 16 x 16 pixel tiles. What a 16x16 top-down tileset needs, 16x16 vs 32x32 compared with numbers, pixel-art engine settings and a list of cozy game assets.">
+<link rel="canonical" href="https://lowbitlab.github.io/stardew-style-tileset/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="Stardew Valley style tileset: 16x16 top-down tiles and 16x16 vs 32x32">
+<meta property="og:description" content="Stardew Valley maps use 16 x 16 pixel tiles. What a 16x16 top-down tileset needs, 16x16 vs 32x32 compared with numbers, pixel-art engine settings and a list of cozy game assets.">
+<meta property="og:url" content="https://lowbitlab.github.io/stardew-style-tileset/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTM5NDQxMC8zMzExMDY3Ny5wbmc=/original/VqOCEL.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Stardew Valley style tilesets: 16x16 top-down tiles and cozy game assets",
+ "description": "Stardew Valley maps use 16 x 16 pixel tiles. What a 16x16 top-down tileset needs, 16x16 vs 32x32 compared with numbers, pixel-art engine settings and a list of cozy game assets.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTM5NDQxMC8zMzExMDY3Ny5wbmc=/original/VqOCEL.png",
+ "url": "https://lowbitlab.github.io/stardew-style-tileset/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/stardew-style-tileset/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Cozy Nature Tileset 16x16 (Honeyfield Core Nature)",
+ "description": "16 x 16 top-down pixel art nature tileset in four seasons: trees, 47-tile blob terrain sets, plants and animals, 778 sprites and 369 animations, Godot 4, Unity and Tiled files.",
+ "image": "https://img.itch.zone/aW1nLzMzNDgxMDY4LnBuZw==/original/9jchQ0.png",
+ "url": "https://lowbitlab-pixelart.itch.io/honeyfield-core-nature",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-pixelart.itch.io/honeyfield-core-nature",
+  "price": "4.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Free Cozy Nature Sample 16x16 (Honeyfield)",
+ "description": "Free spring sample of the Honeyfield Core Nature tileset: 23 sprites, 13 animations and 4 terrain sets, free for commercial games.",
+ "image": "https://img.itch.zone/aW1nLzMzNDgwOTE5LnBuZw==/original/Sxvtyi.png",
+ "url": "https://lowbitlab-pixelart.itch.io/free-cozy-nature-sample-honeyfield",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-pixelart.itch.io/free-cozy-nature-sample-honeyfield",
+  "price": "0",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>Stardew Valley style tilesets: 16x16 top-down tiles and cozy game assets</h1>
+<p class="answer">Stardew Valley&#x27;s maps are made of 16 x 16 pixel tiles, so a tileset in that style is a top-down 16 x 16 set with a warm, saturated palette, light from one direction, terrain tiles that blend grass, dirt and water, and seasonal variants. Pick 16 x 16 for that look and a wide view; 32 x 32 gives room for more detail but has four times the pixels per tile to draw and shows a quarter as many tiles at the same game resolution.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<p>Stardew Valley is a game by another developer; we have no link with it and show none of its images here. This page explains the technical choices behind that kind of top-down farming look, so you can make or choose a tileset for your own game.</p>
+
+<section id="size">
+<h2>What tile size Stardew Valley uses</h2>
+<p>The <a href="https://stardewvalleywiki.com/Modding:Maps" rel="noopener">modding page of the Stardew Valley wiki</a> says each map layer is a grid of tiles that are 16 x 16 pixel squares, and that tilesheets are PNG images divided into 16 x 16 tiles. A tileset in that style is therefore a 16 x 16 top-down set. The rest of the look comes from the drawing, not the size: a warm, saturated palette, light from one direction, soft shading, terrain tiles that blend into each other, and many small animated details.</p>
+</section>
+
+<section id="compare">
+<h2>16x16 tileset vs 32x32</h2>
+<p>Both sizes work for top-down games. The difference is how much you draw and how much the player sees. All numbers below are plain arithmetic.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th></th><th>16 x 16</th><th>32 x 32</th></tr></thead>
+<tbody>
+<tr><td>Pixels per tile</td><td>256</td><td>1,024 (four times more)</td></tr>
+<tr><td>Tiles on a 480 x 270 game screen</td><td>30 x 16.9</td><td>15 x 8.4</td></tr>
+<tr><td>Same view as 16 x 16 needs a game screen of</td><td>480 x 270</td><td>960 x 540</td></tr>
+<tr><td>Whole-number scale to 1920 x 1080</td><td>x4 from 480 x 270</td><td>x2 from 960 x 540</td></tr>
+<tr><td>Character sprites that fit the grid</td><td>16 x 16 to 16 x 32</td><td>32 x 32 to 32 x 64</td></tr>
+<tr><td>Detail on a face or an object</td><td>Suggested with a few pixels</td><td>Room for expressions and texture</td></tr>
+<tr><td>Drawing time for a full set</td><td>Shorter</td><td>Much longer for the same number of tiles</td></tr>
+</tbody>
+</table>
+</div>
+<p>Choose 16 x 16 if you want the classic farming look, a wide view and a set you can finish alone. Choose 32 x 32 if your game is about close-up detail and you have the time to draw four times the pixels. Do not mix them in one scene: a 32 px house on a 16 px meadow looks pasted in.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTM5NDQxMC8zMzExMDY3OC5wbmc=/original/5W8fD6.png" width="960" height="540" alt="Close-up at four times zoom of 16 by 16 pixel art: a grassy meadow with yellow flowers, a blue pond with a wooden plank bridge, a duck, lily pads and grey stones, shown in two ground styles side by side">
+<figcaption>16 x 16 tiles at four times zoom: every pixel stays sharp because the scale is a whole number.</figcaption>
+</figure>
+
+<section id="topdown">
+<h2>What a 16x16 top-down tileset needs</h2>
+<ol>
+<li>Terrain sets that join grass with dirt, paths, sand and water. A 47-tile "blob" layout covers every combination of neighbours, so edges and inner corners always connect.</li>
+<li>Fill tiles with several variants, so large areas of grass do not show a repeating pattern.</li>
+<li>Objects that stand on the grid: trees, bushes, rocks, fences, buildings, each with a clear base so the player knows where they can walk.</li>
+<li>One light direction for every sprite and shadow, usually from the top left.</li>
+<li>Small animations: grass sway, water shimmer, birds, butterflies. They make a still map feel alive.</li>
+<li>Seasonal versions if your game has seasons: the same objects in spring, summer, autumn and winter.</li>
+</ol>
+</section>
+
+<section id="engine">
+<h2>Engine settings for pixel art</h2>
+<p>In Godot 4, set Rendering, Textures, Canvas Textures, Default Texture Filter to Nearest in the Project Settings, use a TileMapLayer with a TileSet of 16 x 16, and set up terrain sets for autotiling. The <a href="https://docs.godotengine.org/en/stable/tutorials/2d/using_tilesets.html" rel="noopener">Godot TileSet docs</a> list the three terrain modes: Match Corners and Sides, Match Corners, and Match Sides; a 47-tile blob set uses Match Corners and Sides. In Unity, set each sprite sheet to Filter Mode Point, Compression None and 16 Pixels Per Unit, and add a Pixel Perfect Camera. In Tiled, terrain sets do the same job.</p>
+<p>In every engine, scale the game screen by a whole number (x2, x3, x4). A scale of x3.5 makes some pixels wider than others, and pixel art looks blurred or uneven.</p>
+</section>
+
+<section id="cozy">
+<h2>Cozy game assets: the full list</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Category</th><th>What to look for</th></tr></thead>
+<tbody>
+<tr><td>Ground and nature</td><td>Terrain autotiles, trees, plants, water, seasons</td></tr>
+<tr><td>Crops</td><td>Growth stages, harvest sprites, tilled soil</td></tr>
+<tr><td>Buildings</td><td>Houses, barns, shops, doors that open, lit windows</td></tr>
+<tr><td>Interiors</td><td>Floors, walls, furniture on the same grid</td></tr>
+<tr><td>Animals and villagers</td><td>Walk cycles in four directions, idle animations</td></tr>
+<tr><td>Interface</td><td>Item icons, inventory frames, a readable pixel font</td></tr>
+<tr><td>Sound</td><td>Soft UI clicks, footsteps on grass and wood, ambience per season</td></tr>
+</tbody>
+</table>
+</div>
+<p>The rule that matters most: every pack must share the grid, the palette and the light direction. Before buying or downloading, compare screenshots side by side, and read the licence on each page; our <a href="../asset-licenses/">guide to asset licences</a> explains the usual terms.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTM5NDQxMC8zMzExMDY3Ny5wbmc=/original/VqOCEL.png" width="960" height="540" alt="Top-down 16 by 16 pixel art meadow with oak, birch and pine trees, a dirt path, a pond with a plank bridge and a small villager, shown in a vivid classic ground style on the left and a calmer detailed style on the right">
+<figcaption>One map, two ground styles, same grid and light direction.</figcaption>
+</figure>
+
+<section id="next">
+<h2>A 16x16 nature tileset to start from</h2>
+<p>The images above are from our <a href="https://lowbitlab-pixelart.itch.io/honeyfield-core-nature" rel="noopener">Cozy Nature Tileset 16x16</a> from the Honeyfield series (normal price 4.99 USD on itch.io when checked on 11 Dec 2026): six tree species, six terrain sets per season in the 47-tile blob layout, plants, rocks, water and small animals, 778 sprites and 369 animations in four seasons, with Godot 4 TileSets, Unity sliced sheets and Tiled files. Its page's licence: use in commercial and non-commercial games, royalty free, no credit required, no resale or redistribution of the raw files. The <a href="https://lowbitlab-pixelart.itch.io/free-cozy-nature-sample-honeyfield" rel="noopener">Free Cozy Nature Sample</a> is the same pack in spring only (23 sprites, 13 animations, 4 terrain sets), free for commercial and non-commercial games under the same terms.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../asset-licenses/">Can I use this asset in a commercial game?</a></li>
+<li><a href="../sell-game-assets-itch/">Selling game assets on itch.io: the steps that matter</a></li>
+<li><a href="../make-money-indie-games/">How to make money from indie games</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

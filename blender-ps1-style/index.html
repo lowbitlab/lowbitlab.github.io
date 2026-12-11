@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS1 style in Blender: low poly models, small textures, GLB export</title>
+<meta name="description" content="PS1 graphics in Blender step by step: polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, a 320 x 240 render and GLB export for Godot, Unity or Unreal.">
+<link rel="canonical" href="https://lowbitlab.github.io/blender-ps1-style/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS1 style in Blender: low poly models, small textures, GLB export">
+<meta property="og:description" content="PS1 graphics in Blender step by step: polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, a 320 x 240 render and GLB export for Godot, Unity or Unreal.">
+<meta property="og:url" content="https://lowbitlab.github.io/blender-ps1-style/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI3My5wbmc=/original/%2F504Fd.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make PS1 style graphics in Blender",
+ "description": "PS1 graphics in Blender step by step: polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, a 320 x 240 render and GLB export for Godot, Unity or Unreal.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI3My5wbmc=/original/%2F504Fd.png",
+ "url": "https://lowbitlab.github.io/blender-ps1-style/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/blender-ps1-style/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Set a polygon budget",
+   "text": "Decide the triangle count per object before modelling and show it with Viewport Overlays, Statistics."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Model with flat faces",
+   "text": "Use simple shapes, no Subdivision Surface, flat shading; use Decimate only as a first pass."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Use small textures",
+   "text": "Use 64 x 64 or 128 x 128 px textures with the same texel density everywhere."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Set interpolation to Closest",
+   "text": "Set every Image Texture node's Interpolation to Closest."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Paint vertex colours",
+   "text": "Paint grime in Vertex Paint mode and multiply a Color Attribute node into Base Color."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Render a still at low resolution",
+   "text": "Render at 320 x 240 with a low Film Filter Size and scale up by a whole number."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "name": "Export as GLB",
+   "text": "Export glTF Binary with PNG images and +Y Up, then set nearest filtering in the engine."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Free PSX Starter Pack",
+ "description": "55 free low-poly PS1-style models from 11 Lowbit Lab packs, free for commercial games.",
+ "image": "https://img.itch.zone/aW1nLzMzMjYxMTA0LnBuZw==/original/RS6pnr.png",
+ "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+  "price": "0",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make PS1 style graphics in Blender</h1>
+<p class="answer">To get a PS1 style in Blender, model each object with tens to a few hundred triangles, use textures of 64 to 128 px and set every Image Texture node&#x27;s interpolation to Closest so the texels stay sharp. Put grime and shading in vertex colours, export as GLB, and set nearest filtering again in your engine; for stills, render at 320 x 240 and scale up by a whole number.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI3My5wbmc=/original/%2F504Fd.png" width="427" height="240" alt="Low-poly school classroom with orange plastic chairs, small wooden desks, a green chalkboard and a checkered floor, rendered at 427 by 240 pixels with sharp pixelated textures">
+<figcaption>A low-poly scene rendered at 427 x 240: simple shapes, small textures, no smoothing.</figcaption>
+</figure>
+
+<section id="steps">
+<h2>Step 1: set a polygon budget before you model</h2>
+<p>The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are the ones we use for our own PS1-style packs; they are starting points, not rules of the console.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Object</th><th>Triangles</th><th>Texture</th></tr></thead>
+<tbody>
+<tr><td>Small prop (cup, bottle, key)</td><td>12 to 100</td><td>32 or 64 px, or part of an atlas</td></tr>
+<tr><td>Furniture (chair, desk, shelf)</td><td>50 to 300</td><td>64 px</td></tr>
+<tr><td>Wall, floor or ceiling module</td><td>2 to 40</td><td>64 px tiling, 128 px at most</td></tr>
+<tr><td>Large prop (car, vending machine)</td><td>200 to 600</td><td>128 px</td></tr>
+<tr><td>Character</td><td>300 to 800</td><td>128 px for the whole body</td></tr>
+</tbody>
+</table>
+</div>
+<p>Turn on Statistics in the viewport Overlays menu so Blender shows the triangle count of the selection while you work.</p>
+
+<h2>Step 2: model with flat faces and no smoothing</h2>
+<p>Build from boxes and cylinders with 6 to 8 sides, keep bevels out, and let silhouettes carry the shape. Do not add a Subdivision Surface modifier. Shade the object flat, or mark sharp edges, so light breaks on the facets.</p>
+<p>If you start from a detailed mesh, the <a href="https://docs.blender.org/manual/en/latest/modeling/modifiers/generate/decimate.html" rel="noopener">Decimate modifier</a> reduces its faces with Collapse, Un-Subdivide or Planar, and shows the number of faces left. Use it for a first pass, then clean the result by hand: decimated meshes have long thin triangles that warp textures.</p>
+
+<h2>Step 3: small textures with a steady texel density</h2>
+<p>Create textures of 64 x 64 or 128 x 128 px. What matters more than the size is the density: if a 2 m wall gets 64 px, a 1 m crate should get about 32 px. Mixing a 512 px crate with 64 px walls is what makes a scene look assembled from different games.</p>
+<p>Paint directly at that size, or paint larger and scale down in an image editor with a limited palette. The <a href="../ps1-textures/">PS1 texture size guide</a> explains the sizes, colour counts and dithering in detail.</p>
+
+<h2>Step 4: set every Image Texture node to Closest</h2>
+<p>In the Shader Editor, open each Image Texture node and change Interpolation from Linear to Closest. The <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html" rel="noopener">Blender manual</a> describes Closest as no interpolation, nearest neighbour, useful for pixel art. This is what keeps the texels square and sharp in the viewport and in renders. Use the Texture colour mode in Solid shading to check the look quickly.</p>
+
+<h2>Step 5: put grime and shading in vertex colours</h2>
+<p>The PS1 could give each vertex a colour and blend it across the triangle (Gouraud shading), a cheap way to darken corners and add dirt without another texture. In Vertex Paint mode, paint darker colours into corners, under tables and along the floor line. In the material, multiply a Color Attribute node into the Base Color with a Mix node set to Multiply.</p>
+<p>The <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" rel="noopener">glTF exporter</a> exports vertex colours when they are used in the node tree as a Base Color multiplier, so this setup survives the trip to the engine.</p>
+
+<h2>Step 6: render a still at PS1 resolution</h2>
+<p>For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size: the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free <a href="../ps1ify/">PS1-style filter</a> does the same in the browser for a photo or a .glb file.</p>
+
+<h2>Step 7: export as GLB</h2>
+<p>Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Keep Images on PNG, which the manual describes as lossless, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export.</p>
+<p>After import, set the filter to nearest again in the engine; do not count on it being read from the file. The <a href="../godot-ps1-graphics/">Godot 4 guide</a> and the <a href="../unity-ps1-graphics/">Unity guide</a> show where.</p>
+</section>
+
+<section id="summary">
+<h2>All the Blender settings in one place</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>What</th><th>Where in Blender</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Triangle count</td><td>Viewport Overlays, Statistics</td><td>See the budget table</td></tr>
+<tr><td>Texture filtering</td><td>Image Texture node, Interpolation</td><td>Closest</td></tr>
+<tr><td>Texture size</td><td>Image, New, or your image editor</td><td>64 x 64 or 128 x 128 px</td></tr>
+<tr><td>Grime and shading</td><td>Vertex Paint mode, Color Attribute node</td><td>Multiplied into Base Color</td></tr>
+<tr><td>Still render size</td><td>Output properties, Resolution</td><td>320 x 240 or 427 x 240, 100 %</td></tr>
+<tr><td>Crisp render</td><td>Render properties, Film, Filter Size</td><td>As low as possible</td></tr>
+<tr><td>Export</td><td>File, Export, glTF 2.0</td><td>glTF Binary (.glb), PNG images, +Y Up</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI2OC5wbmc=/original/261QTE.png" width="427" height="240" alt="Dark low-poly 1990s living room with wood panelling, a brick fireplace, a small CRT television and a patterned rug, rendered at 427 by 240 pixels">
+<figcaption>Vertex-colour shading and a few lights do most of the mood in a room like this.</figcaption>
+</figure>
+
+<section id="next">
+<h2>Check your budget against finished models</h2>
+<p>The quickest way to calibrate is to open a finished PS1-style model in Blender and compare. Our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 low-poly models as GLB with low-resolution PNG textures. Its page, read on 11 Dec 2026, says they are free for commercial and non-commercial games and apps, may be modified, need no credit, and may not be resold or redistributed as assets. Import one with File, Import, glTF 2.0 and look at its triangle count, texture size and UVs. For the bigger picture, read <a href="../make-a-ps1-game/">how to make a PS1 style game</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../ps1-textures/">PS1 texture size and how to make PSX style textures</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
