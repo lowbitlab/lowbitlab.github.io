@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Footstep sounds for games: per-surface footsteps in Godot, Unity and UE5</title>
+<meta name="description" content="Footstep sounds for games that change with the floor: how to add footstep sounds in UE5, Unity and Godot, with code, and what a footstep sound pack needs.">
+<link rel="canonical" href="https://lowbitlab.github.io/footstep-sounds/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="Footstep sounds for games: per-surface footsteps in Godot, Unity and UE5">
+<meta property="og:description" content="Footstep sounds for games that change with the floor: how to add footstep sounds in UE5, Unity and Godot, with code, and what a footstep sound pack needs.">
+<meta property="og:url" content="https://lowbitlab.github.io/footstep-sounds/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTMyMTYyNC8zMzM3OTYwMC5wbmc=/original/04eWja.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "Footstep sounds per surface in Godot, Unity and UE5",
+ "description": "Footstep sounds for games that change with the floor: how to add footstep sounds in UE5, Unity and Godot, with code, and what a footstep sound pack needs.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTMyMTYyNC8zMzM3OTYwMC5wbmc=/original/04eWja.png",
+ "url": "https://lowbitlab.github.io/footstep-sounds/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/footstep-sounds/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Prepare the files",
+   "text": "Several takes per surface, one step per file, levelled loudness, mono."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Tag the floors",
+   "text": "Mark each floor with its surface: metadata in Godot, a tag in Unity, a Physical Material in UE5."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Trigger steps",
+   "text": "Count distance travelled for first person, or use animation events and Anim Notifies for animated characters."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Detect the surface",
+   "text": "Cast a short ray down from the character and read the surface of what it hits."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Play a random take",
+   "text": "Pick one take of that surface at random with a few percent of pitch variation."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Footsteps Pro SFX",
+ "description": "64 footstep sounds cut from real CC0 recordings: walk, run and land on concrete, wood, gravel and metal.",
+ "image": "https://img.itch.zone/aW1nLzMzNDY0MjI5LnBuZw==/original/P8qZkc.png",
+ "url": "https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx",
+  "price": "5.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PSX Horror Footsteps",
+ "description": "64 footstep sounds cut from real recordings: walks on 14 surfaces, walk loops and a real run.",
+ "image": "https://img.itch.zone/aW1nLzMzMzc5NTQ1LnBuZw==/original/XKw%2FeH.png",
+ "url": "https://lowbitlab-retrofx.itch.io/psx-horror-footsteps",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab-retrofx.itch.io/psx-horror-footsteps",
+  "price": "4.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>Footstep sounds per surface in Godot, Unity and UE5</h1>
+<p class="answer">A footstep system plays a random take from the right surface each time a foot lands: cast a short ray down, read the surface of what it hits, pick one of several takes for that surface and vary the pitch slightly. Below is the setup in Godot 4 (RayCast3D and AudioStreamRandomizer), Unity (Physics.Raycast and tags) and UE5 (Physical Surface types and an Anim Notify).</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<section id="files">
+<h2>What the sound files need</h2>
+<ul>
+<li>Several takes per surface. With one file per surface every step sounds identical; 4 walk takes per surface is a reasonable minimum, more for the floor the player walks on most.</li>
+<li>One step per file, starting on the impact with no silence before it, so the sound lands when the foot does.</li>
+<li>Takes of a surface at the same loudness, and surfaces levelled to each other, so a random pick never jumps in volume.</li>
+<li>Mono files for steps that play in 3D space; the engine places them.</li>
+<li>Separate sets for walk, run and landing if your game has them. Speeding up a walk recording does not sound like running.</li>
+</ul>
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTMyMTYyNC8zMzM3OTYwMC5wbmc=/original/04eWja.png" width="1280" height="720" alt="Pack overview listing footstep categories with counts: hard surfaces 17, wood 3, outdoor ground 17, snow 8, wet 3, cadence loops 8, running 8, next to a low-poly corridor with a wooden floor">
+<figcaption>A footstep pack that lists its takes per surface, so you can see the coverage before you buy.</figcaption>
+</figure>
+</section>
+
+<section id="godot">
+<h2>Godot 4: RayCast3D and AudioStreamRandomizer</h2>
+<p>Create one <a href="https://docs.godotengine.org/en/stable/classes/class_audiostreamrandomizer.html" rel="noopener">AudioStreamRandomizer</a> resource per surface, add the takes to it and set a small Random Pitch (1.05 to 1.1). Tag each floor body with a metadata entry <code>surface</code> (for example "wood"). Under the player, add a RayCast3D pointing down 0.3 m past the feet and an AudioStreamPlayer3D.</p>
+<pre><code>@onready var foot_ray: RayCast3D = $FootRay
+@onready var step_player: AudioStreamPlayer3D = $Footsteps
+@export var surface_sounds: Dictionary = {}  # "concrete" -&gt; AudioStreamRandomizer
+@export var step_distance := 0.7  # metres between steps when walking
+var _travelled := 0.0
+
+func _physics_process(delta):
+    # ... your movement code and move_and_slide() ...
+    if is_on_floor():
+        _travelled += Vector2(velocity.x, velocity.z).length() * delta
+        if _travelled &gt;= step_distance:
+            _travelled = 0.0
+            _play_step()
+
+func _play_step():
+    var surface := "concrete"
+    if foot_ray.is_colliding():
+        var floor_body := foot_ray.get_collider() as Node
+        if floor_body and floor_body.has_meta("surface"):
+            surface = floor_body.get_meta("surface")
+    step_player.stream = surface_sounds.get(surface, surface_sounds["concrete"])
+    step_player.play()</code></pre>
+<p>Triggering steps by distance works for a first-person camera. For a third-person character, call <code>_play_step()</code> from a Call Method track in the walk animation, at the frame where each foot touches the ground.</p>
+</section>
+
+<section id="unity">
+<h2>Unity: Physics.Raycast and tags</h2>
+<p>Create one tag per surface (Concrete, Wood, Metal, Gravel) and set it on your floor objects. Add this script to the object that has the CharacterController and an AudioSource.</p>
+<pre><code>using UnityEngine;
+
+public class Footsteps : MonoBehaviour
+{
+    [System.Serializable] public class Surface { public string tag; public AudioClip[] clips; }
+    public Surface[] surfaces;
+    public AudioClip[] fallback;
+    public AudioSource source;
+    public float stepDistance = 0.7f;
+
+    CharacterController controller;
+    float travelled;
+
+    void Awake() { controller = GetComponent&lt;CharacterController&gt;(); }
+
+    void Update()
+    {
+        if (!controller.isGrounded) return;
+        Vector3 v = controller.velocity; v.y = 0f;
+        travelled += v.magnitude * Time.deltaTime;
+        if (travelled &lt; stepDistance) return;
+        travelled = 0f;
+
+        AudioClip[] clips = fallback;
+        float reach = controller.height * 0.5f + 0.3f;
+        if (Physics.Raycast(transform.position, Vector3.down, out RaycastHit hit, reach))
+            foreach (Surface s in surfaces)
+                if (hit.collider.CompareTag(s.tag)) { clips = s.clips; break; }
+
+        source.pitch = Random.Range(0.95f, 1.05f);
+        source.PlayOneShot(clips[Random.Range(0, clips.Length)]);
+    }
+}</code></pre>
+<p>Tags are the quickest way to start. On larger projects, a PhysicMaterial per surface or a small component on each floor scales better, and Animation Events on the walk clip replace the distance counter for animated characters.</p>
+</section>
+
+<section id="ue5">
+<h2>UE5: Physical Surface types and an Anim Notify</h2>
+<ol>
+<li>In Project Settings, Engine, Physics, add your surfaces under Physical Surface: Concrete, Wood, Metal, Gravel.</li>
+<li>Create one Physical Material asset per surface and set its Surface Type. The <a href="https://dev.epicgames.com/documentation/en-us/unreal-engine/physical-materials-in-unreal-engine" rel="noopener">Physical Materials page of the Unreal documentation</a> explains the asset.</li>
+<li>Assign each Physical Material to the floor materials (the Phys Material slot of the material) so every surface in the level reports its type.</li>
+<li>Open the walk and run animations and add an Anim Notify named Footstep on each frame where a foot touches the ground.</li>
+<li>In the Animation Blueprint, handle the Footstep notify: run a Line Trace By Channel from the character down past the feet, break the hit result, take its Phys Mat and call Get Surface Type.</li>
+<li>Switch on the surface type and play the right MetaSound Source or Sound Cue with Play Sound at Location. Randomise the take and add a few percent of pitch variation inside the sound asset.</li>
+</ol>
+<p>For a first-person character without animations, call the same event from a timer that runs while the character moves, as in the Godot and Unity examples.</p>
+</section>
+
+<section id="packs">
+<h2>Footstep packs with several takes per surface</h2>
+<p>Both of our footstep packs are cut from real recordings that are CC0 or public domain, list those sources inside the download, and have a free 10-sound sample on the page. Facts below are from the itch.io pages on 11 Dec 2026.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Pack</th><th>Sounds</th><th>Surfaces</th><th>Formats</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx" rel="noopener">Footsteps Pro SFX</a></td><td>64: walk x4, run x8, land x4 per surface</td><td>Concrete, wood, gravel, metal</td><td>WAV 48 kHz 24-bit, OGG</td><td>5.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/psx-horror-footsteps" rel="noopener">PSX Horror Footsteps</a></td><td>64: walks on 14 surfaces, walk loops, one real run</td><td>Concrete, stone, wood boards, grass, leaves, gravel, sand, snow, puddles and more</td><td>WAV 48 kHz 24-bit, OGG</td><td>4.99 USD</td></tr>
+</tbody>
+</table>
+</div>
+<p>Footsteps Pro fits a game with running and jumping on a few surfaces; PSX Horror Footsteps fits a slow horror game that crosses many kinds of ground. For the licence side of sound packs, see <a href="../horror-sound-effects-license/">horror sound effects you can use in a commercial game</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../horror-sound-effects-license/">Horror sound effects you can use in a commercial game</a></li>
+<li><a href="../make-a-horror-game/">How to make a horror game in Godot or Unity, step by step</a></li>
+<li><a href="../ps1-horror-asset-list/">PSX horror assets: what you need for a first horror game</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
