@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a game that doesn&#x27;t look AI-made</title>
+<meta name="description" content="Why some indie games look AI-generated, and how to avoid it: one written style, inspected models, sounds checked by ear, real store images and honest disclosure.">
+<link rel="canonical" href="https://lowbitlab.github.io/avoid-the-ai-look/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="How to make a game that doesn&#x27;t look AI-made">
+<meta property="og:description" content="Why some indie games look AI-generated, and how to avoid it: one written style, inspected models, sounds checked by ear, real store images and honest disclosure.">
+<meta property="og:url" content="https://lowbitlab.github.io/avoid-the-ai-look/">
+<meta property="og:image" content="https://lowbitlab.github.io/img/hotel_room.jpg">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "How to make a game that doesn't look AI-made",
+ "description": "Why some indie games look AI-generated, and how to avoid it: one written style, inspected models, sounds checked by ear, real store images and honest disclosure.",
+ "image": "https://lowbitlab.github.io/img/hotel_room.jpg",
+ "url": "https://lowbitlab.github.io/avoid-the-ai-look/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/avoid-the-ai-look/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make a game that doesn&#x27;t look AI-made</h1>
+<p class="answer">A game looks AI-made when its parts disagree: mixed art styles, details that fall apart up close, sounds that do not match the screen, and store images that are not the game. Fix it with one written style, models and sounds you have inspected yourself, real captures on the store page and an honest disclosure.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<section id="signs">
+<h2>What makes players think a game is AI-made</h2>
+<p>Players rarely spot one bad asset. They notice when the parts of a game disagree with each other:</p>
+<ul>
+<li>Art in several styles at once: a painterly key art, realistic props, cartoon characters.</li>
+<li>Details that fall apart when you look closely: signs with unreadable letters, objects that merge into each other, hands, cables and railings that go nowhere.</li>
+<li>Store images that do not match what the game looks like in motion.</li>
+<li>Texture resolution and lighting that change from object to object.</li>
+<li>Sounds that are generic, smeared or clearly not recorded from the thing on screen.</li>
+<li>Long, vague text in descriptions and in-game notes that says little.</li>
+</ul>
+<p>None of these is proof of anything. They are what makes a game look assembled rather than made, whatever tools were used. The fixes are the same in every case: consistency, inspection and honesty.</p>
+</section>
+
+<section id="style">
+<h2>1. Write down a style with hard rules</h2>
+<p>A style that fits on one page is easier to keep than a mood board. Write the numbers: texture size per object, texels per metre, triangle budget, texture filter, palette or colour depth, light direction and fog colour. A PS1-style game is a good example because the rules are strict: small textures, nearest filtering, low resolution, few colours. Our guide on <a href="../make-a-ps1-game/">making a PS1 style game</a> lists them.</p>
+<figure>
+<img src="../img/hotel_room.jpg" width="1280" height="720" alt="Low-poly hotel room with a red patterned bedspread, green striped wallpaper, a dresser and a small CRT television, all with small pixelated textures of the same size">
+<figcaption>One rule set applied to every object: same texture size, same filter, same light.</figcaption>
+</figure>
+</section>
+
+<section id="models">
+<h2>2. Use real models you have inspected</h2>
+<p>Open every model before you use it. Look at the wireframe, the UVs, the texture size and the scale. A clean, simple mesh with a small texture reads as deliberate; a dense mesh with melted details reads as generated or scanned, even at a distance. If you mix sources, retexture them to your style rules so they share a palette and a texel density. Our list of <a href="../free-cc0-low-poly-models/">free CC0 low-poly models</a> includes sources whose pages show every model.</p>
+</section>
+
+<section id="sound">
+<h2>3. Check every sound by ear</h2>
+<p>Listen to each file once, in the game, next to the sounds around it. You are listening for duplicates replayed at another speed, loops that click, steps that start late, and sounds whose material does not match what is on screen. Read how a sound pack was made: a page should say whether the sounds are recorded or synthesised, and list its sources. We have had to correct our own work here: an audio check of our <a href="https://lowbitlab-retrofx.itch.io/psx-horror-footsteps" rel="noopener">PSX Horror Footsteps</a> pack found that its run and sneak files were walking recordings replayed faster or slower, so we removed them and wrote the change on the pack page. Mistakes like that are easy to make and easy to hear once you listen for them.</p>
+</section>
+
+<section id="store">
+<h2>4. Show the real game on the store page</h2>
+<ul>
+<li>Use in-engine captures for the cover, screenshots and trailer. Do not use generated images on a store page, even as a placeholder.</li>
+<li>Show the game moving in the first seconds of the trailer, with its real interface.</li>
+<li>Make the cover from the game's own models and font.</li>
+<li>Write the description yourself, with facts: what you do in the game, how long it is, what it runs on.</li>
+</ul>
+<figure>
+<img src="../img/japanese_street.jpg" width="630" height="500" alt="Cover image built from in-engine models: a narrow Japanese street at dusk with paper lanterns, bicycles and shop fronts, titled Japanese Street and Konbini, 89 models">
+<figcaption>A cover made from the models people will actually get.</figcaption>
+</figure>
+</section>
+
+<section id="disclose">
+<h2>5. Disclose honestly</h2>
+<p>itch.io project pages have an AI disclosure field, and other stores may ask similar questions. If you used generative tools for any part of the game or its page, say which part in that field. Buyers and players can then judge for themselves, and a clear disclosure costs less trust than a discovery later. When you buy assets, read the same field on the seller's page and ask in the comments if a page says nothing about how the assets were made.</p>
+</section>
+
+<section id="checklist">
+<h2>A short checklist before you publish</h2>
+<ol>
+<li>Every texture follows the same size and filter rules.</li>
+<li>Every model was opened, checked and, if needed, retextured.</li>
+<li>Every sound was played in the game at least once.</li>
+<li>Every store image is a real capture.</li>
+<li>Every asset has a source and a licence in your records (see <a href="../asset-licenses/">CC0, CC BY and royalty-free explained</a>).</li>
+<li>The disclosure fields are filled in truthfully.</li>
+</ol>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../sell-game-assets-itch/">Selling game assets on itch.io: the steps that matter</a></li>
+<li><a href="../free-cc0-low-poly-models/">Free CC0 low-poly 3D models for commercial games</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

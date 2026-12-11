@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make a PS1 style game: resolution, textures, polygons, fog and sound</title>
+<meta name="description" content="How to make a PS1 game look right in any engine: 320 x 240 resolution, 64 to 256 px textures, nearest filtering, low poly counts, fog, vertex snapping and sound.">
+<link rel="canonical" href="https://lowbitlab.github.io/make-a-ps1-game/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="How to make a PS1 style game: resolution, textures, polygons, fog and sound">
+<meta property="og:description" content="How to make a PS1 game look right in any engine: 320 x 240 resolution, 64 to 256 px textures, nearest filtering, low poly counts, fog, vertex snapping and sound.">
+<meta property="og:url" content="https://lowbitlab.github.io/make-a-ps1-game/">
+<meta property="og:image" content="https://lowbitlab.github.io/img/hotel_corridor.jpg">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make a PS1 style game",
+ "description": "How to make a PS1 game look right in any engine: 320 x 240 resolution, 64 to 256 px textures, nearest filtering, low poly counts, fog, vertex snapping and sound.",
+ "image": "https://lowbitlab.github.io/img/hotel_corridor.jpg",
+ "url": "https://lowbitlab.github.io/make-a-ps1-game/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/make-a-ps1-game/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Pick an engine",
+   "text": "Godot 4, Unity and Unreal all work; only the place of each setting changes."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Render at a low internal resolution",
+   "text": "Render the 3D scene at 320 x 240 or 426 x 240 and scale it up by a whole number with nearest-neighbour filtering."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Use nearest filtering on every texture",
+   "text": "Import every texture with nearest (point) filtering and keep textures between 64 and 256 px."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Model with a budget",
+   "text": "Keep a few hundred triangles per prop or character and the same texel density everywhere."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Light per vertex",
+   "text": "Use per-vertex lighting or baked vertex colours, and avoid soft shadows, ambient occlusion and bloom."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Add fog",
+   "text": "Add fog in the mood colour that ends where the level ends."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 7,
+   "name": "Reduce colours and dither",
+   "text": "Reduce to 5 bits per channel and add ordered dithering."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 8,
+   "name": "Choose the amount of wobble",
+   "text": "Add vertex snapping and affine texture warping lightly, or skip them for a steady image."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 9,
+   "name": "Match the interface",
+   "text": "Use a pixel font at the same internal resolution."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 10,
+   "name": "Process the sound",
+   "text": "Use short, mono, band-limited effects with some room reverb."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PSX 3D Mega Bundle",
+ "description": "Every Lowbit Lab PS1-style low-poly 3D pack in one download (60 packs, 5,972 models on 11 Dec 2026), GLB, FBX, OBJ and Blender files.",
+ "image": "https://img.itch.zone/aW1nLzMzMDUyODIxLnBuZw==/original/zrJGkS.png",
+ "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+  "price": "45.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make a PS1 style game</h1>
+<p class="answer">To make a PS1-style game, render at a low resolution such as 320 x 240, use small textures (64 to 256 px) with nearest filtering and reduced colours with dithering, keep models to a few hundred triangles, and hide the distance with fog. Vertex snapping and affine texture warping imitate the original hardware too, but they are optional: resolution, texture size, colour depth and fog do most of the work.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="../img/hotel_corridor.jpg" width="1280" height="720" alt="A long hotel corridor with green striped wallpaper, red patterned carpet and ceiling lamps, built from low-poly models with small pixelated textures">
+<figcaption>A corridor built from low-poly models with 64 and 128 px textures, nearest filtering and fog.</figcaption>
+</figure>
+
+<section id="hardware">
+<h2>Why PS1 games looked the way they did</h2>
+<p>The look came from hardware limits, so the quickest way to get it right is to copy the limits, not the screenshots. These figures come from the <a href="https://psx-spx.consoledev.net/graphicsprocessingunitgpu/" rel="noopener">psx-spx hardware documentation</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Limit on the original console</th><th>What you see in the picture</th></tr></thead>
+<tbody>
+<tr><td>Screen widths of 256, 320, 368, 512 or 640 pixels</td><td>Big, visible pixels once the image is scaled to a modern screen</td></tr>
+<tr><td>1 MB of video memory shared by the frame buffers and every texture</td><td>Small textures, reused many times</td></tr>
+<tr><td>A texture window of at most 256 x 256, in 4-bit, 8-bit or 15-bit colour</td><td>Crunchy textures with few colours</td></tr>
+<tr><td>15-bit output with optional dithering from 24-bit</td><td>A fine dither pattern on gradients</td></tr>
+<tr><td>No perspective-correct texture mapping</td><td>Textures that bend and swim on large polygons (affine warping)</td></tr>
+<tr><td>Vertex positions stored as whole screen pixels, no depth buffer</td><td>Shaking vertices and polygons that pop in front of each other</td></tr>
+<tr><td>512 KB of sound memory, samples stored as ADPCM</td><td>Short, slightly dull sound effects and streamed music</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="settings">
+<h2>The settings that matter in a modern engine</h2>
+<p>You do not need to copy every limit. These are the ones that change the picture the most, with values that work as a starting point.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Setting</th><th>Starting value</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Internal resolution</td><td>320 x 240, or 426 x 240 for 16:9, scaled up by a whole number</td><td>Whole-number scaling keeps every pixel the same size</td></tr>
+<tr><td>Texture size</td><td>64 or 128 px for props, 256 px at most</td><td>Matches the texture window of the console</td></tr>
+<tr><td>Texture filtering</td><td>Nearest (point), no anisotropic filtering</td><td>Keeps texels sharp instead of blurred</td></tr>
+<tr><td>Colour</td><td>5 bits per channel with ordered dithering</td><td>Gives the banded, dithered gradients</td></tr>
+<tr><td>Triangle count</td><td>A few hundred per prop or character</td><td>Silhouettes stay chunky; for scale, the six characters in our free horror sampler have 496 to 668 triangles each</td></tr>
+<tr><td>Lighting</td><td>Per-vertex (Gouraud) or baked vertex colours</td><td>Soft, blocky light that follows the mesh</td></tr>
+<tr><td>Fog</td><td>Linear or depth fog that ends before the far plane</td><td>Hides the short draw distance, like the depth cueing of the console</td></tr>
+<tr><td>Sound</td><td>Short, mono, band-limited effects</td><td>Sounds of that era were small because sound memory was small</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="steps">
+<h2>How to make a PS1 style game, step by step</h2>
+<ol>
+<li>Pick an engine you already know. Godot 4, Unity and Unreal all work; the steps differ only in where the settings live. We wrote separate guides for <a href="../godot-ps1-graphics/">Godot 4</a> and <a href="../unity-ps1-graphics/">Unity</a>.</li>
+<li>Render the 3D scene at a low internal resolution and scale it up with nearest-neighbour filtering. Do this first: every other choice looks different at 320 x 240.</li>
+<li>Import every texture with nearest filtering. One smooth texture next to sharp ones is the most common thing that breaks the look.</li>
+<li>Model with a budget. Decide on a triangle budget and a texture size per object and keep the same texel density everywhere, so a cup and a wall have pixels of the same size.</li>
+<li>Light per vertex or bake the light into vertex colours. Avoid real-time soft shadows, screen-space ambient occlusion and bloom; they did not exist on the hardware and they read as modern.</li>
+<li>Add fog that matches your mood colour and ends where your level ends.</li>
+<li>Reduce the colours to 15-bit and add ordered dithering, either on each material or on the final image.</li>
+<li>Decide how much wobble you want (next section).</li>
+<li>Use a pixel font for the interface at the same internal resolution as the 3D scene.</li>
+<li>Treat the sound the same way: short effects, a low-pass filter or a lower sample rate, and some room reverb.</li>
+</ol>
+</section>
+
+<section id="wobble">
+<h2>Vertex snapping and affine warping: optional, not required</h2>
+<p>Vertex snapping rounds each vertex to the nearest pixel of the low-resolution screen, so models shake slightly as the camera moves. Affine warping interpolates texture coordinates in screen space instead of correcting for distance, so textures bend on large polygons that are close to the camera. Both are what the original hardware did, and both are easy to overdo: a floor that swims under the player gets tiring fast.</p>
+<p>A common compromise is a small amount of snapping, affine warping off or weak, and big floors and walls split into smaller polygons to limit the bending. If you want a steady picture, you can get most of the look from resolution, colour depth, dithering and fog alone. Our free <a href="https://github.com/lowbitlab/godot-ps1-look" rel="noopener">Lowbit PS1 Look add-on for Godot 4</a> works that way: it reduces only the finished image, so nothing wobbles.</p>
+<figure>
+<img src="../img/godot-ps1-look-off.jpg" width="1280" height="720" alt="A small Godot 4 test scene with a brick house, a stone tower, pine trees and a wooden fence, rendered at full resolution with smooth textures">
+<figcaption>The same Godot 4 scene at full resolution.</figcaption>
+</figure>
+<figure>
+<img src="../img/godot-ps1-look-on.jpg" width="1280" height="720" alt="The same scene with a low internal resolution, fewer colours and ordered dithering, which gives a blocky PS1-style picture without moving vertices">
+<figcaption>Low resolution, reduced colours and dithering, with no vertex snapping.</figcaption>
+</figure>
+</section>
+
+<section id="mistakes">
+<h2>Mistakes that make a game look modern</h2>
+<ul>
+<li>A high-resolution interface over a low-resolution 3D scene.</li>
+<li>Textures of very different sizes on objects next to each other.</li>
+<li>Bloom, motion blur, depth of field and lens flares.</li>
+<li>Smooth normals and high-poly bevels on objects that should read as boxes.</li>
+<li>A crisp 48 kHz stereo sound bed under chunky visuals: process the sound too.</li>
+</ul>
+</section>
+
+<section id="assets">
+<h2>Testing the look with ready-made models</h2>
+<p>If you want to try these settings before modelling anything, our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 low-poly props with small textures made for nearest filtering, free for commercial games. When you need whole locations, the <a href="https://lowbitlab.itch.io/psx-3d-mega-bundle" rel="noopener">PSX 3D Mega Bundle</a> (45.99 USD on itch.io when checked on 11 Dec 2026) has all of our PS1 3D packs. For free models from other creators, see our <a href="../free-ps1-assets/">checked list of free PS1-style assets</a>, and the <a href="../ps1ify/">PS1-ifier</a> shows any image or model with these settings in your browser.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+<li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
+<li><a href="../avoid-the-ai-look/">How to make a game that doesn&#x27;t look AI-made</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

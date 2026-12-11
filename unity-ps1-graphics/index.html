@@ -1,0 +1,237 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How to make PS1 graphics in Unity (URP shader and settings)</title>
+<meta name="description" content="How to make a PS1 style game in Unity: Point filtering, a 320 x 240 render texture, fog and a PS1 graphics shader for Unity URP with vertex snapping and affine textures.">
+<link rel="canonical" href="https://lowbitlab.github.io/unity-ps1-graphics/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="How to make PS1 graphics in Unity (URP shader and settings)">
+<meta property="og:description" content="How to make a PS1 style game in Unity: Point filtering, a 320 x 240 render texture, fog and a PS1 graphics shader for Unity URP with vertex snapping and affine textures.">
+<meta property="og:url" content="https://lowbitlab.github.io/unity-ps1-graphics/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMTcxMjMwNi5wbmc=/original/xp9dj2.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make PS1 graphics in Unity",
+ "description": "How to make a PS1 style game in Unity: Point filtering, a 320 x 240 render texture, fog and a PS1 graphics shader for Unity URP with vertex snapping and affine textures.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMTcxMjMwNi5wbmc=/original/xp9dj2.png",
+ "url": "https://lowbitlab.github.io/unity-ps1-graphics/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/unity-ps1-graphics/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Set texture import settings",
+   "text": "Filter Mode Point (no filter), Compression None, Max Size 64 to 256 px."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Render at a low resolution",
+   "text": "Render the camera into a 320 x 240 Render Texture with Point filtering and show it full screen in a Raw Image."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Add the PS1 shader",
+   "text": "Use a URP shader that snaps vertices to the low-resolution grid and blends in affine UVs."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Set light and fog",
+   "text": "Bake lighting, turn off modern post-processing and enable linear fog in the Lighting window."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Process the sound",
+   "text": "Override the sample rate to 22050 Hz for effects and add a small reverb zone."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PSX 3D Mega Bundle",
+ "description": "Every Lowbit Lab PS1-style low-poly 3D pack in one download (60 packs, 5,972 models on 11 Dec 2026), GLB, FBX, OBJ and Blender files.",
+ "image": "https://img.itch.zone/aW1nLzMzMDUyODIxLnBuZw==/original/zrJGkS.png",
+ "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+  "price": "45.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make PS1 graphics in Unity</h1>
+<p class="answer">To make PS1 graphics in Unity, set your textures to Point filtering with no compression, render the camera into a 320 x 240 Render Texture shown full screen, and add linear fog. For vertex snapping and affine texture warping, use a small shader like the URP one below.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMTcxMjMwNi5wbmc=/original/xp9dj2.png" width="1280" height="720" alt="Hall of a haunted Victorian mansion with a red staircase, stained-glass windows, candles and a checkered floor, made of low-poly models with small pixelated textures">
+<figcaption>A mansion hall from the PSX 3D Mega Bundle: low-poly models, small textures, point filtering.</figcaption>
+</figure>
+
+<section id="steps">
+<h2>Step 1: texture import settings</h2>
+<p>Select your textures in the Project window and set, in the Inspector:</p>
+<ul>
+<li>Filter Mode to Point (no filter), so texels stay sharp.</li>
+<li>Compression to None for small textures; compression adds blocky artefacts that do not look like PS1 artefacts.</li>
+<li>Max Size to the real size of the texture, 64 to 256 px.</li>
+<li>Generate Mip Maps off if you want distant textures to shimmer the way they did on the console, on if the shimmer bothers you.</li>
+</ul>
+
+<h2>Step 2: render the camera at a low resolution</h2>
+<p>The method that works in every render pipeline is a Render Texture:</p>
+<ol>
+<li>Create a Render Texture of 320 x 240 (or 426 x 240 for 16:9), set its Filter Mode to Point and its anti-aliasing to None.</li>
+<li>Set it as the Target Texture of your game camera.</li>
+<li>Add a Canvas with a Raw Image that fills the screen and shows the Render Texture. Keep the aspect ratio with an Aspect Ratio Fitter.</li>
+<li>Draw your interface on a second canvas at the same low resolution, or with a pixel font, so it matches the 3D picture.</li>
+</ol>
+<p>In URP you can also lower the Render Scale on the pipeline asset and pick a nearest-neighbour upscaling filter, if your URP version offers one. The Render Texture gives you an exact 320 x 240 whatever the window size.</p>
+
+<h2>Step 3: a PS1 shader for URP</h2>
+<p>This unlit URP shader snaps vertices to a low-resolution grid, can interpolate UVs without perspective correction (the texture swim of the original console) and uses Unity's fog. Save it as <code>PS1Unlit.shader</code> and create a material from it.</p>
+<pre><code>Shader "Lowbit/PS1 Unlit"
+{
+    Properties
+    {
+        _BaseMap ("Texture", 2D) = "white" {}
+        _SnapResolution ("Snap resolution", Vector) = (320, 240, 0, 0)
+        _Affine ("Affine amount", Range(0, 1)) = 0.5
+    }
+    SubShader
+    {
+        Tags { "RenderType"="Opaque" "RenderPipeline"="UniversalPipeline" }
+        Pass
+        {
+            HLSLPROGRAM
+            #pragma vertex vert
+            #pragma fragment frag
+            #pragma multi_compile_fog
+            #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Core.hlsl"
+
+            TEXTURE2D(_BaseMap); SAMPLER(sampler_BaseMap);
+            CBUFFER_START(UnityPerMaterial)
+                float4 _BaseMap_ST;
+                float4 _SnapResolution;
+                float _Affine;
+            CBUFFER_END
+
+            struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; };
+            struct Varyings
+            {
+                float4 positionCS : SV_POSITION;
+                float2 uv : TEXCOORD0;
+                float3 affineUV : TEXCOORD1;
+                float fog : TEXCOORD2;
+            };
+
+            Varyings vert (Attributes v)
+            {
+                Varyings o;
+                float4 cs = TransformObjectToHClip(v.positionOS.xyz);
+                float2 grid = _SnapResolution.xy * 0.5;
+                cs.xy = round(cs.xy / cs.w * grid) / grid * cs.w;
+                o.positionCS = cs;
+                o.uv = TRANSFORM_TEX(v.uv, _BaseMap);
+                o.affineUV = float3(o.uv * cs.w, cs.w);
+                o.fog = ComputeFogFactor(cs.z);
+                return o;
+            }
+
+            half4 frag (Varyings i) : SV_Target
+            {
+                float2 uv = lerp(i.uv, i.affineUV.xy / i.affineUV.z, _Affine);
+                half4 col = SAMPLE_TEXTURE2D(_BaseMap, sampler_BaseMap, uv);
+                col.rgb = MixFog(col.rgb, i.fog);
+                return col;
+            }
+            ENDHLSL
+        }
+    }
+}</code></pre>
+<p>The snapping divides the clip-space position by <code>w</code>, rounds it to a 320 x 240 grid and multiplies it back. The affine trick multiplies the UV by <code>w</code> before the GPU interpolates it and divides afterwards, which removes the perspective correction. Keep <code>_Affine</code> at 0.5 or lower at first: at 1.0, big floors bend a lot when the camera is close. This is a minimal starting point: it has no lighting and no shadow or depth pass, so add those from a URP template if your game needs them.</p>
+
+<h2>Step 4: light and fog</h2>
+<p>Bake your lighting, or paint it into vertex colours in Blender, rather than using real-time shadows. Turn off post-processing effects that did not exist on the console: bloom, ambient occlusion, motion blur, depth of field. Then open Window, Rendering, Lighting, Environment, enable Fog, choose Linear and set Start and End so the fog is solid before the camera's far clip plane. The shader above reads that fog through <code>MixFog</code>.</p>
+
+<h2>Step 5: sound</h2>
+<p>On each AudioClip, you can turn on Override Sample Rate and pick 22050 Hz to lose the top end, and force short effects to mono. Add a small room reverb with an Audio Reverb Zone. The picture and the sound then age together.</p>
+</section>
+
+<section id="summary">
+<h2>All the settings in one place</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>What</th><th>Where in Unity</th><th>Value to start with</th></tr></thead>
+<tbody>
+<tr><td>Texture filter</td><td>Texture Inspector, Filter Mode</td><td>Point (no filter)</td></tr>
+<tr><td>Texture compression</td><td>Texture Inspector, Compression</td><td>None for small textures</td></tr>
+<tr><td>Internal resolution</td><td>Render Texture on the camera</td><td>320 x 240, Point filter</td></tr>
+<tr><td>Wobble</td><td>Material with the shader above</td><td>Snap 320 x 240, affine 0 to 0.5</td></tr>
+<tr><td>Fog</td><td>Lighting window, Environment, Fog</td><td>Linear, colour of the sky or darkness</td></tr>
+<tr><td>Post-processing</td><td>Volume on the camera</td><td>Off, or a dither and colour-depth effect only</td></tr>
+<tr><td>Audio</td><td>AudioClip Inspector</td><td>Override Sample Rate 22050 Hz for effects</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="assets">
+<h2>Models to test with</h2>
+<p>The settings above only show once you have low-poly models with small textures in the scene. Our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 props in GLB, free for commercial games, and every pack in the <a href="https://lowbitlab.itch.io/psx-3d-mega-bundle" rel="noopener">PSX 3D Mega Bundle</a> (45.99 USD on itch.io when checked on 11 Dec 2026) ships FBX, GLB and OBJ files with a README that gives the Unity import settings. The general guide to <a href="../make-a-ps1-game/">making a PS1 style game</a> explains why each of these settings matters, and the <a href="../godot-ps1-graphics/">Godot 4 version of this guide</a> uses the same shader logic.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+<li><a href="../make-a-horror-game/">How to make a horror game in Godot or Unity, step by step</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
