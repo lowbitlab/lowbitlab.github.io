@@ -84,7 +84,7 @@ Aucun chiffre de ventes de Lowbit Lab n'est publié.
 
 ## Notes à vérifier
 
-1. Le brief annonçait le Mega Bundle en promo à 32.19 USD le 11 décembre ; la page itch lue ce jour-là n'affiche aucune promo (45.99 USD). Les guides indiquent donc 45.99 USD sans mention de promo.
+1. Mega Bundle : la page publique affiche 45.99 USD sans promo le 11 décembre ; la promo de 30 % (32.19 USD) est réservée aux acheteurs (confirmé). Les guides indiquent 45.99 USD sans mention de promo.
 2. La page Mega Bundle indique 60 packs et 5 972 modèles ; les pages des samplers indiquent encore 59 packs.
 3. La page existante /ps1-horror-assets/ indique 85 sons pour PSX Horror Doors & Locks ; la page itch en indique 81 depuis la v1.1. Non modifié, puisque les pages existantes ne devaient pas changer.
 4. Les pages itch affichent un champ « AI Disclosure » (« AI Assisted, Code, Text » sur les packs 3D, « AI Assisted » sur les packs son). La page 12 conseille de remplir ce champ honnêtement et ne dit rien de contraire sur nos produits.
