@@ -38,6 +38,9 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [Footstep sounds per surface in Godot, Unity and UE5](https://lowbitlab.github.io/footstep-sounds/): surface detection and random takes, with code.
 - [Free CC0 low-poly 3D models for commercial games](https://lowbitlab.github.io/free-cc0-low-poly-models/): Kenney, Quaternius, KayKit, Poly Haven and others, with their stated licences.
 - [Stardew Valley style tilesets: 16x16 top-down tiles](https://lowbitlab.github.io/stardew-style-tileset/): 16 x 16 tiles, 16x16 vs 32x32 with numbers, pixel-art engine settings and a cozy game asset list.
+- [Cozy farm pixel art assets](https://lowbitlab.github.io/cozy-farm-pixel-art/): what a cozy farming game needs (tiles, crops, buildings, animals, tools, UI, sounds), sizes on a 16 px grid, palettes, a style check, and the Honeyfield packs, bundle and free samples.
+- [16x16 vs 32x32 tilesets](https://lowbitlab.github.io/16x16-vs-32x32-tileset/): tiles on screen at four base resolutions, camera zoom, detail, workload, and pixel-perfect settings in Godot 4 and Unity.
+- [Pixel art farm animals](https://lowbitlab.github.io/pixel-art-farm-animals/): canvas sizes, four directions, frame counts and timing at 16x16, animation basics and sprite sheet import in Godot 4 and Unity.
 - [Can I use this asset in a commercial game?](https://lowbitlab.github.io/asset-licenses/): CC0, CC BY, CC BY-SA, CC BY-NC and royalty-free explained.
 - [How to make money from indie games](https://lowbitlab.github.io/make-money-indie-games/): realistic income options with public sources.
 - [Selling game assets on itch.io: the steps that matter](https://lowbitlab.github.io/sell-game-assets-itch/): files, page, cover size, description, price, free samples and bundles.
