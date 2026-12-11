@@ -1,3 +1,4 @@
 # GitHub Pages builds this site with Jekyll. Keep internal notes out of the published site.
 exclude:
   - SEO_LOT1.md
+  - SEO_LOT2.md

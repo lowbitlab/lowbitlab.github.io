@@ -1,0 +1,229 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VHS effect and CRT shader for Godot, Unity and DaVinci Resolve</title>
+<meta name="description" content="The layers of a VHS and CRT look, a Godot 4 CRT shader you can paste, the Unity URP Full Screen Pass steps, and how to build a VHS effect in the free DaVinci Resolve.">
+<link rel="canonical" href="https://lowbitlab.github.io/vhs-crt-effect/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="VHS effect and CRT shader for Godot, Unity and DaVinci Resolve">
+<meta property="og:description" content="The layers of a VHS and CRT look, a Godot 4 CRT shader you can paste, the Unity URP Full Screen Pass steps, and how to build a VHS effect in the free DaVinci Resolve.">
+<meta property="og:url" content="https://lowbitlab.github.io/vhs-crt-effect/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgyMC5wbmc=/original/KeSfrz.png">
+<meta property="article:published_time" content="2026-12-11">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "How to make a VHS effect and a CRT shader",
+ "description": "The layers of a VHS and CRT look, a Godot 4 CRT shader you can paste, the Unity URP Full Screen Pass steps, and how to build a VHS effect in the free DaVinci Resolve.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgyMC5wbmc=/original/KeSfrz.png",
+ "url": "https://lowbitlab.github.io/vhs-crt-effect/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/vhs-crt-effect/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-11",
+ "dateModified": "2026-12-11",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Plan the layers",
+   "text": "Soft resolution, colour bleed, line wobble, tracking band, noise, lifted blacks, scanlines, curvature and vignette, in that order."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Godot 4",
+   "text": "Add a CanvasLayer with a Full Rect ColorRect and a canvas_item shader that reads hint_screen_texture."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Unity URP",
+   "text": "Create a Fullscreen Shader Graph with a URP Sample Buffer node set to BlitSource and use it in a Full Screen Pass Renderer Feature."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "DaVinci Resolve",
+   "text": "Grade with curves and saturation, soften, add a LUT, and composite a VHS overlay clip in Screen or Overlay mode."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Tune by eye",
+   "text": "Keep each layer light enough to read the scene and tie scanlines and noise to a fixed line count."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "CRT & VHS Screen Shader for Godot 4",
+ "description": "A full-screen CRT and VHS shader for Godot 4 with 8 presets, 16 on/off effects and 58 settings; includes an untested Unity URP version.",
+ "image": "https://img.itch.zone/aW1nLzMxNzE3NzIzLnBuZw==/original/eD6Kxq.png",
+ "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
+  "price": "5.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>How to make a VHS effect and a CRT shader</h1>
+<p class="answer">A VHS effect is a stack of small faults: softer colour, a red and cyan bleed, line wobble, a rolling tracking band, grain and lifted blacks, finished with a CRT layer of scanlines, curvature and a vignette. In Godot 4 you draw it with a screen-reading shader on a full-screen ColorRect, in Unity URP with a Fullscreen Shader Graph in a Full Screen Pass Renderer Feature, and in DaVinci Resolve with grading nodes, a LUT and overlay clips.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgyMC5wbmc=/original/KeSfrz.png" width="1280" height="720" alt="Split screen of a 3D office corridor: on the left the clean render with an on-screen PLAY label, RENTAL TAPE and a date stamp of NOV 01 1994 11:42 PM; on the right the same view through a curved CRT with colour bleed, noise and a tracking band">
+<figcaption>Before and after: the same corridor without and with a tape and CRT layer.</figcaption>
+</figure>
+
+<section id="layers">
+<h2>The layers of a VHS and CRT look</h2>
+<p>A VHS effect is not one filter. It is a stack of small faults, and the look improves when you can switch each one on and off. Apply them in this order, on the finished image:</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Layer</th><th>What it imitates</th><th>Start with</th></tr></thead>
+<tbody>
+<tr><td>Softer, lower resolution</td><td>A tape holds far less detail than a modern screen</td><td>A slight blur, or render at a lower resolution</td></tr>
+<tr><td>Colour bleed</td><td>Colour on tape is blurrier than brightness, so red and cyan drift sideways</td><td>Shift red and blue by 2 to 4 pixels in opposite directions</td></tr>
+<tr><td>Line wobble</td><td>An unstable picture from a worn tape or machine</td><td>Move each line a pixel or two, at random</td></tr>
+<tr><td>Tracking band</td><td>The band of snow that rolls through a badly tracked tape</td><td>A thin noisy strip moving slowly down the screen</td></tr>
+<tr><td>Noise</td><td>Tape grain</td><td>Small, changing every frame, low strength</td></tr>
+<tr><td>Lifted blacks, faded colour</td><td>A CRT is never pure black, a tape loses saturation</td><td>Raise blacks by about 5 %, lower saturation a little</td></tr>
+<tr><td>Scanlines</td><td>The visible lines of a CRT</td><td>One dark line per line of a 240-line picture</td></tr>
+<tr><td>Curvature and vignette</td><td>The curved glass of an old TV</td><td>A light barrel distortion, darker corners</td></tr>
+<tr><td>On-screen text</td><td>Camcorder or VCR display</td><td>PLAY, a date stamp, a pixel font</td></tr>
+</tbody>
+</table>
+</div>
+<p>Make scanlines and noise follow a fixed virtual line count (240, for example) rather than the real screen height, so the look stays the same at 720p, 1080p and 4K.</p>
+</section>
+
+<section id="godot">
+<h2>CRT shader in Godot 4</h2>
+<p>In Godot 4 a full-screen effect is a <code>canvas_item</code> shader that reads the screen. The <a href="https://docs.godotengine.org/en/stable/tutorials/shaders/screen-reading_shaders.html" rel="noopener">screen-reading shaders page</a> of the Godot docs explains the <code>hint_screen_texture</code> sampler used below.</p>
+<ol>
+<li>Add a CanvasLayer to your main scene, and a ColorRect inside it.</li>
+<li>Set the ColorRect's anchors preset to Full Rect and its Mouse Filter to Ignore, so it covers the screen without catching clicks.</li>
+<li>Give it a new ShaderMaterial with a new Shader, and paste the code below.</li>
+</ol>
+<pre><code>shader_type canvas_item;
+
+uniform sampler2D screen_texture : hint_screen_texture, repeat_disable, filter_linear;
+uniform float lines = 240.0;         // virtual line count
+uniform float bleed = 0.004;         // red and cyan offset
+uniform float wobble = 0.002;        // line jitter
+uniform float noise_amount = 0.06;
+uniform float curve = 0.12;          // screen curvature
+uniform float band_speed = 0.07;     // tracking band speed
+
+float rand(vec2 p) {
+	return fract(sin(dot(p, vec2(12.9898, 78.233))) * 43758.5453);
+}
+
+void fragment() {
+	vec2 c = SCREEN_UV - 0.5;
+	vec2 uv = 0.5 + c * (1.0 + curve * dot(c, c));
+	if (uv.x &lt; 0.0 || uv.x &gt; 1.0 || uv.y &lt; 0.0 || uv.y &gt; 1.0) {
+		COLOR = vec4(0.0, 0.0, 0.0, 1.0);
+	} else {
+		float row = floor(uv.y * lines);
+		float jitter = (rand(vec2(row, floor(TIME * 30.0))) - 0.5) * wobble;
+		float band = smoothstep(0.03, 0.0, abs(uv.y - fract(TIME * band_speed)));
+		uv.x += jitter + band * 0.01;
+		vec3 col = vec3(
+			texture(screen_texture, uv + vec2(bleed, 0.0)).r,
+			texture(screen_texture, uv).g,
+			texture(screen_texture, uv - vec2(bleed, 0.0)).b);
+		col += (rand(uv * 640.0 + TIME) - 0.5) * (noise_amount + band * 0.5);
+		col *= 0.8 + 0.2 * abs(sin(uv.y * lines * PI));
+		col = col * 0.9 + 0.05;
+		col *= 1.0 - 0.8 * dot(c, c);
+		COLOR = vec4(col, 1.0);
+	}
+}</code></pre>
+<p>Each uniform is one layer from the table, so you can tune or zero it in the Inspector. Set <code>curve</code> to 0 for a flat screen, raise <code>bleed</code> for a more worn tape, and set <code>band_speed</code> to 0 to stop the tracking band. The code is a starting point we wrote and checked for syntax; tune the values by eye in your own scene. Many more community shaders are on <a href="https://godotshaders.com/?s=crt" rel="noopener">Godot Shaders</a>; each shader page there states its own licence, so check it before shipping.</p>
+</section>
+
+<section id="unity">
+<h2>CRT shader in Unity (URP)</h2>
+<p>In the Universal Render Pipeline, full-screen effects go through the Full Screen Pass Renderer Feature. The steps from the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/custom-post-processing/custom-effect-low-code" rel="noopener">Unity manual</a> are:</p>
+<ol>
+<li>In the Project window, choose Create, Shader Graph, URP, Fullscreen Shader Graph.</li>
+<li>In the graph, add a URP Sample Buffer node and set its Source Buffer to BlitSource: that is the camera image.</li>
+<li>Build the layers with nodes: sample the buffer three times with small UV offsets for the colour bleed, multiply by a sine of the screen Y for scanlines, add a Simple Noise node for grain.</li>
+<li>Create a Material that uses the graph.</li>
+<li>Select your Universal Renderer asset, click Add Renderer Feature, choose Full Screen Pass Renderer Feature and set its Pass Material to your material. The default injection point is After Rendering Post Processing.</li>
+</ol>
+<p>If you only need the colour of tape and not the distortion, a colour lookup table on the URP Volume does it without any custom shader.</p>
+</section>
+
+<section id="resolve">
+<h2>VHS effect in DaVinci Resolve</h2>
+<p>Blackmagic's <a href="https://www.blackmagicdesign.com/products/davinciresolve/studio" rel="noopener">Studio page</a> lists analog damage among the extra Resolve FX of the paid DaVinci Resolve Studio, and film grain among its extra tools. In the free version you can build the look by hand:</p>
+<ol>
+<li>On the Color page, lift the shadows and lower the highlights with the curves, so blacks turn grey and whites stop clipping.</li>
+<li>Lower saturation a little and push the image slightly warm or slightly green.</li>
+<li>Soften the picture slightly with the Blur palette on its own node.</li>
+<li>Apply a VHS-style .cube LUT on a node if you have one, after your own corrections.</li>
+<li>On the Edit page, put a VHS overlay clip (noise, tracking lines, date stamp) on a track above your footage and set its Composite Mode to Screen or Overlay in the Inspector.</li>
+<li>Add tape hiss on the audio track: half of the illusion is the sound.</li>
+</ol>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgzNS5wbmc=/original/Zro1gR.png" width="1280" height="720" alt="Colour bar test pattern on a curved CRT screen with fine scanlines, a yellow circle, a cyan triangle and a TEST label, with the date stamp NOV 01 1994 11:42 PM">
+<figcaption>Colour bars show the scanlines, the curvature and the vignette clearly; useful for tuning.</figcaption>
+</figure>
+
+<section id="next">
+<h2>A ready shader with presets</h2>
+<p>If you would rather tune presets than write the shader, our <a href="https://lowbitlab.itch.io/crt-vhs-screen-shader" rel="noopener">CRT &amp; VHS Screen Shader for Godot 4</a> (5.99 USD on itch.io when checked on 11 Dec 2026) has 8 presets, from a clean CRT to a broadcast intrusion, with 16 on/off switches and 58 settings, a ready CanvasLayer scene and a GDScript controller. Its page says it was tested in Godot 4.3 and 4.7; a Unity URP version is included but, in the page's own words, not yet tested inside the Unity editor, so treat it as experimental. The free sample in the download list is the Godot shader with 2 presets (Clean CRT and Rental Tape). The page's licence: use in commercial and non-commercial games and apps, royalty-free, unlimited projects; the shader may be modified; no credit required; no resale or redistribution of the shader or the pack, as is or modified.</p>
+<p>For the full PS1 picture under the tape (low resolution, small textures, fog), see the <a href="../godot-ps1-graphics/">Godot 4</a> and <a href="../unity-ps1-graphics/">Unity</a> guides. For the kind of horror game this look usually serves, see <a href="../puppet-combo-style/">Puppet Combo style</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../puppet-combo-style/">Puppet Combo style: how to make a VHS-era PS1 horror game</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+<li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
