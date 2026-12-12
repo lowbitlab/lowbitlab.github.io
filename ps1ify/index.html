@@ -22,16 +22,115 @@
 <meta name="twitter:card" content="summary_large_image">
 <link rel="stylesheet" href="style.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"WebApplication","name":"PS1-Style Filter Online","url":"https://lowbitlab.github.io/ps1ify/","applicationCategory":"MultimediaApplication","operatingSystem":"Any (web browser)","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"creator":{"@type":"Organization","name":"Lowbit Lab","url":"https://lowbitlab.itch.io"}}
-</script>
-<script type="application/ld+json">
-{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[
-{"@type":"Question","name":"What is the PS1 look?","acceptedAnswer":{"@type":"Answer","text":"It is the picture of a 1990s 32-bit console game: low resolution (around 320 x 240), few colours with visible dither, blocky nearest-filtered textures, fog and a soft CRT image. This tool recreates the resolution, colour depth, dither, scanlines and fog. It is an approximation, not an emulator."}},
-{"@type":"Question","name":"What is dithering?","acceptedAnswer":{"@type":"Answer","text":"Dithering mixes pixels of two nearby colours in a fixed pattern, so a smooth gradient still looks smooth with few colours instead of showing hard bands. This tool uses a 4 x 4 Bayer pattern, a classic ordered dither. The slider sets how strong it is."}},
-{"@type":"Question","name":"What is 15-bit colour?","acceptedAnswer":{"@type":"Answer","text":"5 bits per channel: 32 levels of red, 32 of green and 32 of blue, 32,768 colours in total. The 64 and 16 colour presets pick a palette that fits your image."}},
-{"@type":"Question","name":"Is it free?","acceptedAnswer":{"@type":"Answer","text":"Yes. No account, no limit. The small credit in the corner is on by default and you can switch it off."}},
-{"@type":"Question","name":"Are my images uploaded?","acceptedAnswer":{"@type":"Answer","text":"No. Photos and 3D models are processed by JavaScript inside your browser tab and never leave your device. The page has no analytics and sets no cookies. The only files it loads are its own, and the 3D viewer code when you open the 3D tab."}}
-]}
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "PS1-Style Filter Online",
+   "url": "https://lowbitlab.github.io/ps1ify/",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Any (web browser)",
+   "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "USD"
+   },
+   "creator": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.itch.io"
+   }
+  },
+  {
+   "@type": "FAQPage",
+   "url": "https://lowbitlab.github.io/ps1ify/",
+   "mainEntity": [
+    {
+     "@type": "Question",
+     "name": "What is the PS1 look?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "It is the picture of a 1990s 32-bit console game: low resolution (around 320 x 240), few colours with visible dither, blocky nearest-filtered textures, fog and a soft CRT image. This tool recreates the resolution, colour depth, dither, scanlines and fog. It is an approximation, not an emulator."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Does it warp or wobble the picture like old hardware did?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No, on purpose. Textures are drawn straight and nothing in the 3D view snaps or jitters, so the result stays clean and readable."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is dithering?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Dithering mixes pixels of two nearby colours in a fixed pattern, so a smooth gradient still looks smooth with few colours instead of showing hard bands. This tool uses a 4 x 4 Bayer pattern, a classic ordered dither. The slider sets how strong it is."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "What is 15-bit colour?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "5 bits per channel: 32 levels of red, 32 of green and 32 of blue, 32,768 colours in total. The 64 and 16 colour presets pick a palette that fits your image."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Is it free?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Yes. No account, no limit. The small credit in the corner is on by default and you can switch it off."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Are my images uploaded?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "No. Photos and 3D models are processed by JavaScript inside your browser tab and never leave your device. The page has no analytics and sets no cookies. The only files it loads are its own, and the 3D viewer code when you open the 3D tab."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Which files work?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "Photos: whatever your browser can open (JPG, PNG, WebP, GIF). 3D: a single binary glTF file (.glb); files compressed with Draco, meshopt or KTX2 are not supported. Textures are drawn without smoothing. Large photos are shrunk in your browser, which can take a second."
+     }
+    },
+    {
+     "@type": "Question",
+     "name": "Where do the sample models come from?",
+     "acceptedAnswer": {
+      "@type": "Answer",
+      "text": "They are three small low-poly models made by Lowbit Lab, in the style of our packs."
+     }
+    }
+   ]
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS1-Style Filter Online: turn any photo or 3D model into a retro 32-bit image",
+     "item": "https://lowbitlab.github.io/ps1ify/"
+    }
+   ]
+  }
+ ]
+}
 </script>
 </head>
 <body>

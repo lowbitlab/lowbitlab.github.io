@@ -18,78 +18,157 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "HowTo",
- "name": "How to make a VHS effect and a CRT shader",
- "description": "The layers of a VHS and CRT look, a Godot 4 CRT shader you can paste, the Unity URP Full Screen Pass steps, and how to build a VHS effect in the free DaVinci Resolve.",
- "image": "https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgyMC5wbmc=/original/KeSfrz.png",
- "url": "https://lowbitlab.github.io/vhs-crt-effect/",
- "mainEntityOfPage": "https://lowbitlab.github.io/vhs-crt-effect/",
- "inLanguage": "en",
- "datePublished": "2026-12-11",
- "dateModified": "2026-12-11",
- "author": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "step": [
+ "@graph": [
   {
-   "@type": "HowToStep",
-   "position": 1,
-   "name": "Plan the layers",
-   "text": "Soft resolution, colour bleed, line wobble, tracking band, noise, lifted blacks, scanlines, curvature and vignette, in that order."
+   "@type": "HowTo",
+   "name": "How to make a VHS effect and a CRT shader",
+   "description": "The layers of a VHS and CRT look, a Godot 4 CRT shader you can paste, the Unity URP Full Screen Pass steps, and how to build a VHS effect in the free DaVinci Resolve.",
+   "image": "https://img.itch.zone/aW1hZ2UvNTI4NTQ4NS8zMTczMTgyMC5wbmc=/original/KeSfrz.png",
+   "url": "https://lowbitlab.github.io/vhs-crt-effect/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/vhs-crt-effect/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "step": [
+    {
+     "@type": "HowToSection",
+     "position": 1,
+     "name": "CRT shader in Godot 4",
+     "itemListElement": [
+      {
+       "@type": "HowToStep",
+       "position": 1,
+       "text": "Add a CanvasLayer to your main scene, and a ColorRect inside it."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 2,
+       "text": "Set the ColorRect's anchors preset to Full Rect and its Mouse Filter to Ignore, so it covers the screen without catching clicks."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 3,
+       "text": "Give it a new ShaderMaterial with a new Shader, and paste the code below."
+      }
+     ]
+    },
+    {
+     "@type": "HowToSection",
+     "position": 2,
+     "name": "CRT shader in Unity (URP)",
+     "itemListElement": [
+      {
+       "@type": "HowToStep",
+       "position": 1,
+       "text": "In the Project window, choose Create, Shader Graph, URP, Fullscreen Shader Graph."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 2,
+       "text": "In the graph, add a URP Sample Buffer node and set its Source Buffer to BlitSource: that is the camera image."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 3,
+       "text": "Build the layers with nodes: sample the buffer three times with small UV offsets for the colour bleed, multiply by a sine of the screen Y for scanlines, add a Simple Noise node for grain."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 4,
+       "text": "Create a Material that uses the graph."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 5,
+       "text": "Select your Universal Renderer asset, click Add Renderer Feature, choose Full Screen Pass Renderer Feature and set its Pass Material to your material. The default injection point is After Rendering Post Processing."
+      }
+     ]
+    },
+    {
+     "@type": "HowToSection",
+     "position": 3,
+     "name": "VHS effect in DaVinci Resolve",
+     "itemListElement": [
+      {
+       "@type": "HowToStep",
+       "position": 1,
+       "text": "On the Color page, lift the shadows and lower the highlights with the curves, so blacks turn grey and whites stop clipping."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 2,
+       "text": "Lower saturation a little and push the image slightly warm or slightly green."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 3,
+       "text": "Soften the picture slightly with the Blur palette on its own node."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 4,
+       "text": "Apply a VHS-style .cube LUT on a node if you have one, after your own corrections."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 5,
+       "text": "On the Edit page, put a VHS overlay clip (noise, tracking lines, date stamp) on a track above your footage and set its Composite Mode to Screen or Overlay in the Inspector."
+      },
+      {
+       "@type": "HowToStep",
+       "position": 6,
+       "text": "Add tape hiss on the audio track: half of the illusion is the sound."
+      }
+     ]
+    }
+   ]
   },
   {
-   "@type": "HowToStep",
-   "position": 2,
-   "name": "Godot 4",
-   "text": "Add a CanvasLayer with a Full Rect ColorRect and a canvas_item shader that reads hint_screen_texture."
+   "@type": "Product",
+   "name": "CRT & VHS Screen Shader for Godot 4",
+   "description": "A full-screen CRT and VHS shader for Godot 4 with 8 presets, 16 on/off effects and 58 settings; includes an untested Unity URP version.",
+   "image": "https://img.itch.zone/aW1nLzMxNzE3NzIzLnBuZw==/original/eD6Kxq.png",
+   "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
+    "price": "5.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
   },
   {
-   "@type": "HowToStep",
-   "position": 3,
-   "name": "Unity URP",
-   "text": "Create a Fullscreen Shader Graph with a URP Sample Buffer node set to BlitSource and use it in a Full Screen Pass Renderer Feature."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 4,
-   "name": "DaVinci Resolve",
-   "text": "Grade with curves and saturation, soften, add a LUT, and composite a VHS overlay clip in Screen or Overlay mode."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 5,
-   "name": "Tune by eye",
-   "text": "Keep each layer light enough to read the scene and tie scanlines and noise to a fixed line count."
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to make a VHS effect and a CRT shader",
+     "item": "https://lowbitlab.github.io/vhs-crt-effect/"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Product",
- "name": "CRT & VHS Screen Shader for Godot 4",
- "description": "A full-screen CRT and VHS shader for Godot 4 with 8 presets, 16 on/off effects and 58 settings; includes an untested Unity URP version.",
- "image": "https://img.itch.zone/aW1nLzMxNzE3NzIzLnBuZw==/original/eD6Kxq.png",
- "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
- "brand": {
-  "@type": "Brand",
-  "name": "Lowbit Lab"
- },
- "offers": {
-  "@type": "Offer",
-  "url": "https://lowbitlab.itch.io/crt-vhs-screen-shader",
-  "price": "5.99",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
- }
 }
 </script>
 </head>
