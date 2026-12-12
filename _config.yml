@@ -4,3 +4,5 @@ exclude:
   - SEO_LOT2.md
   - SEO_LOT3.md
   - SEO_LOT4.md
+  - JSONLD_REPORT.md
+  - tools

@@ -19,78 +19,96 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "HowTo",
- "name": "PS2 style graphics in Godot: a step-by-step setup",
- "description": "PS2 style graphics in Godot 4, setting by setting: Linear Mipmap and Per-Vertex materials, Scaling 3D at 0.4 with bilinear upscaling, mipmap bias, depth fog, glow, and what to turn off.",
- "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4Mi5naWY=/original/PGHwYS.gif",
- "url": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
- "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
- "inLanguage": "en",
- "datePublished": "2026-12-12",
- "dateModified": "2026-12-12",
- "author": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "step": [
+ "@graph": [
   {
-   "@type": "HowToStep",
-   "position": 1,
-   "name": "Project settings",
-   "text": "Scaling 3D Mode Bilinear, Scale 0.4 to 0.5, Texture Mipmap Bias about 1.3, anisotropic filtering and MSAA 3D off, soft shadow filter quality Hard."
+   "@type": "HowTo",
+   "name": "PS2 style graphics in Godot: a step-by-step setup",
+   "description": "PS2 style graphics in Godot 4, setting by setting: Linear Mipmap and Per-Vertex materials, Scaling 3D at 0.4 with bilinear upscaling, mipmap bias, depth fog, glow, and what to turn off.",
+   "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4Mi5naWY=/original/PGHwYS.gif",
+   "url": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Step 1: project settings",
+     "text": "Open Project, Project Settings and switch on Advanced Settings. The names below are the property paths from the ProjectSettings reference."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Step 2: materials",
+     "text": "On every StandardMaterial3D, in the BaseMaterial3D sections:"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Step 3: fog, glow and tone in a WorldEnvironment",
+     "text": "Add a WorldEnvironment node with a new Environment. The property names are from the Environment reference."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Step 4: what to turn off",
+     "text": "Each of these makes a scene read as modern at once. In the same Environment, leave SSAO, SSIL, SDFGI, SSR and Volumetric Fog disabled. On your lights, keep Shadow on for one or two key lamps only; small fill lights should cast none. On the Camera3D, leave the Depth of Field options off in its attributes."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Step 5: test with a known scene",
+     "text": "Settings are hard to judge on a cube. Build one room with real furniture, put a single warm lamp in it, and walk through at 768 x 432. You should see soft but readable textures, a pool of light that follows the vertices, fog swallowing the end of the corridor and a small halo around the lamp. If textures look crisp and shimmering, check the material filter and the mipmap bias first."
+    }
+   ]
   },
   {
-   "@type": "HowToStep",
-   "position": 2,
-   "name": "Materials",
-   "text": "Filter Linear Mipmap, Shading Mode Per-Vertex, Specular Mode Disabled on matte surfaces, vertex colour as albedo, 256 to 512 px textures."
+   "@type": "Product",
+   "name": "PS2 Horror Apartment",
+   "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+   "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+   "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+    "price": "7.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
   },
   {
-   "@type": "HowToStep",
-   "position": 3,
-   "name": "Fog, glow and tone",
-   "text": "WorldEnvironment with depth fog, glow with a small bloom, Filmic or AgX tonemap and slightly lower saturation."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 4,
-   "name": "Turn off modern effects",
-   "text": "SSAO, SSIL, SDFGI, SSR, volumetric fog and depth of field off; shadows on one or two lights only."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 5,
-   "name": "Test in a furnished room",
-   "text": "Walk a real room at 768 x 432 and check filtering, light pools, fog and glow."
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS2 style graphics in Godot: a step-by-step setup",
+     "item": "https://lowbitlab.github.io/ps2-style-graphics-godot/"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Product",
- "name": "PS2 Horror Apartment",
- "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
- "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
- "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
- "brand": {
-  "@type": "Brand",
-  "name": "Lowbit Lab"
- },
- "offers": {
-  "@type": "Offer",
-  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
-  "price": "7.99",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
- }
 }
 </script>
 </head>

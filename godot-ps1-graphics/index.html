@@ -18,84 +18,102 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "HowTo",
- "name": "How to make PS1 style graphics in Godot 4",
- "description": "Step by step PS1 graphics in Godot 4: a 320 x 240 viewport, nearest filtering, per-vertex light, depth fog and a PS1 shader for Godot 4 with vertex snapping.",
- "image": "https://lowbitlab.github.io/img/godot-ps1-look-fog.jpg",
- "url": "https://lowbitlab.github.io/godot-ps1-graphics/",
- "mainEntityOfPage": "https://lowbitlab.github.io/godot-ps1-graphics/",
- "inLanguage": "en",
- "datePublished": "2026-12-11",
- "dateModified": "2026-12-11",
- "author": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "step": [
+ "@graph": [
   {
-   "@type": "HowToStep",
-   "position": 1,
-   "name": "Render at a low resolution",
-   "text": "Set the viewport to 320 x 240, stretch mode viewport and scale mode integer in Project Settings."
+   "@type": "HowTo",
+   "name": "How to make PS1 style graphics in Godot 4",
+   "description": "Step by step PS1 graphics in Godot 4: a 320 x 240 viewport, nearest filtering, per-vertex light, depth fog and a PS1 shader for Godot 4 with vertex snapping.",
+   "image": "https://lowbitlab.github.io/img/godot-ps1-look-fog.jpg",
+   "url": "https://lowbitlab.github.io/godot-ps1-graphics/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/godot-ps1-graphics/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-11",
+   "dateModified": "2026-12-11",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Step 1: render at a low resolution",
+     "text": "In Project Settings, set the viewport to the PS1-like size and let Godot scale it up. The multiple resolutions page of the Godot docs explains each option. In project.godot it looks like this:"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Step 2: nearest filtering on every texture",
+     "text": "In Godot 4 the filter is set on the material, not on the texture import. On each StandardMaterial3D, open Sampling and set Filter to Nearest. If you write your own shader, use the filter_nearest hint on the sampler, as in the shader below. Keep textures at 64 to 256 px so the texels are visible at 320 x 240."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Step 3: per-vertex light",
+     "text": "On StandardMaterial3D, set Shading Mode to Per-Vertex. In a shader, add the vertex_lighting render mode. Light is then computed at the vertices and blended across each triangle, which gives the soft, blocky light of the era. Keep your meshes low-poly so the effect is visible, and avoid real-time soft shadows."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Step 4: fog",
+     "text": "Add a WorldEnvironment node, enable Fog and set Fog Mode to Depth (Godot 4.3 and later). Set Depth Begin and Depth End so the fog is solid before the camera's far plane, and give it the colour of your sky or of darkness. Fog hides the end of the level the way the console hid its short draw distance."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Step 5: the PS1 shader (vertex snapping and affine textures)",
+     "text": "This spatial shader snaps each vertex to the low-resolution pixel grid and can interpolate UVs without perspective correction, which is what made PS1 textures swim. Paste it into a new ShaderMaterial. All built-ins it uses are listed in the spatial shader reference."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Step 6: fewer colours and dithering",
+     "text": "The last step is the colour depth: round each channel to 32 levels (5 bits) and add an ordered 4 x 4 Bayer dither before rounding. You can do it per material in the fragment function, or once on the finished image with a screen shader on a full-screen ColorRect. Doing it on the finished image keeps every object consistent."
+    }
+   ]
   },
   {
-   "@type": "HowToStep",
-   "position": 2,
-   "name": "Use nearest filtering",
-   "text": "Set Sampling, Filter to Nearest on every StandardMaterial3D, or use the filter_nearest hint in shaders."
+   "@type": "Product",
+   "name": "PSX Retro Shader Kit for Godot 4",
+   "description": "Godot 4 shaders for a PS1 look: low-resolution screen, 15-bit colour with dithering, per-vertex light, fog, CRT and VHS.",
+   "image": "https://img.itch.zone/aW1nLzMxNzM1OTA2LnBuZw==/original/SbxSh4.png",
+   "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
+    "price": "4.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
   },
   {
-   "@type": "HowToStep",
-   "position": 3,
-   "name": "Use per-vertex light",
-   "text": "Set Shading Mode to Per-Vertex, or the vertex_lighting render mode in shaders."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 4,
-   "name": "Add fog",
-   "text": "Enable Fog in a WorldEnvironment with Fog Mode Depth and set its begin and end distances."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 5,
-   "name": "Add the PS1 shader",
-   "text": "Use a spatial shader that snaps vertices to a 320 x 240 grid and blends in affine UVs."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 6,
-   "name": "Reduce colours and dither",
-   "text": "Round each channel to 5 bits with an ordered 4 x 4 Bayer dither, per material or on the final image."
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "How to make PS1 style graphics in Godot 4",
+     "item": "https://lowbitlab.github.io/godot-ps1-graphics/"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Product",
- "name": "PSX Retro Shader Kit for Godot 4",
- "description": "Godot 4 shaders for a PS1 look: low-resolution screen, 15-bit colour with dithering, per-vertex light, fog, CRT and VHS.",
- "image": "https://img.itch.zone/aW1nLzMxNzM1OTA2LnBuZw==/original/SbxSh4.png",
- "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
- "brand": {
-  "@type": "Brand",
-  "name": "Lowbit Lab"
- },
- "offers": {
-  "@type": "Offer",
-  "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
-  "price": "4.99",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
- }
 }
 </script>
 </head>

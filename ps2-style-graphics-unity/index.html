@@ -19,78 +19,96 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "HowTo",
- "name": "PS2 style graphics in Unity: URP and Built-in setup",
- "description": "PS2 style graphics in Unity step by step: bilinear textures with mipmaps, URP Render Scale and Bilinear upscaling, per-vertex additional lights, Simple Lit, fog, bloom, and what to switch off.",
- "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk0MC5wbmc=/original/KR2l1x.png",
- "url": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
- "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
- "inLanguage": "en",
- "datePublished": "2026-12-12",
- "dateModified": "2026-12-12",
- "author": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "step": [
+ "@graph": [
   {
-   "@type": "HowToStep",
-   "position": 1,
-   "name": "Texture import",
-   "text": "Generate Mipmap on, Filter Mode Bilinear or Trilinear, low Aniso Level, Max Size 256 or 512."
+   "@type": "HowTo",
+   "name": "PS2 style graphics in Unity: URP and Built-in setup",
+   "description": "PS2 style graphics in Unity step by step: bilinear textures with mipmaps, URP Render Scale and Bilinear upscaling, per-vertex additional lights, Simple Lit, fog, bloom, and what to switch off.",
+   "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk0MC5wbmc=/original/KR2l1x.png",
+   "url": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Step 1: texture import settings",
+     "text": "With all the scene's textures selected at once, change these four fields and press Apply (names from the Default texture type reference):"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Step 2: the URP Asset",
+     "text": "Select the URP Asset used by your Quality level. Property names are from the URP Asset reference."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Step 3: materials",
+     "text": "Use the Simple Lit shader instead of Lit. It skips the physically based reflections that make surfaces look modern, and its Specular Highlights option can be turned off for matte walls and fabric. If your models carry baked grime in vertex colours, you will need a shader that reads them: a short Shader Graph with a Vertex Color node multiplied into Base Color does it."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Step 4: fog and post-processing",
+     "text": "Open Window, Rendering, Lighting, and in the Environment tab, Other Settings, tick Fog. Set Fog Mode to Linear with Start about 5 m and End about 40 m indoors, or Exponential Squared with a small Density outdoors (Lighting window reference). Add a Global Volume with a new profile. Add Bloom with Threshold around 0.9, Intensity 0.3 to 0.6 and Scatter 0.7; the Bloom reference notes that Intensity 0 means off. Add Film Grain with a low Intensity, and Color Adjustments with Saturation around -10 for a slightly faded image. Tick Post Processing on the Camera, or none of the Volume shows."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Step 5: what to turn off",
+     "text": "Remove the Screen Space Ambient Occlusion Renderer Feature from the URP Renderer if your template added it. Leave Depth of Field, Motion Blur, Chromatic Aberration and Lens Distortion out of the Volume. Set Reflection Probes to a single baked probe, or none. Bake lighting with Mixed or Baked lights where the scene is static, and let only one or two real-time lights cast shadows."
+    }
+   ]
   },
   {
-   "@type": "HowToStep",
-   "position": 2,
-   "name": "URP Asset",
-   "text": "Render Scale 0.4 to 0.5, Upscaling Filter Bilinear, MSAA off, Additional Lights Per Vertex, Soft Shadows off."
+   "@type": "Product",
+   "name": "PS2 Horror Apartment",
+   "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+   "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+   "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+    "price": "7.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
   },
   {
-   "@type": "HowToStep",
-   "position": 3,
-   "name": "Materials",
-   "text": "Simple Lit instead of Lit, Specular Highlights off on matte surfaces, a Shader Graph for vertex colours if needed."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 4,
-   "name": "Fog and post-processing",
-   "text": "Linear fog in the Lighting window, a Global Volume with Bloom, Film Grain and Color Adjustments."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 5,
-   "name": "Turn off modern effects",
-   "text": "No SSAO renderer feature, no depth of field, motion blur, chromatic aberration or lens distortion; bake lighting where possible."
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS2 style graphics in Unity: URP and Built-in setup",
+     "item": "https://lowbitlab.github.io/ps2-style-graphics-unity/"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Product",
- "name": "PS2 Horror Apartment",
- "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
- "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
- "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
- "brand": {
-  "@type": "Brand",
-  "name": "Lowbit Lab"
- },
- "offers": {
-  "@type": "Offer",
-  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
-  "price": "7.99",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
- }
 }
 </script>
 </head>

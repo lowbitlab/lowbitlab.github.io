@@ -19,84 +19,102 @@
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
- "@type": "HowTo",
- "name": "PS2 style graphics in Blender: models, textures and baking",
- "description": "How to get a PS2 style look in Blender: triangle budgets per object, 256 to 512 px textures on Linear, smooth shading, ambient occlusion baked into vertex colours, EEVEE preview and GLB export.",
- "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzkzNy5wbmc=/original/ezN81D.png",
- "url": "https://lowbitlab.github.io/ps2-style-blender/",
- "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-blender/",
- "inLanguage": "en",
- "datePublished": "2026-12-12",
- "dateModified": "2026-12-12",
- "author": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "publisher": {
-  "@type": "Organization",
-  "name": "Lowbit Lab",
-  "url": "https://lowbitlab.github.io/"
- },
- "step": [
+ "@graph": [
   {
-   "@type": "HowToStep",
-   "position": 1,
-   "name": "Set a triangle budget",
-   "text": "100 to 500 triangles for small props, 500 to 2,000 for furniture, up to about 4,000 for large pieces."
+   "@type": "HowTo",
+   "name": "PS2 style graphics in Blender: models, textures and baking",
+   "description": "How to get a PS2 style look in Blender: triangle budgets per object, 256 to 512 px textures on Linear, smooth shading, ambient occlusion baked into vertex colours, EEVEE preview and GLB export.",
+   "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzkzNy5wbmc=/original/ezN81D.png",
+   "url": "https://lowbitlab.github.io/ps2-style-blender/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-blender/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-12",
+   "dateModified": "2026-12-12",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "step": [
+    {
+     "@type": "HowToStep",
+     "position": 1,
+     "name": "Step 1: set a triangle budget per object",
+     "text": "Write the budget down before you open Blender, and check it in the Statistics overlay (Viewport Overlays, Statistics) as you model. These are working targets, not hardware limits:"
+    },
+    {
+     "@type": "HowToStep",
+     "position": 2,
+     "name": "Step 2: model and shade",
+     "text": "Use 12 to 16 segments on cylinders that are close to the camera and 8 on small ones, instead of the 6 or 8 typical of PS1 props. Bevel only silhouette edges, with one segment. A single bevel catches light per vertex and reads as a rounded edge. Use Shade Auto Smooth (Object menu) on rounded objects, so curved parts are smooth while hard corners stay sharp. The PS2 did smooth Gouraud shading, so smooth normals belong in this style. Do not subdivide. If a shape needs a Subdivision Surface modifier to look right, cut the loops by hand and stay within budget."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 3,
+     "name": "Step 3: UVs and textures at 256 to 512 px",
+     "text": "Aim for one texel density across the scene. A 512 px texture on a 4 m wall is 128 px per metre; keep props near that so nothing looks sharper than its neighbour. Paint or photograph-and-repaint textures at 1024 px, then scale them down to 256 or 512. Downscaling keeps soft detail without noise. On every Image Texture node, leave Interpolation on Linear. Closest is the PS1 setting; the Image Texture node reference lists both. Keep colours a little desaturated and avoid pure black and pure white in the texture itself."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 4,
+     "name": "Step 4: bake shadow and grime into vertex colours",
+     "text": "Corner darkness is what sells the era, and baking it is cheaper than any real-time effect. Cycles can bake straight into a Color Attribute, as the Render Baking page explains; the mesh still needs a UV map."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 5,
+     "name": "Step 5: preview the look in EEVEE",
+     "text": "Output properties, Format: Resolution 640 x 448 at 100 %, or 1280 x 896 at 50 %, for a PS2-sized frame. Render properties, Raytracing: off. EEVEE then uses its faster light-probe pipeline, which the Raytracing page calls more stable and less accurate. Render properties, Film, Filter Size: raise it a little, to about 2 px; higher values give softer edges. For bloom, open the Compositor, add a Glare node after Render Layers and set Glare Type to Bloom (Glare node). For fog in stills, enable the Mist pass in View Layer properties and mix it over the image with a grey-blue colour."
+    },
+    {
+     "@type": "HowToStep",
+     "position": 6,
+     "name": "Step 6: export as GLB",
+     "text": "File, Export, glTF 2.0, Format glTF Binary. Under Data, Mesh, Vertex Color, keep Use Vertex Color on Material: the glTF exporter then writes the colours because they multiply Base Color in the node tree. In the engine, set textures to linear filtering with mipmaps and read vertex colours, as shown in PS2 style graphics in Godot and PS2 style graphics in Unity."
+    }
+   ]
   },
   {
-   "@type": "HowToStep",
-   "position": 2,
-   "name": "Model and shade",
-   "text": "More segments on curves, one-segment bevels on silhouettes, Shade Auto Smooth, no subdivision."
+   "@type": "Product",
+   "name": "PS2 Horror Apartment",
+   "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+   "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+   "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+    "price": "7.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
   },
   {
-   "@type": "HowToStep",
-   "position": 3,
-   "name": "UVs and textures",
-   "text": "One texel density, 256 to 512 px textures, Image Texture interpolation Linear."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 4,
-   "name": "Bake into vertex colours",
-   "text": "Cycles bake of Ambient Occlusion or Diffuse light to the Active Color Attribute, multiplied into Base Color."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 5,
-   "name": "Preview in EEVEE",
-   "text": "640 x 448, raytracing off, a slightly larger film filter, Glare node set to Bloom, Mist pass for fog."
-  },
-  {
-   "@type": "HowToStep",
-   "position": 6,
-   "name": "Export GLB",
-   "text": "glTF Binary with Use Vertex Color on Material, then linear filtering with mipmaps in the engine."
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS2 style graphics in Blender: models, textures and baking",
+     "item": "https://lowbitlab.github.io/ps2-style-blender/"
+    }
+   ]
   }
  ]
-}
-</script>
-<script type="application/ld+json">
-{
- "@context": "https://schema.org",
- "@type": "Product",
- "name": "PS2 Horror Apartment",
- "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
- "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
- "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
- "brand": {
-  "@type": "Brand",
-  "name": "Lowbit Lab"
- },
- "offers": {
-  "@type": "Offer",
-  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
-  "price": "7.99",
-  "priceCurrency": "USD",
-  "availability": "https://schema.org/InStock"
- }
 }
 </script>
 </head>
