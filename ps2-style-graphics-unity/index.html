@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS2 style graphics in Unity: URP and Built-in settings</title>
+<meta name="description" content="PS2 style graphics in Unity step by step: bilinear textures with mipmaps, URP Render Scale and Bilinear upscaling, per-vertex additional lights, Simple Lit, fog, bloom, and what to switch off.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps2-style-graphics-unity/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS2 style graphics in Unity: URP and Built-in settings">
+<meta property="og:description" content="PS2 style graphics in Unity step by step: bilinear textures with mipmaps, URP Render Scale and Bilinear upscaling, per-vertex additional lights, Simple Lit, fog, bloom, and what to switch off.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps2-style-graphics-unity/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk0MC5wbmc=/original/KR2l1x.png">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "PS2 style graphics in Unity: URP and Built-in setup",
+ "description": "PS2 style graphics in Unity step by step: bilinear textures with mipmaps, URP Render Scale and Bilinear upscaling, per-vertex additional lights, Simple Lit, fog, bloom, and what to switch off.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk0MC5wbmc=/original/KR2l1x.png",
+ "url": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-unity/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Texture import",
+   "text": "Generate Mipmap on, Filter Mode Bilinear or Trilinear, low Aniso Level, Max Size 256 or 512."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "URP Asset",
+   "text": "Render Scale 0.4 to 0.5, Upscaling Filter Bilinear, MSAA off, Additional Lights Per Vertex, Soft Shadows off."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Materials",
+   "text": "Simple Lit instead of Lit, Specular Highlights off on matte surfaces, a Shader Graph for vertex colours if needed."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Fog and post-processing",
+   "text": "Linear fog in the Lighting window, a Global Volume with Bloom, Film Grain and Color Adjustments."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Turn off modern effects",
+   "text": "No SSAO renderer feature, no depth of field, motion blur, chromatic aberration or lens distortion; bake lighting where possible."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PS2 Horror Apartment",
+ "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+ "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+ "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+  "price": "7.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>PS2 style graphics in Unity: URP and Built-in setup</h1>
+<p class="answer">For PS2 style graphics in Unity, import textures at 256 or 512 px with Bilinear filtering and mipmaps, set the URP Asset&#x27;s Render Scale to 0.4 to 0.5 with the Bilinear upscaling filter, and compute additional lights per vertex. Add fog from the Lighting window and a light bloom in a Volume, and leave out SSAO, soft shadows, depth of field and motion blur.</p>
+<p class="lead">Last checked: <time datetime="2026-12-12">12 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk0MC5wbmc=/original/KR2l1x.png" width="1280" height="720" alt="Lineup of low-poly kitchen and bathroom models titled KITCHEN AND BATHROOM, 20 MODELS, 488 to 2704 triangles each: fridge, sink counter, gas stove, drawers, corner counter, pedestal sink, red folding chair, toilet, Formica table, bathtub, bin, laundry basket, microwave, kettle, dish rack, toaster, range hood, wall cabinet, mirror cabinet and towel rail">
+<figcaption>Props in the PS2 range: hundreds to a few thousand triangles each, with soft 256 px textures.</figcaption>
+</figure>
+
+<section id="recap">
+<h2>What changes from a PS1 setup</h2>
+<p>Coming from a PS1 project, keep the reduced resolution and the vertex light, switch textures from Point to Bilinear with mipmaps, drop the vertex-snapping shader, and add bloom. The reasons are on the <a href="../ps2-style-graphics/">PS2 style graphics summary</a>, and the PS1 version of these steps is in <a href="../unity-ps1-graphics/">PS1 graphics in Unity</a>.</p>
+</section>
+
+<section id="textures">
+<h2>Step 1: texture import settings</h2>
+<p>With all the scene's textures selected at once, change these four fields and press Apply (names from the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/textures-reference/texture-type-default" rel="noopener">Default texture type reference</a>):</p>
+<ol>
+<li>Generate Mipmap: on. Without mipmaps, distant floors sparkle, which reads as PS1 or as a bug.</li>
+<li>Filter Mode: Bilinear, or Trilinear if you see a visible line where one mipmap level meets the next on long floors.</li>
+<li>Aniso Level: 0 or 1, so floors soften with distance.</li>
+<li>Max Size: 256 for props, 512 for walls, floors and large furniture. Authoring at 1024 and letting Max Size shrink it is fine.</li>
+</ol>
+</section>
+
+<section id="urp">
+<h2>Step 2: the URP Asset</h2>
+<p>Select the URP Asset used by your Quality level. Property names are from the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/urp-reference/universalrp-asset" rel="noopener">URP Asset reference</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Section</th><th>Property</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Quality</td><td>Render Scale</td><td>0.4 to 0.5</td></tr>
+<tr><td>Quality</td><td>Upscaling Filter</td><td>Bilinear</td></tr>
+<tr><td>Quality</td><td>Anti Aliasing (MSAA)</td><td>Disabled</td></tr>
+<tr><td>Quality</td><td>HDR</td><td>On, so bloom has bright values to work with</td></tr>
+<tr><td>Lighting</td><td>Additional Lights</td><td>Per Vertex</td></tr>
+<tr><td>Lighting</td><td>Additional Lights, Cast Shadows</td><td>Off</td></tr>
+<tr><td>Shadows</td><td>Soft Shadows</td><td>Off</td></tr>
+<tr><td>Shadows</td><td>Max Distance</td><td>15 to 25 m</td></tr>
+</tbody>
+</table>
+</div>
+<p>Do not leave Upscaling Filter on Automatic: the reference says it picks Nearest-Neighbor when integer scaling is possible, which gives a pixelated PS1 edge instead of a soft one. The main light is always per pixel in URP, so keep it dim, or set Main Light to None for interiors lit only by lamps. In the Lighting section, SH Evaluation Mode, shown after Show All Advanced Properties in the More menu, can be set to Per Vertex as well.</p>
+</section>
+
+<section id="materials">
+<h2>Step 3: materials</h2>
+<p>Use the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/built-in/shaders-in-universalrp/reference/simple-lit-shader" rel="noopener">Simple Lit shader</a> instead of Lit. It skips the physically based reflections that make surfaces look modern, and its Specular Highlights option can be turned off for matte walls and fabric. If your models carry baked grime in vertex colours, you will need a shader that reads them: a short Shader Graph with a Vertex Color node multiplied into Base Color does it.</p>
+</section>
+
+<section id="fog-bloom">
+<h2>Step 4: fog and post-processing</h2>
+<ol>
+<li>Open Window, Rendering, Lighting, and in the Environment tab, Other Settings, tick Fog. Set Fog Mode to Linear with Start about 5 m and End about 40 m indoors, or Exponential Squared with a small Density outdoors (<a href="https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window" rel="noopener">Lighting window reference</a>).</li>
+<li>Add a Global Volume with a new profile. Add Bloom with Threshold around 0.9, Intensity 0.3 to 0.6 and Scatter 0.7; the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom" rel="noopener">Bloom reference</a> notes that Intensity 0 means off.</li>
+<li>Add Film Grain with a low Intensity, and Color Adjustments with Saturation around -10 for a slightly faded image.</li>
+<li>Tick Post Processing on the Camera, or none of the Volume shows.</li>
+</ol>
+</section>
+
+<section id="turn-off">
+<h2>Step 5: what to turn off</h2>
+<p>Remove the Screen Space Ambient Occlusion Renderer Feature from the URP Renderer if your template added it. Leave Depth of Field, Motion Blur, Chromatic Aberration and Lens Distortion out of the Volume. Set Reflection Probes to a single baked probe, or none. Bake lighting with Mixed or Baked lights where the scene is static, and let only one or two real-time lights cast shadows.</p>
+</section>
+
+<section id="builtin">
+<h2>Using the Built-in Render Pipeline instead</h2>
+<p>The same ideas apply with different switches. In Edit, Project Settings, Quality, set Pixel Light Count to 0 or 1, so the remaining lights are computed per vertex, as described in <a href="https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-light-sources/components/per-pixel-lights" rel="noopener">Per-pixel and per-vertex lights</a>. Set the Render Mode of small lights to Not Important to force them per vertex. For the reduced resolution, render the camera into a Render Texture of 768 x 432 with Filter Mode Bilinear and show it on a full-screen RawImage. Fog is in the same Lighting window; bloom comes from the Post Processing package.</p>
+</section>
+
+<section id="test">
+<h2>Check it with real furniture</h2>
+<p>Test in a furnished room, not with primitives: bilinear filtering and vertex light only show on real textures and real vertex counts. Our <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> (7.99 USD on itch.io when checked on 12 Dec 2026) ships 122 models as GLB, FBX and OBJ with textures mostly 256 px, and the kitchen and bathroom set above ranges from 488 to 2,704 triangles per model. A free sample of 6 models is in its download list.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../ps2-style-graphics/">How to make PS2 style graphics in Godot, Unity and Blender</a></li>
+<li><a href="../ps2-style-graphics-godot/">PS2 style graphics in Godot: a step-by-step setup</a></li>
+<li><a href="../ps2-style-blender/">PS2 style graphics in Blender: models, textures and baking</a></li>
+<li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

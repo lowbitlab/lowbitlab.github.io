@@ -26,8 +26,14 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [How to make PS1 style graphics in Godot 4](https://lowbitlab.github.io/godot-ps1-graphics/): project settings and a spatial shader with vertex snapping and affine textures.
 - [How to make PS1 graphics in Unity](https://lowbitlab.github.io/unity-ps1-graphics/): texture import settings, a low-resolution render texture and a URP shader.
 - [How to make PS1 style graphics in Blender](https://lowbitlab.github.io/blender-ps1-style/): polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, low-resolution renders and GLB export.
+- [PS1 style character models: traits and a gallery](https://lowbitlab.github.io/ps1-style-characters/): triangle range, atlas size, bones and animations of a PS1 character, with captioned images of real rigged models.
+- [PSX style houses: how a PS1 house is built](https://lowbitlab.github.io/psx-style-houses/): modular walls on a grid, small atlases, interior kits, and a captioned gallery of real house models.
+- [Getting the PS1 look without AI prompts: real low-poly models](https://lowbitlab.github.io/ps1-look-without-ai-prompts/): why a generated PS1 image is not a game asset, and how to get the look with real meshes.
 - [PS1 texture size and PSX style textures](https://lowbitlab.github.io/ps1-textures/): the 256 x 256 limit, 4-bit and 8-bit palettes, 1 MB of VRAM, memory cost per size, and how to make PSX textures today.
 - [PS2 style graphics in Godot, Unity and Blender](https://lowbitlab.github.io/ps2-style-graphics/): what changes from PS1 (filtering, texture size, polygons, fog, bloom) and the settings in each tool.
+- [PS2 style graphics in Godot: a step-by-step setup](https://lowbitlab.github.io/ps2-style-graphics-godot/): Godot 4 project, material and WorldEnvironment settings by name, with values and what to turn off.
+- [PS2 style graphics in Unity: URP and Built-in setup](https://lowbitlab.github.io/ps2-style-graphics-unity/): texture import, URP Asset, Simple Lit, fog and bloom settings, and the Built-in pipeline equivalents.
+- [PS2 style graphics in Blender: models, textures and baking](https://lowbitlab.github.io/ps2-style-blender/): triangle budgets, 256 to 512 px textures on Linear, AO baked into colour attributes, EEVEE preview, GLB export.
 - [VHS effect and CRT shader](https://lowbitlab.github.io/vhs-crt-effect/): the layers of a tape and CRT look, a Godot 4 shader, Unity URP Full Screen Pass steps and a DaVinci Resolve method.
 - [PSX horror assets: what you need for a first horror game](https://lowbitlab.github.io/ps1-horror-asset-list/): a checklist of models, sounds and UI with free options.
 - [How to make a horror game in Godot or Unity, step by step](https://lowbitlab.github.io/make-a-horror-game/): scope, controller, flashlight, keys and doors, enemy, sound and playtesting.
@@ -44,6 +50,7 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [Can I use this asset in a commercial game?](https://lowbitlab.github.io/asset-licenses/): CC0, CC BY, CC BY-SA, CC BY-NC and royalty-free explained.
 - [How to make money from indie games](https://lowbitlab.github.io/make-money-indie-games/): realistic income options with public sources.
 - [Selling game assets on itch.io: the steps that matter](https://lowbitlab.github.io/sell-game-assets-itch/): files, page, cover size, description, price, free samples and bundles.
+- [A solo dev's asset pipeline: buy, kitbash, ship](https://lowbitlab.github.io/solo-dev-asset-pipeline/): style budget, a consistent base, kitbashing, import presets, a licence file per asset, shipping.
 - [How to make a game that doesn't look AI-made](https://lowbitlab.github.io/avoid-the-ai-look/): consistent style, inspected models, sounds checked by ear, real store images.
 
 ## Tools and lists
