@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS2 style graphics in Godot 4: the settings, step by step</title>
+<meta name="description" content="PS2 style graphics in Godot 4, setting by setting: Linear Mipmap and Per-Vertex materials, Scaling 3D at 0.4 with bilinear upscaling, mipmap bias, depth fog, glow, and what to turn off.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps2-style-graphics-godot/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS2 style graphics in Godot 4: the settings, step by step">
+<meta property="og:description" content="PS2 style graphics in Godot 4, setting by setting: Linear Mipmap and Per-Vertex materials, Scaling 3D at 0.4 with bilinear upscaling, mipmap bias, depth fog, glow, and what to turn off.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps2-style-graphics-godot/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4Mi5naWY=/original/PGHwYS.gif">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "PS2 style graphics in Godot: a step-by-step setup",
+ "description": "PS2 style graphics in Godot 4, setting by setting: Linear Mipmap and Per-Vertex materials, Scaling 3D at 0.4 with bilinear upscaling, mipmap bias, depth fog, glow, and what to turn off.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4Mi5naWY=/original/PGHwYS.gif",
+ "url": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics-godot/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Project settings",
+   "text": "Scaling 3D Mode Bilinear, Scale 0.4 to 0.5, Texture Mipmap Bias about 1.3, anisotropic filtering and MSAA 3D off, soft shadow filter quality Hard."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Materials",
+   "text": "Filter Linear Mipmap, Shading Mode Per-Vertex, Specular Mode Disabled on matte surfaces, vertex colour as albedo, 256 to 512 px textures."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Fog, glow and tone",
+   "text": "WorldEnvironment with depth fog, glow with a small bloom, Filmic or AgX tonemap and slightly lower saturation."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Turn off modern effects",
+   "text": "SSAO, SSIL, SDFGI, SSR, volumetric fog and depth of field off; shadows on one or two lights only."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Test in a furnished room",
+   "text": "Walk a real room at 768 x 432 and check filtering, light pools, fog and glow."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PS2 Horror Apartment",
+ "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
+ "image": "https://img.itch.zone/aW1nLzMzNjI3NzcwLnBuZw==/original/SWP3N5.png",
+ "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
+  "price": "7.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>PS2 style graphics in Godot: a step-by-step setup</h1>
+<p class="answer">To get PS2 style graphics in Godot 4, set every StandardMaterial3D to the Linear Mipmap filter and Per-Vertex shading, render the 3D at 0.4 to 0.5 scale with bilinear upscaling, and add depth fog and a little glow in a WorldEnvironment. Then leave off what the PS2 never had: SSAO, SSIL, SDFGI, screen-space reflections and soft shadow filtering.</p>
+<p class="lead">Last checked: <time datetime="2026-12-12">12 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4Mi5naWY=/original/PGHwYS.gif" width="480" height="270" alt="Low-resolution render of a 1990s apartment living room: patterned wallpaper, a glowing floor lamp, a small CRT television on a stand, a coffee table on a round rug, a radiator under a window with dark curtains, and a doorway to a bedroom on the left">
+<figcaption>A scene rendered small and scaled up with a bilinear filter: soft edges and soft textures, but no PS1 pixel shimmer.</figcaption>
+</figure>
+
+<section id="recap">
+<h2>What changes from a PS1 setup</h2>
+<p>If you already have a PS1 project, you keep the low 3D resolution and the per-vertex light, and you change three things: textures become bigger and filtered with mipmaps, vertex snapping and affine warping go away, and a soft glow joins the fog. Why each of those matches the hardware is explained on the <a href="../ps2-style-graphics/">PS2 style graphics summary</a>; the PS1 version of this setup is in <a href="../godot-ps1-graphics/">PS1 style graphics in Godot 4</a>.</p>
+</section>
+
+<section id="project">
+<h2>Step 1: project settings</h2>
+<p>Open Project, Project Settings and switch on Advanced Settings. The names below are the property paths from the <a href="https://docs.godotengine.org/en/stable/classes/class_projectsettings.html" rel="noopener">ProjectSettings reference</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Rendering, Scaling 3D, Mode</td><td>Bilinear</td><td>Smooth upscaling, the soft PS2 edge</td></tr>
+<tr><td>Rendering, Scaling 3D, Scale</td><td>0.4 to 0.5</td><td>At 1920 x 1080, 0.4 renders the 3D at 768 x 432</td></tr>
+<tr><td>Rendering, Textures, Default Filters, Texture Mipmap Bias</td><td>1.3 (with Scale 0.4)</td><td>Cancels the automatic sharpening added at low scale</td></tr>
+<tr><td>Rendering, Textures, Default Filters, Anisotropic Filtering Level</td><td>Disabled</td><td>Floors blur into the distance as they did</td></tr>
+<tr><td>Rendering, Anti Aliasing, Quality, MSAA 3D</td><td>Disabled</td><td>The upscale already softens edges</td></tr>
+<tr><td>Rendering, Lights and Shadows, Directional Shadow, Soft Shadow Filter Quality</td><td>Hard</td><td>No modern soft shadow edges</td></tr>
+<tr><td>Rendering, Lights and Shadows, Positional Shadow, Soft Shadow Filter Quality</td><td>Hard</td><td>The same for lamps and spotlights</td></tr>
+</tbody>
+</table>
+</div>
+<p>The mipmap bias needs a word. When Scale is below 1.0, Godot picks sharper mipmaps on its own: the reference gives the formula log2(scale) + bias. At 0.4 that is about -1.3, so a bias of 1.3 brings it back to zero and textures stay as soft as they were authored. At 0.5, use 1.0.</p>
+<p>Scaling 3D only touches the 3D view. Your interface stays at full resolution, which is also how PS2 menus looked next to their softer 3D.</p>
+</section>
+
+<section id="materials">
+<h2>Step 2: materials</h2>
+<p>On every StandardMaterial3D, in the <a href="https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html" rel="noopener">BaseMaterial3D</a> sections:</p>
+<ol>
+<li>Sampling, Filter: Linear Mipmap. This is the PS2 bilinear filter with mipmaps. Keep Nearest only for interface textures you want crisp.</li>
+<li>Shading, Shading Mode: Per-Vertex. Light is computed at each vertex and blended across the face, which the reference describes as cheaper and lower quality. That lower quality is the look.</li>
+<li>Shading, Specular Mode: Disabled on walls, wood, fabric and anything matte. Keep the default only on glass, tiles and metal, where a highlight helps.</li>
+<li>Vertex Color, Use as Albedo: On, if your models carry baked grime or ambient occlusion in vertex colours.</li>
+<li>Albedo texture: 256 px for props and 512 px for walls and floors.</li>
+</ol>
+<p>To set per-vertex light for the whole project at once, Rendering, Shading, Overrides, Force Vertex Shading does the same for every material. It is handy for a quick test; per material gives you the option to keep a few surfaces per pixel.</p>
+<p>Per-vertex light needs vertices to land on. A large floor made of two triangles gets one flat tone. Cut floors and walls into 1 or 2 metre squares so lamps leave a visible pool of light.</p>
+</section>
+
+<section id="environment">
+<h2>Step 3: fog, glow and tone in a WorldEnvironment</h2>
+<p>Add a WorldEnvironment node with a new Environment. The property names are from the <a href="https://docs.godotengine.org/en/stable/classes/class_environment.html" rel="noopener">Environment reference</a>.</p>
+<ol>
+<li>Fog: Enabled. Set Mode to Depth for a clear start and end, Depth Begin around 8 m and Depth End around 40 m indoors, Density between 0.6 and 1.0, and a Light Color close to your darkest lit wall. Exponential mode with a Density of about 0.02 to 0.05 also works for open spaces.</li>
+<li>Glow: Enabled. Leave Intensity at 0.3, raise Bloom to 0.05 to 0.15, and lower HDR Threshold if lamps do not bloom. On the Mobile renderer, the reference suggests a threshold of 0.9 and an intensity of 1.5.</li>
+<li>Tonemap: try Filmic or AgX with a slightly lower exposure; PS2 games rarely had pure white.</li>
+<li>Adjustments: Enabled, Saturation around 0.85, for the slightly washed-out colour of that era.</li>
+</ol>
+</section>
+
+<section id="turn-off">
+<h2>Step 4: what to turn off</h2>
+<p>Each of these makes a scene read as modern at once. In the same Environment, leave SSAO, SSIL, SDFGI, SSR and Volumetric Fog disabled. On your lights, keep Shadow on for one or two key lamps only; small fill lights should cast none. On the Camera3D, leave the Depth of Field options off in its attributes.</p>
+<p>Instead of real-time ambient occlusion, bake darkness into vertex colours or textures in Blender: the <a href="../ps2-style-blender/">PS2 style Blender guide</a> shows how.</p>
+</section>
+
+<section id="test">
+<h2>Step 5: test with a known scene</h2>
+<p>Settings are hard to judge on a cube. Build one room with real furniture, put a single warm lamp in it, and walk through at 768 x 432. You should see soft but readable textures, a pool of light that follows the vertices, fog swallowing the end of the corridor and a small halo around the lamp. If textures look crisp and shimmering, check the material filter and the mipmap bias first.</p>
+<p>For a ready-made test room, our <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> (7.99 USD on itch.io when checked on 12 Dec 2026) has 122 models with props from 124 to 3,816 triangles, textures mostly 256 px with 512 px on large surfaces, and a Godot 4 web build of its demo level. Its download list includes a free sample of 6 models in GLB, FBX and OBJ, enough for a first room.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../ps2-style-graphics/">How to make PS2 style graphics in Godot, Unity and Blender</a></li>
+<li><a href="../ps2-style-graphics-unity/">PS2 style graphics in Unity: URP and Built-in setup</a></li>
+<li><a href="../ps2-style-blender/">PS2 style graphics in Blender: models, textures and baking</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

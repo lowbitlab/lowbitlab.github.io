@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Solo game development process: an asset pipeline that ships</title>
+<meta name="description" content="A solo game development process for art: decide the style budget, start from one consistent base, kitbash, set import rules once per engine, keep a licence file per asset and ship. With a table of pitfalls.">
+<link rel="canonical" href="https://lowbitlab.github.io/solo-dev-asset-pipeline/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="Solo game development process: an asset pipeline that ships">
+<meta property="og:description" content="A solo game development process for art: decide the style budget, start from one consistent base, kitbash, set import rules once per engine, keep a licence file per asset and ship. With a table of pitfalls.">
+<meta property="og:url" content="https://lowbitlab.github.io/solo-dev-asset-pipeline/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMjUxNjQ2Ny5wbmc=/original/%2FEMfbD.png">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "HowTo",
+ "name": "A solo dev's asset pipeline: buy, kitbash, ship",
+ "description": "A solo game development process for art: decide the style budget, start from one consistent base, kitbash, set import rules once per engine, keep a licence file per asset and ship. With a table of pitfalls.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMjUxNjQ2Ny5wbmc=/original/%2FEMfbD.png",
+ "url": "https://lowbitlab.github.io/solo-dev-asset-pipeline/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/solo-dev-asset-pipeline/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "step": [
+  {
+   "@type": "HowToStep",
+   "position": 1,
+   "name": "Decide the style budget",
+   "text": "One page of numbers: triangles, texture size, filter, grid, units, palette, fog and resolution."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 2,
+   "name": "Get one consistent base",
+   "text": "One free CC0 collection and at most one paid kit that match those numbers."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 3,
+   "name": "Kitbash",
+   "text": "Combine modules, recolour the shared atlas, snap everything to one grid, add one hero piece per area."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 4,
+   "name": "Set import rules once",
+   "text": "Import presets as defaults in Godot 4 or the Preset Manager in Unity, then test a mixed scene."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 5,
+   "name": "Keep a licence file per asset",
+   "text": "Name, source, author or store, licence sentence, date and order number."
+  },
+  {
+   "@type": "HowToStep",
+   "position": 6,
+   "name": "Ship",
+   "text": "Playtest early with bought or kitbashed art, polish what players see, credit from your licence files."
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "PSX 3D Mega Bundle",
+ "description": "All 60 Lowbit Lab PS1-style 3D packs (5,972 models on 12 Dec 2026) in one download, every future PS1 3D pack included, GLB, FBX, OBJ and Blender.",
+ "image": "https://img.itch.zone/aW1nLzMzMDUyODIxLnBuZw==/original/zrJGkS.png",
+ "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
+  "price": "45.99",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Free PSX Starter Pack",
+ "description": "55 free low-poly PS1-style models from 11 Lowbit Lab packs as GLB, CC0, plus a separate Extras download that is not CC0.",
+ "image": "https://img.itch.zone/aW1nLzMzMjYxMTA0LnBuZw==/original/RS6pnr.png",
+ "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+  "price": "0",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>A solo dev&#x27;s asset pipeline: buy, kitbash, ship</h1>
+<p class="answer">A solo game development process that ships keeps the art pipeline short: decide the style budget first, start from one consistent base (free CC0 models plus at most one paid kit in the same style), kitbash it into your own places, set import rules once per engine, keep a licence file for every asset, and ship. Each step below says what it saves and where solo developers usually lose time.</p>
+<p class="lead">Last checked: <time datetime="2026-12-12">12 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<section id="overview">
+<h2>The pipeline at a glance</h2>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Step</th><th>What it saves you</th><th>Usual pitfall</th></tr></thead>
+<tbody>
+<tr><td>1. Decide the style budget</td><td>Every later choice of asset becomes a yes or no</td><td>Choosing a style from a single nice screenshot</td></tr>
+<tr><td>2. Get one consistent base</td><td>Modelling hundreds of props yourself</td><td>Mixing five sources with five texture sizes</td></tr>
+<tr><td>3. Kitbash</td><td>Unique places without new models</td><td>Scaling pieces by eye until nothing snaps</td></tr>
+<tr><td>4. Import settings per engine</td><td>Fixing filters and scale object by object</td><td>Changing settings on one file instead of the default</td></tr>
+<tr><td>5. A licence file per asset</td><td>Searching for a receipt the week you launch</td><td>Writing it from memory at the end</td></tr>
+<tr><td>6. Ship</td><td>Polishing art nobody has played with</td><td>Waiting for the art to be finished</td></tr>
+</tbody>
+</table>
+</div>
+</section>
+
+<section id="budget">
+<h2>1. Decide the style budget first</h2>
+<p>Before you download anything, write one page with numbers: triangles per prop, texture size, texture filter, grid size, units, palette or colour depth, fog colour and screen resolution. For a PS1-style game that could read "300 to 600 triangles per prop, one 128 px atlas, nearest filter, 2 m grid in metres, 640 x 360 render". The PS1 version of this sheet, with the reasons behind each number, is in <a href="../make-a-ps1-game/">how to make a PS1 style game</a>; for a softer look, see <a href="../ps2-style-graphics/">PS2 style graphics</a>.</p>
+<p>A strict style is a gift to a solo developer. It is cheap to produce, easy to match and forgiving of rough edges, because the rough edges are part of it.</p>
+</section>
+
+<section id="base">
+<h2>2. Buy or download one consistent base</h2>
+<p>Pick one free CC0 collection and at most one paid kit that already follow your numbers. Open a few models from each before you commit: check the atlas size, the triangle counts, the units and where the origin sits. Two sources that agree on those four points will look like one game. Sources and their licences are listed in <a href="../free-cc0-low-poly-models/">free CC0 low-poly models</a>, which also covers how to bring stray models into line.</p>
+<p>Resist the urge to collect. Ten packs in ten styles cost more time to reconcile than one good kit costs to buy.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMjUxNjQ2Ny5wbmc=/original/%2FEMfbD.png" width="1920" height="1080" loading="lazy" alt="Isometric view of a street block: two tan apartment buildings with balconies, a crossroads, utility poles with hanging wires, vending machines, a shop front, a small white truck, scooters, a red torii gate and a bus stop">
+<figcaption>A whole street from modules on one grid: buildings, poles, machines and vehicles that share the same scale and texture rules.</figcaption>
+</figure>
+
+<section id="kitbash">
+<h2>3. Kitbash: combine, recolour, snap</h2>
+<p>Kitbashing is building new things from parts you already have. It is how a small kit turns into a game that does not look like the kit's screenshots.</p>
+<ol>
+<li>Combine modules into new objects. A wall piece, a sign and a crate make a shop front; a bed frame and a mattress from another set make a hospital bed. Join them in Blender and save the result as its own asset.</li>
+<li>Recolour the atlas, not the models. When many models share one texture, a hue shift or a palette swap on that single image changes all of them at once and keeps them consistent. Save it as a second atlas for a second district or season.</li>
+<li>Snap everything to one grid. Turn on snapping in Blender and in your engine at the grid from step 1, keep units in metres, and never scale a module by a non-round factor. If a door is 2 m wide on the grid, it stays 2 m.</li>
+<li>Make one hero piece per area by hand, such as a statue, a sign with your game's name or a strange machine. One original object per scene is often enough to make the place yours.</li>
+</ol>
+</section>
+
+<section id="import">
+<h2>4. Set import rules once per engine</h2>
+<p>Set the rules as defaults, not file by file. In Godot 4, configure one texture and one scene import the way you want, then use the Import dock's Preset menu to make them the default for that type. In Unity, save the importer settings as a Preset and add it in Project Settings, Preset Manager, with a filter for your art folder, so every new file arrives with the same filter, size and scale. Engine-specific values are in the guides for <a href="../godot-ps1-graphics/">Godot 4</a> and <a href="../unity-ps1-graphics/">Unity</a>.</p>
+<p>Then import a test scene of twenty mixed assets and walk through it. Wrong filters, flipped normals and scale errors show up in minutes there and take days to find later.</p>
+</section>
+
+<section id="licences">
+<h2>5. Keep a licence file per asset</h2>
+<p>Next to each pack or source folder, keep a short text file with the asset's name, where it came from, the store or author, the licence as the page stated it (copy the sentence), the date you downloaded it and the order number if you paid. One minute per asset now saves a painful search before launch, and it makes your credits screen easy to write. What CC0, CC BY and royalty-free each allow is explained in <a href="../asset-licenses/">asset licences</a>.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjkzMy8zMTcxMjMxNi5wbmc=/original/GCKx1A.png" width="1280" height="720" loading="lazy" alt="Hospital corridor with green tiled walls, fluorescent ceiling lights, wooden door frames, a fire extinguisher by a notice board, a metal gurney with blood stains, blue waiting chairs and a yellow wet-floor sign in the middle of a checkered floor">
+<figcaption>An interior from the same kind of modules: wall, floor and ceiling pieces on one grid and one texture budget, with props placed on top.</figcaption>
+</figure>
+
+<section id="ship">
+<h2>6. Ship</h2>
+<p>Put a playable version in front of people as soon as one level works end to end, with placeholder art where it is still missing. Art bought or kitbashed early is what makes that possible: you test the game, not grey boxes. Replace or polish only what players actually look at. When it is time to publish, use real captures on the store page and fill in the credits from your licence files; <a href="../make-money-indie-games/">how to make money from indie games</a> covers what comes after.</p>
+</section>
+
+<section id="base-packs">
+<h2>One way to get the base in a single download</h2>
+<p>The two images above are from the page of our <a href="https://lowbitlab.itch.io/psx-3d-mega-bundle" rel="noopener">PSX 3D Mega Bundle</a>, 45.99 USD on itch.io when checked on 12 Dec 2026. Its page lists all 60 Lowbit Lab PS1-style 3D packs (5,972 low-poly models) with every future PS1 3D pack included, GLB, FBX, OBJ and Blender files, and a README in each pack with import settings for Godot 4, Unity and Unreal; the same page notes that the packs were not tested in Unity or Unreal. Its licence line reads: "use in commercial and non-commercial games; no resale or redistribution of the assets themselves." To try the style first, the <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 of those models as GLB under CC0 1.0, name your own price.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../free-cc0-low-poly-models/">Free CC0 low-poly 3D models for commercial games</a></li>
+<li><a href="../asset-licenses/">Can I use this asset in a commercial game?</a></li>
+<li><a href="../make-money-indie-games/">How to make money from indie games</a></li>
+<li><a href="../sell-game-assets-itch/">Selling game assets on itch.io: the steps that matter</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

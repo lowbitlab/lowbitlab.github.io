@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS1 graphics AI prompt vs real low-poly models for your game</title>
+<meta name="description" content="Why a PS1 graphics AI prompt gives a picture, not a game asset (no mesh, no UVs, no collision, style drift), and how to get the PS1 look with real low-poly models, small textures, nearest filtering and fog.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps1-look-without-ai-prompts/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS1 graphics AI prompt vs real low-poly models for your game">
+<meta property="og:description" content="Why a PS1 graphics AI prompt gives a picture, not a game asset (no mesh, no UVs, no collision, style drift), and how to get the PS1 look with real low-poly models, small textures, nearest filtering and fog.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps1-look-without-ai-prompts/">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI1NC5wbmc=/original/OxFuoT.png">
+<meta property="article:published_time" content="2026-12-12">
+<meta property="article:modified_time" content="2026-12-12">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Article",
+ "headline": "Getting the PS1 look without AI prompts: real low-poly models",
+ "description": "Why a PS1 graphics AI prompt gives a picture, not a game asset (no mesh, no UVs, no collision, style drift), and how to get the PS1 look with real low-poly models, small textures, nearest filtering and fog.",
+ "image": "https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI1NC5wbmc=/original/OxFuoT.png",
+ "url": "https://lowbitlab.github.io/ps1-look-without-ai-prompts/",
+ "mainEntityOfPage": "https://lowbitlab.github.io/ps1-look-without-ai-prompts/",
+ "inLanguage": "en",
+ "datePublished": "2026-12-12",
+ "dateModified": "2026-12-12",
+ "author": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ },
+ "publisher": {
+  "@type": "Organization",
+  "name": "Lowbit Lab",
+  "url": "https://lowbitlab.github.io/"
+ }
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "Product",
+ "name": "Free PSX Starter Pack",
+ "description": "55 free low-poly PS1-style models from 11 Lowbit Lab packs as GLB, CC0, plus a separate Extras download that is not CC0.",
+ "image": "https://img.itch.zone/aW1nLzMzMjYxMTA0LnBuZw==/original/RS6pnr.png",
+ "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+ "brand": {
+  "@type": "Brand",
+  "name": "Lowbit Lab"
+ },
+ "offers": {
+  "@type": "Offer",
+  "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
+  "price": "0",
+  "priceCurrency": "USD",
+  "availability": "https://schema.org/InStock"
+ }
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>Getting the PS1 look without AI prompts: real low-poly models</h1>
+<p class="answer">A PS1 graphics AI prompt gives you a picture that looks like a PS1 game, not something you can put in one: there is no mesh, no UV map, no texture atlas and no collision, it cannot be rotated or animated, and the next image will not match it. For a game you need real low-poly models under a triangle budget, small textures with nearest filtering, per-vertex light and fog, rendered by your engine.</p>
+<p class="lead">Last checked: <time datetime="2026-12-12">12 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+</header>
+
+<section id="picture-vs-asset">
+<h2>A picture of a PS1 game is not a PS1 game</h2>
+<p>Prompts such as "ps1 graphics, low poly, psx style, 1998" produce convincing screenshots, and that is the trap. The result is a flat grid of pixels. Everything that makes a game asset useful has to exist as data, and an image has none of it.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>What the game needs</th><th>A generated PS1-style image</th><th>A real low-poly model</th></tr></thead>
+<tbody>
+<tr><td>Seen from any angle</td><td>One fixed view</td><td>Yes, it is a mesh</td></tr>
+<tr><td>Triangle count you can control</td><td>No triangles at all, only the look of them</td><td>Counted, usually a few hundred</td></tr>
+<tr><td>UV map and texture</td><td>None; texture and shape are baked into one image</td><td>A UV map and a 64 to 128 px texture you can edit</td></tr>
+<tr><td>Collision</td><td>None</td><td>Built from the mesh or a simple box</td></tr>
+<tr><td>Animation</td><td>None</td><td>Rig, bones and clips</td></tr>
+<tr><td>Same style on the next object</td><td>Drifts from image to image</td><td>Same atlas, same budget, same filter</td></tr>
+<tr><td>Light and fog from your engine</td><td>Painted in, cannot react</td><td>Lit per vertex, fogged by the engine</td></tr>
+</tbody>
+</table>
+</div>
+<p>The PS1 look is also not only a still image. It is the way textures snap between pixels with nearest filtering, the way light slides across large triangles as you walk, the fog that swallows the end of a corridor. Those come from the engine rendering real geometry, frame after frame.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI1NC5wbmc=/original/OxFuoT.png" width="427" height="240" alt="Low-resolution render of a night campsite in a pine forest: a campfire with log benches, a tent, coolers, a white caravan, a picnic table and a wooden fence">
+<figcaption>A 427 x 240 render of real meshes: every object here can be walked around, collided with and moved.</figcaption>
+</figure>
+
+<section id="fair-uses">
+<h2>Where a generated image can still help</h2>
+<p>This is a point of view about what works as a game asset, not about the people who use image generators. A generated picture can be a quick mood reference before a game jam or a way to agree on a direction with a teammate. If you use one that way, treat it like any reference: it tells you colours, fog density and composition, then you build the scene for real. If any generated material ends up in a game or on its store page, the guide on <a href="../avoid-the-ai-look/">making a game that doesn't look AI-made</a> covers disclosure and store images.</p>
+<p>The same check applies to tools that turn an image into a mesh: open what they give you and look at the triangle count, the UV layout and the texture size before deciding whether it fits next to your other models.</p>
+</section>
+
+<section id="how-to">
+<h2>The PS1 look with real models, step by step</h2>
+<ol>
+<li>Write the rules on one page: triangles per object, texture size, filter, light, fog colour, screen resolution. The full list and the reasons are in <a href="../make-a-ps1-game/">how to make a PS1 style game</a>.</li>
+<li>Get or make the meshes under that budget. Model with flat faces, a few hundred triangles and grime in vertex colours, following <a href="../blender-ps1-style/">PS1 style graphics in Blender</a>, or start from free CC0 models and add your own.</li>
+<li>Keep textures at 64 to 128 px with a limited palette, as shown in <a href="../ps1-textures/">PS1 texture size and PSX style textures</a>. Small textures are where most of the look comes from.</li>
+<li>In the engine, render at a low resolution, set nearest filtering, light per vertex and add fog: <a href="../godot-ps1-graphics/">in Godot 4</a> or <a href="../unity-ps1-graphics/">in Unity</a>.</li>
+<li>Add vertex snapping and affine warping only if you want the wobble; the look reads without them.</li>
+<li>Check consistency last: one texture size, one filter and one light direction on every object. A single sharp 2048 px prop next to 128 px walls breaks the effect faster than anything else.</li>
+</ol>
+<p>None of this needs a large team. A room built from twenty clean props, lit by one lamp, reads as PS1 in the first second, and it stays that way when the camera moves.</p>
+</section>
+
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI2OS5wbmc=/original/6Gxg3j.png" width="427" height="240" alt="Low-resolution render of a diner with a checkered floor, red booths, a counter, a jukebox and a menu board">
+<figcaption>Small textures with nearest filtering and flat light at 427 x 240: the look comes from the render settings, not from a prompt.</figcaption>
+</figure>
+
+<section id="start">
+<h2>A free set of real models to start from</h2>
+<p>The two renders on this page are from the page of our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a>, which notes that its scenes are built with the full packs. The starter itself is name your own price on itch.io (checked on 12 Dec 2026): 55 models from 11 packs as GLB. Its page states: "Licence of the 55 models (the first four downloads): CC0 1.0 (public domain). Use them anywhere, commercial or not, no credit required." The separate Extras download (textures and skyboxes) is not CC0; the page says it is "free for commercial and non-commercial games, modify them as you like, no resale or redistribution of the files themselves." Use nearest filtering, as the page recommends, and you can test every step above on real meshes.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../avoid-the-ai-look/">How to make a game that doesn&#x27;t look AI-made</a></li>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
+<li><a href="../ps1-textures/">PS1 texture size and how to make PSX style textures</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
