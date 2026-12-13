@@ -34,3 +34,9 @@ https://lowbitlab.github.io/ps1-style-characters/
 https://lowbitlab.github.io/psx-style-houses/
 https://lowbitlab.github.io/ps1-look-without-ai-prompts/
 https://lowbitlab.github.io/solo-dev-asset-pipeline/
+https://lowbitlab.github.io/best-ps1-asset-packs/
+https://lowbitlab.github.io/psx-horror-assets-godot/
+https://lowbitlab.github.io/retro-horror-game-assets-itch/
+https://lowbitlab.github.io/ps1-texture-packs-compared/
+https://lowbitlab.github.io/farm-sound-effects-pack/
+https://lowbitlab.github.io/changelog/
