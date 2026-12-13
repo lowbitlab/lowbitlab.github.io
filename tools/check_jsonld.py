@@ -16,6 +16,9 @@ Checks per page:
 - Product: name, url, offers.price, offers.priceCurrency, offers.availability
   and offers.url; a price above 0 must be visible on the page as "<price> USD";
   one product URL has one price across the whole site.
+- dates: a visible "Last updated: <time datetime=...>" line and every
+  dateModified in the JSON-LD must give the same date; a page with one must
+  have the other.
 """
 import html
 import json
@@ -166,6 +169,16 @@ def check_page(loc, prices):
             elif float(price) > 0 and f"{price} USD" not in vis:
                 errs.append(f"Product {n.get('name')}: price {price} USD not visible on the page")
             prices.setdefault(n.get("url"), set()).add(price)
+    shown = re.findall(r'Last updated: <time datetime="(\d{4}-\d\d-\d\d)">', body)
+    modified = {o["dateModified"] for o in walk(data) if "dateModified" in o}
+    if len(set(shown)) > 1:
+        errs.append(f"several Last updated dates {sorted(set(shown))}")
+    if modified and not shown:
+        errs.append(f"dateModified {sorted(modified)} but no visible Last updated line")
+    if shown and not modified:
+        errs.append("visible Last updated line but no dateModified")
+    if shown and modified and modified != set(shown):
+        errs.append(f"dateModified {sorted(modified)} differs from Last updated {shown[0]}")
     if loc == SITE:
         for need in ("WebSite", "Organization"):
             if need not in types:
