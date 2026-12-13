@@ -2,13 +2,15 @@
 
 > Lowbit Lab is a small studio that makes PS1-style low-poly 3D packs, game sound effects and pixel art assets for indie game developers, sold on itch.io.
 
-Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and counts change; the itch.io page is the reference.
+Facts below were read on the linked itch.io pages on 13 Dec 2026. Prices and counts change; the itch.io page is the reference.
 
 ## Products
 
 - [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (61 packs, 6,100 models, 39.99 USD), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
 - [PSX Complete](https://itch.io/s/214873): the same 61 PS1 3D packs as an itch.io bundle, each pack as its own library entry, without future packs (35.99 USD).
 - [PS1 Horror Game Kit](https://itch.io/s/223862): seven horror packs in one purchase: hospital, asylum props, 12 rigged characters, 200 synthesised sounds, analog horror UI, VHS overlays and pixel fonts.
+- [PS1 Horror Audio Bundle](https://itch.io/b/4072/ps1-horror-audio-bundle-8-packs-516-real-recorded-sounds): 8 horror sound packs, 516 sounds recorded from real sources (17.99 USD).
+- [PSX Textures](https://itch.io/s/216359): 9 PS1-style texture and skybox packs, 515 seamless textures and 36 skyboxes (11.99 USD).
 - [Free PSX Starter Pack](https://lowbitlab.itch.io/free-psx-starter-pack): 55 free low-poly PS1-style models from 11 packs, free for commercial games, no resale of the files.
 - [Free PSX Horror NPCs Sampler](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler): 6 free rigged and animated PS1-style horror characters.
 - [PSX Horror Game Template v2 for Godot 4](https://lowbitlab.itch.io/psx-horror-game-template-v2): a first-person PS1 survival horror project for Godot 4 with two demo chapters.
@@ -53,6 +55,14 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [A solo dev's asset pipeline: buy, kitbash, ship](https://lowbitlab.github.io/solo-dev-asset-pipeline/): style budget, a consistent base, kitbashing, import presets, a licence file per asset, shipping.
 - [How to make a game that doesn't look AI-made](https://lowbitlab.github.io/avoid-the-ai-look/): consistent style, inspected models, sounds checked by ear, real store images.
 
+## Comparisons
+
+- [PS1 3D asset packs compared](https://lowbitlab.github.io/best-ps1-asset-packs/): Pizza Doggy, Wildenza, Ink Ribbon, Puck, Pupkin Assets and Lowbit Lab packs with contents, formats, licence and normal price on 13 Dec 2026.
+- [PSX horror assets for Godot 4 compared](https://lowbitlab.github.io/psx-horror-assets-godot/): Godot 4 horror templates, kits and model packs from several creators, with Godot version and price.
+- [Retro horror game assets on itch.io, compared by type](https://lowbitlab.github.io/retro-horror-game-assets-itch/): places, characters, sound and interface packs with licence and price.
+- [PS1 texture packs compared](https://lowbitlab.github.io/ps1-texture-packs-compared/): texture count, size, licence and price of free and paid PS1 texture packs.
+- [Farm sound effects for cozy farming games](https://lowbitlab.github.io/farm-sound-effects-pack/): cozy farm sound packs compared, recorded or synthesised, licence and price.
+
 ## Tools and lists
 
 - [PS1-Style Filter Online](https://lowbitlab.github.io/ps1ify/): turn a photo or a .glb model into a low-resolution, dithered retro image in the browser.
@@ -60,4 +70,5 @@ Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and cou
 - [Which Lowbit Lab PS1 bundle should I buy?](https://lowbitlab.github.io/bundles/): the bundles compared.
 - [PS1-style assets for Godot 4](https://lowbitlab.github.io/godot-ps1-assets/): Lowbit Lab add-on, shaders, template and packs for Godot 4.
 - [PS1 horror game assets](https://lowbitlab.github.io/ps1-horror-assets/): Lowbit Lab horror packs: places, monsters, sounds, UI and VHS overlays.
+- [Changelog](https://lowbitlab.github.io/changelog/): dated list of changes to this site, including the 13 Dec 2026 price check.
 - [Lowbit Lab home](https://lowbitlab.github.io/): what the studio makes.
