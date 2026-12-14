@@ -2,11 +2,11 @@
 
 > Lowbit Lab is a small studio that makes PS1-style low-poly 3D packs, game sound effects and pixel art assets for indie game developers, sold on itch.io.
 
-Facts below were read on the linked itch.io pages on 11 Dec 2026. Prices and counts change; the itch.io page is the reference.
+Facts below were read on the linked itch.io pages on 14 Dec 2026. Prices and counts change; the itch.io page is the reference.
 
 ## Products
 
-- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (60 packs, 5,972 models), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
+- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (61 PS1 packs, 6,100 models, $39.99 on 14 Dec 2026), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
 - [PSX Complete](https://itch.io/s/214873): the same PS1 3D packs as an itch.io bundle, each pack as its own library entry, without future packs.
 - [PS1 Horror Game Kit](https://itch.io/s/223862): seven horror packs in one purchase: hospital, asylum props, 12 rigged characters, 200 synthesised sounds, analog horror UI, VHS overlays and pixel fonts.
 - [Free PSX Starter Pack](https://lowbitlab.itch.io/free-psx-starter-pack): 55 free low-poly PS1-style models from 11 packs, free for commercial games, no resale of the files.
