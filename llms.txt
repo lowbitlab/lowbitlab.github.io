@@ -52,6 +52,9 @@ Facts below were read on the linked itch.io pages on 14 Dec 2026. Prices and cou
 - [Selling game assets on itch.io: the steps that matter](https://lowbitlab.github.io/sell-game-assets-itch/): files, page, cover size, description, price, free samples and bundles.
 - [A solo dev's asset pipeline: buy, kitbash, ship](https://lowbitlab.github.io/solo-dev-asset-pipeline/): style budget, a consistent base, kitbashing, import presets, a licence file per asset, shipping.
 - [How to make a game that doesn't look AI-made](https://lowbitlab.github.io/avoid-the-ai-look/): consistent style, inspected models, sounds checked by ear, real store images.
+- [Pixel art fishing assets for a cozy 16x16 game](https://lowbitlab.github.io/pixel-art-fishing-assets/): what a fishing minigame needs and the Honeyfield fishing packs (146 sprites, 169 real-recorded sounds, free sample).
+- [Retro vehicle engine sound effects for games](https://lowbitlab.github.io/retro-car-engine-sounds/): idle and drive loops pitched with speed in Godot 4 and Unity, and 83 real recorded vehicle sounds.
+- [PS1-style sound effects](https://lowbitlab.github.io/ps1-sound-effects/): what makes a sound PS1, and 16 sound packs with counts, recorded or synthesised source and prices.
 
 ## Tools and lists
 
