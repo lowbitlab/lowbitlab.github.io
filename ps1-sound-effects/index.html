@@ -1,0 +1,167 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS1 style sound effects packs: recorded, synthesised and PS1 sound chip versions</title>
+<meta name="description" content="What makes a sound effect sound like a PS1 game, how to get that sound in your engine, and a list of PS1-style sound effect packs with counts, recorded or synthesised source and prices.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps1-sound-effects/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS1 style sound effects packs: recorded, synthesised and PS1 sound chip versions">
+<meta property="og:description" content="What makes a sound effect sound like a PS1 game, how to get that sound in your engine, and a list of PS1-style sound effect packs with counts, recorded or synthesised source and prices.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps1-sound-effects/">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzMzNTAzOTE2LnBuZw==/original/i7yvP4.png">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "PS1-style sound effects: what makes them sound PS1",
+   "description": "What makes a sound effect sound like a PS1 game, how to get that sound in your engine, and a list of PS1-style sound effect packs with counts, recorded or synthesised source and prices.",
+   "image": "https://img.itch.zone/aW1nLzMzNTAzOTE2LnBuZw==/original/i7yvP4.png",
+   "url": "https://lowbitlab.github.io/ps1-sound-effects/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/ps1-sound-effects/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-17",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "PSX FPS Weapons SFX",
+   "description": "33 real recorded gun sounds for retro FPS: pistol, pump shotgun, heavy rifle, with a PS1 sound chip version of every sound.",
+   "image": "https://img.itch.zone/aW1nLzMzNTAzOTE2LnBuZw==/original/i7yvP4.png",
+   "url": "https://lowbitlab-retrofx.itch.io/fps-weapons-sfx",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab-retrofx.itch.io/fps-weapons-sfx",
+    "price": "7.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Retro Vehicles & Engines SFX",
+   "description": "83 real recorded vehicle sounds with seamless loops and a PS1 sound chip version of every sound.",
+   "image": "https://img.itch.zone/aW1nLzMzNjY1MTY2LnBuZw==/original/j8rWaG.png",
+   "url": "https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx",
+    "price": "6.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS1-style sound effects: what makes them sound PS1",
+     "item": "https://lowbitlab.github.io/ps1-sound-effects/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>PS1-style sound effects: what makes them sound PS1</h1>
+<p class="answer">PS1 games stored short sounds as compressed ADPCM samples, often at reduced sample rates, and the console sound chip softened the high end when playing them, which gives the muffled, slightly gritty sound people call PS1 style. The Lowbit Lab Audio &amp; FX store has sound packs for horror, shooters, driving and retro games as WAV + OGG; six of the recorded packs include every sound a second time through an emulated PlayStation sound chip, and each page says whether its sounds are recorded or synthesised with code.</p>
+<p class="lead">Last checked: <time datetime="2026-12-17">17 Dec 2026</time>. Counts, prices and licences on this page are the ones we read on the linked itch.io pages that day.</p>
+</header>
+
+<section id="sound">
+<h2>Getting the PS1 sound in your engine</h2>
+<ul>
+<li>Lower the sample rate of the source (22,050 Hz or lower) or cut the highs with a low-pass filter around 8 to 11 kHz.</li>
+<li>Keep sounds short and mono, as console memory forced, and reuse a few takes with small pitch changes instead of many long files.</li>
+<li>Add the room with the engine's reverb (Godot Reverb bus effect, Unity Audio Reverb Zone), not baked into the file: PS1 games used the console's reverb on a shared bus.</li>
+<li>Or use files already rendered through an emulated PS1 sound chip, so every sound has the same colour without per-sound tuning.</li>
+</ul>
+<figure>
+<img src="https://img.itch.zone/aW1nLzMzNTAzOTE2LnBuZw==/original/i7yvP4.png" width="630" height="500" alt="PSX FPS Weapons SFX cover with a low-poly pistol, shotgun and rifle">
+<figcaption>The store cover of PSX FPS Weapons SFX.</figcaption>
+</figure>
+</section>
+
+<section id="packs">
+<h2>PS1-style sound effect packs</h2>
+<p>Facts and regular prices from the itch.io pages on 17 Dec 2026. All are WAV + OGG and royalty-free in commercial games; no resale of the files. "Recorded" means cut from real recordings; "synthesised" means made with code, no recordings.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Pack</th><th>Sounds</th><th>Source</th><th>Price</th></tr></thead>
+<tbody>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/fps-weapons-sfx" rel="noopener">PSX FPS Weapons SFX</a></td><td>33 gun sounds (pistol, pump shotgun, heavy rifle), PS1 chip version of each</td><td>Recorded</td><td>7.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx" rel="noopener">Retro Vehicles &amp; Engines SFX</a></td><td>83 car, bus, bike and scooter sounds, 17 loops, PS1 chip version of each</td><td>Recorded</td><td>6.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/horror-creatures-monsters-sfx" rel="noopener">Horror Creatures &amp; Monsters SFX</a></td><td>150 creature sounds for 6 monsters, PS1 chip version</td><td>Recorded</td><td>6.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/melee-impacts-sfx" rel="noopener">Melee &amp; Impacts SFX</a></td><td>179 punches, weapon hits, blades and body falls, PS1 chip version</td><td>Recorded (foley)</td><td>6.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/water-liquids-sfx" rel="noopener">Water &amp; Liquids SFX</a></td><td>142 splashes, drips, pours, underwater, 19 loops, PS1 chip version</td><td>Recorded</td><td>5.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx" rel="noopener">Footsteps Pro SFX</a></td><td>64 footsteps: walk, run, land on 4 surfaces, PS1 chip version</td><td>Recorded</td><td>5.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/psx-horror-footsteps" rel="noopener">PSX Horror Footsteps</a></td><td>64 footsteps on 14 surfaces, 7 walk loops, a run</td><td>Recorded</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/horror-ambience-stingers-sfx" rel="noopener">Horror Ambience &amp; Stingers SFX</a></td><td>41: 2 ambience loops, 6 stingers, 33 random events; PS1 chip version of the loops and stingers</td><td>Recorded</td><td>6.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/retro-horror-ambience-loops" rel="noopener">Retro Horror Ambience</a></td><td>46: 9 ambience loops, 37 stingers</td><td>Recorded</td><td>2.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/psx-survival-horror-ui-sounds" rel="noopener">PSX Survival Horror UI &amp; Item Sounds</a></td><td>310 menu, inventory, save room, lock and item sounds</td><td>Synthesised</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/vhs-tape-crt-sound-effects" rel="noopener">VHS Tape &amp; CRT Sound Effects</a></td><td>162 VCR, tape, static and CRT sounds</td><td>Synthesised</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/8-bit-chiptune-sfx" rel="noopener">8-Bit Chiptune SFX</a></td><td>120 jumps, coins, power-ups, hits, menus, jingles</td><td>Synthesised</td><td>2.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/sci-fi-weapons-lasers" rel="noopener">Sci-Fi Weapons &amp; Lasers</a></td><td>119 lasers, plasma, railguns, beams, shields</td><td>Synthesised</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/sci-fi-ui-hologram-sounds" rel="noopener">Sci-Fi UI &amp; Hologram SFX</a></td><td>118 interface sounds</td><td>Synthesised</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/fantasy-magic-spells" rel="noopener">Fantasy Magic Spells</a></td><td>118 spell casts, buffs, curses, portals</td><td>Synthesised</td><td>4.99 USD</td></tr>
+<tr><td><a href="https://lowbitlab-retrofx.itch.io/puzzle-match3-feedback-sounds" rel="noopener">Puzzle &amp; Match-3 SFX</a></td><td>119 match, combo, cascade, win and fail sounds</td><td>Synthesised</td><td>4.99 USD</td></tr>
+</tbody>
+</table>
+</div>
+<p>Every pack is also in <a href="https://itch.io/s/226911" rel="noopener">Retro FX Complete</a> (24.99 USD). Free to try: <a href="https://lowbitlab-retrofx.itch.io/free-puzzle-match3-sfx-sample" rel="noopener">10 free match-3 sounds</a> (CC0), and most pack pages have a free sample.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../retro-car-engine-sounds/">Retro vehicle engine sound effects for games</a></li>
+<li><a href="../footstep-sounds/">Footstep sounds per surface in Godot, Unity and UE5</a></li>
+<li><a href="../horror-sound-effects-license/">Horror sound effects you can use in a commercial game</a></li>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly 3D packs, game sound effects and cozy pixel art for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">3D packs</a>, <a href="https://lowbitlab-retrofx.itch.io/" rel="noopener">sound and video effects</a>, <a href="https://lowbitlab-pixelart.itch.io/" rel="noopener">pixel art</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
