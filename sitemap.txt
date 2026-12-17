@@ -34,3 +34,6 @@ https://lowbitlab.github.io/ps1-style-characters/
 https://lowbitlab.github.io/psx-style-houses/
 https://lowbitlab.github.io/ps1-look-without-ai-prompts/
 https://lowbitlab.github.io/solo-dev-asset-pipeline/
+https://lowbitlab.github.io/pixel-art-fishing-assets/
+https://lowbitlab.github.io/retro-car-engine-sounds/
+https://lowbitlab.github.io/ps1-sound-effects/
