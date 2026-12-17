@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Retro car and vehicle engine sound effects for games: idle and drive loops</title>
+<meta name="description" content="What a vehicle needs in sound (start, seamless idle and drive loops, revs, horn, doors, skids, crashes), how to pitch an engine loop with speed in Godot 4 and Unity, and a pack of 83 real recorded vehicle sounds.">
+<link rel="canonical" href="https://lowbitlab.github.io/retro-car-engine-sounds/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="Retro car and vehicle engine sound effects for games: idle and drive loops">
+<meta property="og:description" content="What a vehicle needs in sound (start, seamless idle and drive loops, revs, horn, doors, skids, crashes), how to pitch an engine loop with speed in Godot 4 and Unity, and a pack of 83 real recorded vehicle sounds.">
+<meta property="og:url" content="https://lowbitlab.github.io/retro-car-engine-sounds/">
+<meta property="og:image" content="https://img.itch.zone/aW1nLzMzNjY1MTY2LnBuZw==/original/j8rWaG.png">
+<meta property="article:published_time" content="2026-12-17">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "Article",
+   "headline": "Retro vehicle engine sound effects for games",
+   "description": "What a vehicle needs in sound (start, seamless idle and drive loops, revs, horn, doors, skids, crashes), how to pitch an engine loop with speed in Godot 4 and Unity, and a pack of 83 real recorded vehicle sounds.",
+   "image": "https://img.itch.zone/aW1nLzMzNjY1MTY2LnBuZw==/original/j8rWaG.png",
+   "url": "https://lowbitlab.github.io/retro-car-engine-sounds/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/retro-car-engine-sounds/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-17",
+   "dateModified": "2026-12-17",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   }
+  },
+  {
+   "@type": "Product",
+   "name": "Retro Vehicles & Engines SFX",
+   "description": "83 real recorded car, bus, motorbike, scooter and pickup sounds: starts, seamless idle and drive loops, revs, horns, doors, skids and crashes, plus a PS1 sound chip version of each.",
+   "image": "https://img.itch.zone/aW1nLzMzNjY1MTY2LnBuZw==/original/j8rWaG.png",
+   "url": "https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx",
+   "brand": {
+    "@type": "Brand",
+    "name": "Lowbit Lab"
+   },
+   "offers": {
+    "@type": "Offer",
+    "url": "https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx",
+    "price": "6.99",
+    "priceCurrency": "USD",
+    "availability": "https://schema.org/InStock"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "Retro vehicle engine sound effects for games",
+     "item": "https://lowbitlab.github.io/retro-car-engine-sounds/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>Retro vehicle engine sound effects for games</h1>
+<p class="answer">Each drivable vehicle needs a start, a seamless idle loop, one or two drive loops whose pitch follows the speed, and one-shots for the horn, doors, skids and crashes. Retro Vehicles &amp; Engines SFX has 83 of these for six vehicles (small car, sedan, old bus, motorbike, pickup, scooter), all cut from 44 real CC0 recordings, as WAV 48 kHz 24-bit and OGG, with a PS1 sound chip version of every sound (6.99 USD, free 10-sound sample).</p>
+<p class="lead">Last checked: <time datetime="2026-12-17">17 Dec 2026</time>. Counts, prices and licences on this page are the ones we read on the linked itch.io pages that day.</p>
+</header>
+
+<section id="set">
+<h2>The sounds one vehicle needs</h2>
+<ul>
+<li>Start (key on and engine catching) and stop.</li>
+<li>A seamless idle loop: the sound the player hears most, so the seam must be inaudible.</li>
+<li>One or two drive loops (cruise and fast). The engine follows the speed by changing the loop's pitch, and crossfading between two loops covers a wider range than one loop stretched.</li>
+<li>Revs for standing still, a horn, doors, and the shared sounds: tyre skids, gravel, gear shifts, crashes and glass.</li>
+<li>Mono files for vehicles placed in 3D space.</li>
+</ul>
+<figure>
+<img src="https://img.itch.zone/aW1nLzMzNjY1MTY2LnBuZw==/original/j8rWaG.png" width="630" height="500" alt="Retro Vehicles &amp; Engines SFX cover with low-poly cars, a bus and a motorbike">
+<figcaption>The store cover of Retro Vehicles &amp; Engines SFX.</figcaption>
+</figure>
+</section>
+
+<section id="pitch">
+<h2>Pitching an engine loop with speed</h2>
+<p>Godot 4, on a VehicleBody3D or RigidBody3D with an AudioStreamPlayer3D playing the drive loop:</p>
+<pre><code>@onready var engine: AudioStreamPlayer3D = $EngineLoop
+@export var max_speed := 30.0  # metres per second
+
+func _physics_process(delta):
+    var t := clampf(linear_velocity.length() / max_speed, 0.0, 1.0)
+    engine.pitch_scale = lerpf(0.8, 1.6, t)</code></pre>
+<p>Unity, with a Rigidbody and an AudioSource set to loop (use <code>rb.velocity</code> before Unity 6):</p>
+<pre><code>float t = Mathf.Clamp01(rb.linearVelocity.magnitude / maxSpeed);
+engine.pitch = Mathf.Lerp(0.8f, 1.6f, t);</code></pre>
+<p>Keep the idle loop playing under the drive loop at low speed and fade between them, so pulling away does not cut from one file to the other.</p>
+</section>
+
+<section id="pack">
+<h2>Retro Vehicles &amp; Engines SFX</h2>
+<p>Facts from the itch.io page on 17 Dec 2026.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Set</th><th>Files</th></tr></thead>
+<tbody>
+<tr><td>Small car</td><td>5: start, idle loop, drive loop, drive fast loop, stop</td></tr>
+<tr><td>Sedan</td><td>8: start, idle loop, 3 revs, accelerate, drive loop, stop</td></tr>
+<tr><td>Old bus</td><td>11: start, idle loop, pull away, drive loop, stop, 3 doors, 3 horns</td></tr>
+<tr><td>Motorbike</td><td>8: start, idle loop, 3 revs, rev blips, ride loop, stop</td></tr>
+<tr><td>Pickup truck</td><td>10: start, idle loop, drive off, arrive, brake on gravel, 2 doors, 3 horns</td></tr>
+<tr><td>Scooter</td><td>5: start, idle loop, rev, ride loop, ride fast loop</td></tr>
+<tr><td>Shared</td><td>36: car doors, horns, tyre skids and loops, wet-road pass-by, gear shifts, handbrake, indicator and wiper loops, crashes and glass</td></tr>
+</tbody>
+</table>
+</div>
+<p>83 sounds and 17 seamless loops, WAV 48 kHz 24-bit and OGG, plus the same 83 sounds through an emulated PlayStation sound chip. Every sound is cut from real recordings released under CC0, listed in SOURCES.csv. Licence: royalty-free in commercial and non-commercial games, no credit needed, no resale of the files. Price 6.99 USD, or in <a href="https://itch.io/s/226911" rel="noopener">Retro FX Complete</a> with every Lowbit Lab Audio &amp; FX pack (24.99 USD). <a href="https://lowbitlab-retrofx.itch.io/retro-vehicles-engines-sfx" rel="noopener">Listen and get the free sample on itch.io</a>.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../ps1-sound-effects/">PS1-style sound effects: what makes them sound PS1</a></li>
+<li><a href="../footstep-sounds/">Footstep sounds per surface in Godot, Unity and UE5</a></li>
+<li><a href="../horror-sound-effects-license/">Horror sound effects you can use in a commercial game</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly 3D packs, game sound effects and cozy pixel art for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">3D packs</a>, <a href="https://lowbitlab-retrofx.itch.io/" rel="noopener">sound and video effects</a>, <a href="https://lowbitlab-pixelart.itch.io/" rel="noopener">pixel art</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>
