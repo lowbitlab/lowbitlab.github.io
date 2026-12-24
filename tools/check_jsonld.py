@@ -16,12 +16,18 @@ Checks per page:
 - Product: name, url, offers.price, offers.priceCurrency, offers.availability
   and offers.url; a price above 0 must be visible on the page as "<price> USD";
   one product URL has one price across the whole site.
+
+Images (added 24 Dec 2026): every https://img.itch.zone/ URL in a page (og:image,
+JSON-LD image, visible <img>) must still answer 200 or 206. itch.io kills the old
+URL when a cover is replaced, so a cover change on the store breaks the guides.
+Fix: put the product page's current og:image instead. Skip with --offline.
 """
 import html
 import json
 import os
 import re
 import sys
+import urllib.request
 
 SITE = "https://lowbitlab.github.io/"
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -173,12 +179,44 @@ def check_page(loc, prices):
     return errs
 
 
+ITCH_IMG = re.compile(r"https://img\.itch\.zone/[^\"'\s<>)]+")
+
+
+def image_status(url, cache):
+    """HTTP status of an itch image, fetching only its first byte."""
+    if url not in cache:
+        req = urllib.request.Request(url, headers={"Range": "bytes=0-0", "User-Agent": "Mozilla/5.0 lowbitlab-site-check"})
+        try:
+            with urllib.request.urlopen(req, timeout=20) as r:
+                cache[url] = r.status
+        except urllib.error.HTTPError as e:
+            cache[url] = e.code
+        except Exception as e:  # network down: report, do not hide
+            cache[url] = f"error {type(e).__name__}"
+    return cache[url]
+
+
+def check_images(loc, cache):
+    errs = []
+    with open(page_file(loc), encoding="utf-8") as fh:
+        src = fh.read()
+    for url in sorted(set(ITCH_IMG.findall(src))):
+        st = image_status(url, cache)
+        if st not in (200, 206):
+            errs.append(f"dead itch image ({st}): {url}")
+    return errs
+
+
 def main():
+    offline = "--offline" in sys.argv[1:]
+    img_cache = {}
     sm = open(os.path.join(ROOT, "sitemap.xml"), encoding="utf-8").read()
     locs = re.findall(r"<loc>([^<]+)</loc>", sm)
     prices, failed = {}, 0
     for loc in locs:
         errs = check_page(loc, prices)
+        if not offline:
+            errs += check_images(loc, img_cache)
         if errs:
             failed += 1
             for e in errs:
@@ -187,7 +225,8 @@ def main():
         if len(ps) > 1:
             failed += 1
             print(f"FAIL {url}: different prices across pages {sorted(ps)}")
-    print(f"{len(locs)} pages checked, {failed} with errors")
+    print(f"{len(locs)} pages checked, {failed} with errors"
+          + (" (images not checked: --offline)" if offline else f", {len(img_cache)} itch images checked"))
     return 1 if failed else 0
 
 
