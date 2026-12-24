@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/16x16-vs-32x32-tileset/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -38,42 +38,6 @@
     "@type": "Organization",
     "name": "Lowbit Lab",
     "url": "https://lowbitlab.github.io/"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "Cozy Nature Tileset 16x16 (Honeyfield Core Nature)",
-   "description": "16 x 16 top-down pixel art nature tileset in four seasons: trees, 47-tile blob terrain sets, plants and animals, 778 sprites and 369 animations, Godot 4, Unity and Tiled files.",
-   "image": "https://img.itch.zone/aW1nLzMzNDgxMDY4LnBuZw==/original/9jchQ0.png",
-   "url": "https://lowbitlab-pixelart.itch.io/honeyfield-core-nature",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab-pixelart.itch.io/honeyfield-core-nature",
-    "price": "4.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "Free Cozy Farm Pixel Starter 16x16 (Honeyfield)",
-   "description": "Free samples of five Honeyfield 16x16 packs in one download: 95 world sprites, 44 icons, 62 UI parts, 25 animations and 3 terrain sets, free for commercial games.",
-   "image": "https://img.itch.zone/aW1nLzMzMzk0ODgzLnBuZw==/original/VMw%2FZY.png",
-   "url": "https://lowbitlab-pixelart.itch.io/free-cozy-farm-pixel-starter-honeyfield",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab-pixelart.itch.io/free-cozy-farm-pixel-starter-honeyfield",
-    "price": "0",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
    }
   },
   {
@@ -104,6 +68,7 @@
 <h1>16x16 vs 32x32 tilesets for top-down pixel art games</h1>
 <p class="answer">A 16x16 tileset shows four times as many tiles as a 32x32 set at the same game resolution and needs a quarter of the pixels per tile, which suits wide top-down views, farming games and small teams. A 32x32 set holds more detail per tile for close cameras and large characters; with either size, pick a base resolution that scales to the screen by a whole number and use nearest filtering in Godot 4 or Point filtering in Unity.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>, with the screen coverage of each base resolution.</p>
 </header>
 
 <p>Our <a href="../stardew-style-tileset/">Stardew Valley style tileset guide</a> has a short comparison at one game resolution. This page compares several base resolutions, zoom, detail, workload and the Godot 4 and Unity settings, with our own 16 x 16 tiles as the example.</p>
@@ -123,6 +88,23 @@
 </table>
 </div>
 <p>Two things follow. First, a 16 x 16 tileset at 320 x 180 shows the same number of tiles as a 32 x 32 tileset at 640 x 360: the view is the same, only the pixels are twice as big on the monitor. Second, the tile size alone decides how much detail each tile can hold, while the base resolution decides how much of the world the player sees.</p>
+</section>
+
+<section id="screens">
+<h2>How much of each monitor a base resolution fills</h2>
+<p>With whole-number scaling, the picture is scaled by the largest whole number that fits, and the rest of the screen is a black border. The table gives that number and the share of the screen the picture covers, for common monitor and laptop sizes. It is arithmetic: scale = the smaller of screen width divided by base width and screen height divided by base height, rounded down; coverage = scaled picture area divided by screen area.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Base resolution</th><th>1280 x 720</th><th>1366 x 768</th><th>1600 x 900</th><th>1920 x 1080</th><th>2560 x 1440</th><th>3840 x 2160</th></tr></thead>
+<tbody>
+<tr><td>320 x 180</td><td>x4, 100 %</td><td>x4, 88 %</td><td>x5, 100 %</td><td>x6, 100 %</td><td>x8, 100 %</td><td>x12, 100 %</td></tr>
+<tr><td>480 x 270</td><td>x2, 56 %</td><td>x2, 49 %</td><td>x3, 81 %</td><td>x4, 100 %</td><td>x5, 88 %</td><td>x8, 100 %</td></tr>
+<tr><td>640 x 360</td><td>x2, 100 %</td><td>x2, 88 %</td><td>x2, 64 %</td><td>x3, 100 %</td><td>x4, 100 %</td><td>x6, 100 %</td></tr>
+<tr><td>960 x 540</td><td>x1, 56 %</td><td>x1, 49 %</td><td>x1, 36 %</td><td>x2, 100 %</td><td>x2, 56 %</td><td>x4, 100 %</td></tr>
+</tbody>
+</table>
+</div>
+<p>320 x 180 and 640 x 360 fill every common 16:9 screen but 1366 x 768 and, for 640 x 360, 1600 x 900. 480 x 270 is a good fit at 1080p and 4K but leaves about half of a 720p or 1366 x 768 laptop screen black, and 960 x 540 does the same on 1440p. If you pick 480 x 270 for 16 x 16 tiles, either accept the border on small screens or let the camera show a few more tiles there instead of scaling by a fraction.</p>
 </section>
 
 <section id="zoom">
@@ -191,6 +173,7 @@
 <li><a href="../stardew-style-tileset/">Stardew Valley style tilesets: 16x16 top-down tiles and cozy game assets</a></li>
 <li><a href="../cozy-farm-pixel-art/">Cozy farm pixel art assets: what a cozy game needs</a></li>
 <li><a href="../pixel-art-farm-animals/">Pixel art farm animals: sizes, directions and frame counts</a></li>
+<li><a href="../pixel-art-fishing-assets/">Pixel art fishing assets for a cozy 16x16 game</a></li>
 </ul>
 </section>
 

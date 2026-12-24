@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/blender-ps1-style/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -44,7 +44,7 @@
      "@type": "HowToStep",
      "position": 1,
      "name": "Step 1: set a polygon budget before you model",
-     "text": "The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are the ones we use for our own PS1-style packs; they are starting points, not rules of the console."
+     "text": "The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are starting points, not rules of the console; the measured test kit on the PSX houses page sits at the low end."
     },
     {
      "@type": "HowToStep",
@@ -74,33 +74,15 @@
      "@type": "HowToStep",
      "position": 6,
      "name": "Step 6: render a still at PS1 resolution",
-     "text": "For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size: the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free PS1-style filter does the same in the browser for a photo or a .glb file."
+     "text": "For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size (EEVEE) or Pixel Filter, Width (Cycles): the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free PS1-style filter does the same in the browser for a photo or a .glb file."
     },
     {
      "@type": "HowToStep",
      "position": 7,
      "name": "Step 7: export as GLB",
-     "text": "Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Keep Images on PNG, which the manual describes as lossless, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export."
+     "text": "Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Leave Images on Automatic, which keeps PNG textures as PNG, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export."
     }
    ]
-  },
-  {
-   "@type": "Product",
-   "name": "Free PSX Starter Pack",
-   "description": "55 free low-poly PS1-style models from 11 Lowbit Lab packs, free for commercial games.",
-   "image": "https://img.itch.zone/aW1nLzMzMjYxMTA0LnBuZw==/original/RS6pnr.png",
-   "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/free-psx-starter-pack",
-    "price": "0",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
   },
   {
    "@type": "BreadcrumbList",
@@ -130,6 +112,7 @@
 <h1>How to make PS1 style graphics in Blender</h1>
 <p class="answer">To get a PS1 style in Blender, model each object with tens to a few hundred triangles, use textures of 64 to 128 px and set every Image Texture node&#x27;s interpolation to Closest so the texels stay sharp. Put grime and shading in vertex colours, export as GLB, and set nearest filtering again in your engine; for stills, render at 320 x 240 and scale up by a whole number.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>, with five Python snippets run in Blender 5.3.1.</p>
 </header>
 
 <figure>
@@ -139,7 +122,7 @@
 
 <section id="steps">
 <h2>Step 1: set a polygon budget before you model</h2>
-<p>The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are the ones we use for our own PS1-style packs; they are starting points, not rules of the console.</p>
+<p>The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are starting points, not rules of the console; the measured test kit on the PSX houses page sits at the low end.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Object</th><th>Triangles</th><th>Texture</th></tr></thead>
@@ -152,7 +135,7 @@
 </tbody>
 </table>
 </div>
-<p>Turn on Statistics in the viewport Overlays menu so Blender shows the triangle count of the selection while you work.</p>
+<p>Turn on Statistics in the viewport Overlays menu so Blender shows the triangle count of the selection while you work, or run the <a href="#script-triangles">triangle count script</a> below for the whole scene. How many sides a round object needs at 320 x 240 is measured in <a href="../make-a-ps1-game/#measured-triangles">our test room</a>: 8 keeps a visible facet, more than 12 cannot be seen at 47 px wide.</p>
 
 <h2>Step 2: model with flat faces and no smoothing</h2>
 <p>Build from boxes and cylinders with 6 to 8 sides, keep bevels out, and let silhouettes carry the shape. Do not add a Subdivision Surface modifier. Shade the object flat, or mark sharp edges, so light breaks on the facets.</p>
@@ -165,15 +148,15 @@
 <h2>Step 4: set every Image Texture node to Closest</h2>
 <p>In the Shader Editor, open each Image Texture node and change Interpolation from Linear to Closest. The <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html" rel="noopener">Blender manual</a> describes Closest as no interpolation, nearest neighbour, useful for pixel art. This is what keeps the texels square and sharp in the viewport and in renders. Use the Texture colour mode in Solid shading to check the look quickly.</p>
 
-<h2>Step 5: put grime and shading in vertex colours</h2>
+<h2 id="step-5">Step 5: put grime and shading in vertex colours</h2>
 <p>The PS1 could give each vertex a colour and blend it across the triangle (Gouraud shading), a cheap way to darken corners and add dirt without another texture. In Vertex Paint mode, paint darker colours into corners, under tables and along the floor line. In the material, multiply a Color Attribute node into the Base Color with a Mix node set to Multiply.</p>
 <p>The <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" rel="noopener">glTF exporter</a> exports vertex colours when they are used in the node tree as a Base Color multiplier, so this setup survives the trip to the engine.</p>
 
 <h2>Step 6: render a still at PS1 resolution</h2>
-<p>For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size: the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free <a href="../ps1ify/">PS1-style filter</a> does the same in the browser for a photo or a .glb file.</p>
+<p>For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size (EEVEE) or Pixel Filter, Width (Cycles): the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free <a href="../ps1ify/">PS1-style filter</a> does the same in the browser for a photo or a .glb file.</p>
 
 <h2>Step 7: export as GLB</h2>
-<p>Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Keep Images on PNG, which the manual describes as lossless, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export.</p>
+<p>Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Leave Images on Automatic, which keeps PNG textures as PNG, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export.</p>
 <p>After import, set the filter to nearest again in the engine; do not count on it being read from the file. The <a href="../godot-ps1-graphics/">Godot 4 guide</a> and the <a href="../unity-ps1-graphics/">Unity guide</a> show where.</p>
 </section>
 
@@ -188,11 +171,74 @@
 <tr><td>Texture size</td><td>Image, New, or your image editor</td><td>64 x 64 or 128 x 128 px</td></tr>
 <tr><td>Grime and shading</td><td>Vertex Paint mode, Color Attribute node</td><td>Multiplied into Base Color</td></tr>
 <tr><td>Still render size</td><td>Output properties, Resolution</td><td>320 x 240 or 427 x 240, 100 %</td></tr>
-<tr><td>Crisp render</td><td>Render properties, Film, Filter Size</td><td>As low as possible</td></tr>
+<tr><td>Crisp render</td><td>Render properties, Film, Filter Size (EEVEE) or Pixel Filter Width (Cycles)</td><td>As low as possible</td></tr>
 <tr><td>Export</td><td>File, Export, glTF 2.0</td><td>glTF Binary (.glb), PNG images, +Y Up</td></tr>
 </tbody>
 </table>
 </div>
+</section>
+
+<section id="scripts">
+<h2>Five Python snippets that do the checks for you</h2>
+<p>Paste these into Blender's Scripting workspace and press Run Script; the output appears in the system console (Window, Toggle System Console on Windows, or the terminal you started Blender from). Each one was run in Blender 5.3.1 on the assembled room of our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">house and living room test kit</a> (52 KB), which you can download to try them on the same file. The outputs quoted are the ones we got.</p>
+<h3 id="script-closest">1. Set every Image Texture node to Closest</h3>
+<pre><code>import bpy
+
+changed = 0
+for mat in bpy.data.materials:
+    if mat.node_tree is None:
+        continue
+    for node in mat.node_tree.nodes:
+        if node.type == &#x27;TEX_IMAGE&#x27; and node.interpolation != &#x27;Closest&#x27;:
+            node.interpolation = &#x27;Closest&#x27;
+            changed += 1
+print(f&quot;{changed} Image Texture nodes set to Closest&quot;)</code></pre>
+<p>On the test room, after setting the textures back to Linear, it printed "5 Image Texture nodes set to Closest".</p>
+<h3 id="script-triangles">2. Count triangles per object, modifiers included</h3>
+<pre><code>import bpy
+
+deps = bpy.context.evaluated_depsgraph_get()
+total = 0
+for obj in bpy.context.scene.objects:
+    if obj.type != &#x27;MESH&#x27;:
+        continue
+    ev = obj.evaluated_get(deps)
+    mesh = ev.to_mesh()
+    mesh.calc_loop_triangles()
+    n = len(mesh.loop_triangles)
+    ev.to_mesh_clear()
+    total += n
+    print(f&quot;{obj.name}: {n}&quot;)
+print(f&quot;Total: {total} triangles&quot;)</code></pre>
+<p>On the test room it listed 17 objects, from 12 triangles for a plain wall to 60 for the coffee table, and ended with "Total: 392 triangles". Statistics in the Overlays menu shows the same count for a selection; the script gives you the whole list at once, to check it against your budget.</p>
+<h3 id="script-textures">3. List the size of every texture</h3>
+<pre><code>import bpy
+
+for img in bpy.data.images:
+    if img.size[0]:
+        print(f&quot;{img.name}: {img.size[0]} x {img.size[1]}&quot;)</code></pre>
+<p>It printed five lines of "64 x 64". One 512 px texture in that list is the one to fix first.</p>
+<h3 id="script-render">4. Set up a PS1-resolution still</h3>
+<pre><code>import bpy
+
+scene = bpy.context.scene
+scene.render.engine = &#x27;CYCLES&#x27;
+scene.render.resolution_x = 320
+scene.render.resolution_y = 240
+scene.render.resolution_percentage = 100
+scene.cycles.filter_width = 0.01   # no anti-aliasing blur
+scene.view_settings.view_transform = &#x27;Standard&#x27;
+bpy.ops.render.render(write_still=False)</code></pre>
+<p>A filter width of 0.01 turns off the anti-aliasing blur in Cycles, so edges stay stepped like on the console. The last line renders with the scene camera, so the scene needs one; remove it if you only want the settings.</p>
+<h3 id="script-export">5. Export the scene as one GLB</h3>
+<pre><code>import bpy
+
+bpy.ops.export_scene.gltf(
+    filepath=bpy.path.abspath(&quot;//scene.glb&quot;),
+    export_format=&#x27;GLB&#x27;,
+    export_apply=True,   # apply modifiers
+)</code></pre>
+<p>The file needs to be saved first, because <code>//</code> means "next to the .blend file". On the test room it wrote a 48.5 KB GLB with the five 64 px textures embedded. If you run Blender as a Python module, as we did, it may print that the Draco and MeshOptimizer libraries are missing; that only matters if you turn on mesh compression.</p>
 </section>
 
 <figure>
@@ -210,6 +256,7 @@
 <ul>
 <li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
 <li><a href="../ps1-textures/">PS1 texture size and how to make PSX style textures</a></li>
+<li><a href="../psx-style-houses/">PSX style houses: how a PS1 house is built</a></li>
 <li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
 <li><a href="../ps2-style-blender/">PS2 style graphics in Blender: models, textures and baking</a></li>
 </ul>

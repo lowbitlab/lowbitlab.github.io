@@ -1,0 +1,168 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PS1 texture converter and VRAM calculator: 4-bit, 8-bit and 15-bit</title>
+<meta name="description" content="Free browser tool: turn any image into a PS1-ready texture (power-of-two size, 16 or 256 colour palette or 15-bit colour, optional dither), see its exact VRAM cost, and plan how your textures fit in the PS1&#x27;s 1 MB of video memory.">
+<link rel="canonical" href="https://lowbitlab.github.io/ps1-texture-converter/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Lowbit Lab">
+<meta property="og:title" content="PS1 texture converter and VRAM calculator: 4-bit, 8-bit and 15-bit">
+<meta property="og:description" content="Free browser tool: turn any image into a PS1-ready texture (power-of-two size, 16 or 256 colour palette or 15-bit colour, optional dither), see its exact VRAM cost, and plan how your textures fit in the PS1&#x27;s 1 MB of video memory.">
+<meta property="og:url" content="https://lowbitlab.github.io/ps1-texture-converter/">
+<meta property="og:image" content="https://lowbitlab.github.io/ps1-texture-converter/og.png">
+<meta property="article:published_time" content="2026-12-24">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="../guide.css">
+<link rel="stylesheet" href="tool.css">
+<script src="tool.js" defer></script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@graph": [
+  {
+   "@type": "WebApplication",
+   "name": "PS1 texture converter and VRAM calculator",
+   "description": "Free browser tool: turn any image into a PS1-ready texture (power-of-two size, 16 or 256 colour palette or 15-bit colour, optional dither), see its exact VRAM cost, and plan how your textures fit in the PS1's 1 MB of video memory.",
+   "url": "https://lowbitlab.github.io/ps1-texture-converter/",
+   "applicationCategory": "MultimediaApplication",
+   "operatingSystem": "Any (runs in a web browser)",
+   "browserRequirements": "Requires JavaScript",
+   "isAccessibleForFree": true,
+   "inLanguage": "en",
+   "datePublished": "2026-12-24",
+   "dateModified": "2026-12-24",
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   }
+  },
+  {
+   "@type": "BreadcrumbList",
+   "itemListElement": [
+    {
+     "@type": "ListItem",
+     "position": 1,
+     "name": "Lowbit Lab",
+     "item": "https://lowbitlab.github.io/"
+    },
+    {
+     "@type": "ListItem",
+     "position": 2,
+     "name": "PS1 texture converter and VRAM calculator",
+     "item": "https://lowbitlab.github.io/ps1-texture-converter/"
+    }
+   ]
+  }
+ ]
+}
+</script>
+</head>
+<body>
+<main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
+<header>
+<h1>PS1 texture converter and VRAM calculator</h1>
+<p class="answer">Turn an image into a texture the PlayStation 1 could store (16 or 256 colours, or 15-bit), see the bytes it takes, and check that all your textures fit beside the frame buffers in 1 MB of video memory. Nothing is uploaded.</p>
+<p class="lead">Published: <time datetime="2026-12-24">24 Dec 2026</time>. Free, no account, works on a phone.</p>
+</header>
+<section id="converter">
+<h2>Convert a texture</h2>
+<div id="drop">
+<p><label for="file">Choose an image (PNG, JPG, WEBP):</label><br><input id="file" type="file" accept="image/*"> <button type="button" id="sample">Use the sample brick texture</button></p>
+<p class="small">Source: <span id="srcname">loading the sample</span></p>
+</div>
+<div class="controls">
+<p><label for="tw">Width</label><br><select id="tw"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></p>
+<p><label for="th">Height</label><br><select id="th"><option>8</option><option>16</option><option>32</option><option selected>64</option><option>128</option><option>256</option></select></p>
+<p><label for="mode">Colours</label><br><select id="mode"><option value="4" selected>4-bit: 16 colour palette</option><option value="8">8-bit: 256 colour palette</option><option value="15">15-bit: no palette</option></select></p>
+<p><label for="fit">Shape</label><br><select id="fit"><option value="crop" selected>Crop to fit</option><option value="stretch">Stretch to fit</option></select></p>
+</div>
+<p><label><input id="dither" type="checkbox"> Ordered dither (4 x 4)</label><br>
+<label><input id="black" type="checkbox" checked> Keep pure black visible (the PS1 does not draw texture colour 0000h)</label><br>
+<label><input id="alpha" type="checkbox" checked> Make transparent pixels colour 0000h, so the PS1 skips them</label></p>
+<canvas id="out" width="64" height="64" role="img" aria-label="The converted texture, enlarged with square pixels"></canvas>
+<p id="palnote"></p>
+<div id="swatches"></div>
+<div class="table-wrap"><table class="kv"><tbody id="stats"></tbody></table></div>
+<p><button type="button" id="dl" disabled>Download PNG</button> <button type="button" id="addres">Add this texture to the VRAM plan</button></p>
+<p id="addmsg" class="small" role="status"></p>
+<p class="small">In the 4-bit and 8-bit modes the PNG is saved as an indexed file whose palette has exactly 16 or 256 entries, as the PS1 stores it; unused entries are black. Transparent texels use entry 0.</p>
+</section>
+
+<section id="vram">
+<h2>Plan the VRAM</h2>
+<p>The PS1 has 1 MB of video memory, which the <a href="https://psx-spx.consoledev.net/graphicsprocessingunitgpu/" rel="noopener">psx-spx GPU reference</a> describes as "512 lines of 2048 bytes each": a grid of 1024 x 512 halfwords (16-bit values). The frame buffers and every texture and palette share it. Set your screen mode, list your textures, and the map shows one way they fit.</p>
+<div class="controls">
+<p><label for="fbw">Screen width</label><br><select id="fbw"><option>256</option><option selected>320</option><option>368</option><option>512</option><option>640</option></select></p>
+<p><label for="fbh">Screen height</label><br><select id="fbh"><option selected>240</option><option>480</option></select></p>
+<p><label for="fbd">Display colour</label><br><select id="fbd"><option value="16" selected>15-bit</option><option value="24">24-bit</option></select></p>
+<p><label for="fbn">Buffers</label><br><select id="fbn"><option value="1">1</option><option value="2" selected>2 (double buffer)</option></select></p>
+</div>
+<div class="table-wrap"><table class="rowsedit">
+<thead><tr><th>Count</th><th>Width</th><th>Height</th><th>Colours</th><th></th></tr></thead>
+<tbody id="rows"></tbody>
+</table></div>
+<p><button type="button" id="addrow">Add a row</button></p>
+<canvas id="map" width="1024" height="512" role="img" aria-label="Map of the 1024 by 512 halfword VRAM with frame buffers, textures and palettes"></canvas>
+<p class="small">Grey: frame buffers. Green: 4-bit textures. Amber: 8-bit textures. Red: 15-bit textures. Purple: palettes (each takes one line; drawn three lines high so they show). Dashed lines: texture page borders, every 64 halfwords across and at line 256.</p>
+<div class="table-wrap"><table class="kv"><tbody id="planres"></tbody></table></div>
+<p id="planmsg" role="status"></p>
+</section>
+
+<section id="numbers">
+<h2>Where the numbers come from</h2>
+<p>All rules below are from the <a href="https://psx-spx.consoledev.net/graphicsprocessingunitgpu/" rel="noopener">psx-spx GPU reference</a>, read on 24 Dec 2026. Byte counts are plain arithmetic from those rules.</p>
+<ul>
+<li>"A Texture Page is a 256x256 texel region in VRAM". Pages start "on X multiples of 64 halfwords and Y multiples of 256 lines", so a single texture cannot be wider or taller than 256 texels.</li>
+<li>Three texture modes: a 4-bit palette, an 8-bit palette and 15-bit direct colour. One full 256 x 256 page takes 32 KB at 4-bit, 64 KB at 8-bit and 128 KB at 15-bit.</li>
+<li>A palette is "a 16x1 image for the 4bit clut mode" or "a 256x1 image for the 8bit clut mode", placed "at X multiples of 16". That is 32 or 512 bytes.</li>
+<li>Colours are 5 bits each for red, green and blue. "Texture color 0000h is fully-transparent". Black can be stored as 8000h, which is "Non-Transparent Black" for opaque polygons but semi-transparent for semi-transparent ones; for those the reference gives "the only workaround is to use colors like 0001h (dark red) or 0400h (dark blue)". The converter uses 0000h for transparent pixels and, by default, turns pure black into 0400h, which works in both cases.</li>
+<li>"The rendering commands GP0(20h..7Fh) cannot output 24bit data": 24-bit display is for pictures copied into VRAM, "used mostly for MDEC videos", so a game that draws 3D uses 15-bit frame buffers.</li>
+<li>One 320 x 240 frame buffer takes 150 KB at 15-bit; two of them, as most games used, take 300 KB, close to a third of the VRAM.</li>
+</ul>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Texture</th><th>4-bit + palette</th><th>8-bit + palette</th><th>15-bit</th></tr></thead>
+<tbody>
+<tr><td>32 x 32</td><td>544 bytes</td><td>1,536 bytes</td><td>2 KB</td></tr>
+<tr><td>64 x 64</td><td>2,080 bytes</td><td>4,608 bytes</td><td>8 KB</td></tr>
+<tr><td>128 x 128</td><td>8,224 bytes</td><td>16,896 bytes</td><td>32 KB</td></tr>
+<tr><td>256 x 256</td><td>32,800 bytes</td><td>66,048 bytes</td><td>128 KB</td></tr>
+</tbody>
+</table>
+</div>
+<p>Even if you are making a PS1-style game for a modern engine, these limits are a good budget: the PS1 look comes largely from textures this small and this low in colour. Our guide to <a href="../ps1-textures/">PS1 texture size and PSX style textures</a> shows the same brick texture at each size and colour depth, measured.</p>
+</section>
+
+<section id="how">
+<h2>How the converter works</h2>
+<ol>
+<li>The image is scaled to the chosen size with the browser's high-quality smoothing, cropped or stretched.</li>
+<li>For a palette, colours are first rounded to 15 bits (32 levels per channel), then split into 16 or 256 groups by median cut; each palette colour is the average of its group, so every entry is a colour the PS1 can store.</li>
+<li>Each texel takes the nearest palette colour. With dithering on, a 4 x 4 ordered pattern is added first, which trades flat bands for a fine checker.</li>
+<li>15-bit mode rounds each channel to 32 levels, without a palette.</li>
+<li>Pixels less than half opaque become colour 0000h; in the palette modes they take palette entry 0, and the rest of the image shares the other 15 or 255 entries.</li>
+<li>The planner places frame buffers at the top left, then textures from the tallest down, each inside one texture page, then the palettes. It finds one valid layout, not always the tightest one.</li>
+</ol>
+<p>The tool makes PNG files, not the PS1's own TIM format; a PS1 homebrew toolchain converts the indexed PNG to TIM. For a whole photo or a 3D model seen through a PS1-style screen, use the <a href="../ps1ify/">PS1-style filter</a> instead.</p>
+</section>
+
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../ps1-textures/">PS1 texture size and how to make PSX style textures</a></li>
+<li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+</ul>
+</section>
+
+<footer>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
+</footer>
+</main>
+</body>
+</html>

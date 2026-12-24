@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/godot-ps1-graphics/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -50,7 +50,7 @@
      "@type": "HowToStep",
      "position": 2,
      "name": "Step 2: nearest filtering on every texture",
-     "text": "In Godot 4 the filter is set on the material, not on the texture import. On each StandardMaterial3D, open Sampling and set Filter to Nearest. If you write your own shader, use the filter_nearest hint on the sampler, as in the shader below. Keep textures at 64 to 256 px so the texels are visible at 320 x 240."
+     "text": "In Godot 4 the filter is set on the material, not on the texture import. On each StandardMaterial3D, open Sampling and set Filter to Nearest. If you write your own shader, use the filter_nearest hint on the sampler, as in the shader below. Keep textures small: in our measured test room, one texel per screen pixel on a wall 5.6 m away (24 mm lens) at 320 x 240 meant 64 px per 2 m of wall; 128 px already lost detail to the low resolution."
     },
     {
      "@type": "HowToStep",
@@ -77,24 +77,6 @@
      "text": "The last step is the colour depth: round each channel to 32 levels (5 bits) and add an ordered 4 x 4 Bayer dither before rounding. You can do it per material in the fragment function, or once on the finished image with a screen shader on a full-screen ColorRect. Doing it on the finished image keeps every object consistent."
     }
    ]
-  },
-  {
-   "@type": "Product",
-   "name": "PSX Retro Shader Kit for Godot 4",
-   "description": "Godot 4 shaders for a PS1 look: low-resolution screen, 15-bit colour with dithering, per-vertex light, fog, CRT and VHS.",
-   "image": "https://img.itch.zone/aW1nLzMxNzM1OTA2LnBuZw==/original/SbxSh4.png",
-   "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/psx-shader-kit-godot",
-    "price": "4.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
   },
   {
    "@type": "BreadcrumbList",
@@ -124,6 +106,7 @@
 <h1>How to make PS1 style graphics in Godot 4</h1>
 <p class="answer">To make PS1 style graphics in Godot 4, set the viewport to 320 x 240 with the viewport stretch mode and integer scaling, set every material&#x27;s texture filter to Nearest, use per-vertex shading and add depth fog. For the wobble of the original console, add the spatial shader below, which snaps vertices to the low-resolution grid and can turn off perspective-correct texturing.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>. The settings and the shader follow the Godot 4 documentation linked in each step; Godot could not be run on the machine used for this update, so they were not re-tested in Godot for it.</p>
 </header>
 
 <figure>
@@ -142,9 +125,23 @@ window/size/window_height_override=960
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"</code></pre>
 <p>The <code>viewport</code> stretch mode renders the whole game, 3D included, at 320 x 240 and scales the result. <code>integer</code> scaling keeps every pixel the same size. Use 426 x 240 if you want a 16:9 picture.</p>
+<p>Integer scaling leaves black bars when the screen is not an exact multiple. This is how much of common screens each size fills (largest whole scale that fits, then the area of the picture divided by the area of the screen):</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Screen</th><th>320 x 240</th><th>426 x 240</th></tr></thead>
+<tbody>
+<tr><td>1280 x 720</td><td>x3, 960 x 720, 75 %</td><td>x3, 1278 x 720, 100 %</td></tr>
+<tr><td>1366 x 768</td><td>x3, 960 x 720, 66 %</td><td>x3, 1278 x 720, 88 %</td></tr>
+<tr><td>1920 x 1080</td><td>x4, 1280 x 960, 59 %</td><td>x4, 1704 x 960, 79 %</td></tr>
+<tr><td>2560 x 1440</td><td>x6, 1920 x 1440, 75 %</td><td>x6, 2556 x 1440, 100 %</td></tr>
+<tr><td>3840 x 2160</td><td>x9, 2880 x 2160, 75 %</td><td>x9, 3834 x 2160, 100 %</td></tr>
+</tbody>
+</table>
+</div>
+<p>On a 1920 x 1080 screen, 320 x 240 fills only 59 % of it. If that matters more than the 4:3 shape, use 426 x 240, or 480 x 270, which scales exactly x4 to 1920 x 1080.</p>
 
 <h2>Step 2: nearest filtering on every texture</h2>
-<p>In Godot 4 the filter is set on the material, not on the texture import. On each StandardMaterial3D, open Sampling and set Filter to Nearest. If you write your own shader, use the <code>filter_nearest</code> hint on the sampler, as in the shader below. Keep textures at 64 to 256 px so the texels are visible at 320 x 240.</p>
+<p>In Godot 4 the filter is set on the material, not on the texture import. On each StandardMaterial3D, open Sampling and set Filter to Nearest. If you write your own shader, use the <code>filter_nearest</code> hint on the sampler, as in the shader below. Keep textures small: in our <a href="../make-a-ps1-game/#measured">measured test room</a>, one texel per screen pixel on a wall 5.6 m away (24 mm lens) at 320 x 240 meant 64 px per 2 m of wall; 128 px already lost detail to the low resolution.</p>
 
 <h2>Step 3: per-vertex light</h2>
 <p>On StandardMaterial3D, set Shading Mode to Per-Vertex. In a shader, add the <code>vertex_lighting</code> render mode. Light is then computed at the vertices and blended across each triangle, which gives the soft, blocky light of the era. Keep your meshes low-poly so the effect is visible, and avoid real-time soft shadows.</p>
@@ -179,7 +176,7 @@ void fragment() {
 
 <h2>Step 6: fewer colours and dithering</h2>
 <p>The last step is the colour depth: round each channel to 32 levels (5 bits) and add an ordered 4 x 4 Bayer dither before rounding. You can do it per material in the fragment function, or once on the finished image with a screen shader on a full-screen ColorRect. Doing it on the finished image keeps every object consistent.</p>
-<p>If you would rather not write this part, our <a href="https://github.com/lowbitlab/godot-ps1-look" rel="noopener">Lowbit PS1 Look add-on</a> is free on GitHub under the MIT licence: one node for Godot 4.3 or newer that lowers the internal resolution, reduces the colours (or maps them to a palette), applies ordered dithering and can add depth fog. It works on the finished image only, so it does not snap vertices or warp textures.</p>
+<p>If you would rather not write this part, the free add-on in the <a href="#ready">ready-made section</a> below does it as one node.</p>
 </section>
 
 <section id="summary">
@@ -200,9 +197,16 @@ void fragment() {
 </div>
 </section>
 
-<section id="next">
-<h2>Shaders and models that are ready to use</h2>
-<p>If you want a finished set of materials, the <a href="https://lowbitlab.itch.io/psx-shader-kit-godot" rel="noopener">PSX Retro Shader Kit for Godot 4</a> (4.99 USD on itch.io when checked on 11 Dec 2026) adds per-vertex lit and unlit shaders, banded fog, a low-resolution screen node and CRT and VHS effects; its page has a free single-file version, PSX Lite. Note that the kit keeps textures perspective-correct and does not snap vertices, the opposite choice from the shader above. Our page on <a href="../godot-ps1-assets/">PS1-style assets for Godot 4</a> lists the models and templates that drop into Godot, and the general guide to <a href="../make-a-ps1-game/">making a PS1 style game</a> explains why each setting matters.</p>
+<section id="ready">
+<h2>Ready-made: the free add-on, a shader kit, a template and models</h2>
+<p>If you would rather not write the screen shader, these drop into a Godot 4 project:</p>
+<ul>
+<li>The free <a href="https://github.com/lowbitlab/godot-ps1-look" rel="noopener">Lowbit PS1 Look add-on</a> (MIT licence, Godot 4.3 or newer): one node that lowers the internal resolution, reduces the colours or maps them to a palette, dithers and adds depth fog. It works on the finished image only, so nothing wobbles.</li>
+<li>The <a href="https://lowbitlab.itch.io/psx-shader-kit-godot" rel="noopener">PSX Retro Shader Kit for Godot 4</a> (4.99 USD on itch.io when checked on 11 Dec 2026): per-vertex lit and unlit shaders, banded fog, a low-resolution screen node and CRT and VHS effects; its page has a free single-file version, PSX Lite. It keeps textures perspective-correct and does not snap vertices, the opposite choice from the shader above.</li>
+<li>The <a href="https://lowbitlab.itch.io/psx-horror-game-template-v2" rel="noopener">PSX Horror Game Template v2</a>, a first-person horror project to build on; what else a horror game needs is on our <a href="../ps1-horror-assets/">PS1 horror game assets</a> page.</li>
+<li>Models: the <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 low-poly props as GLB, and every Lowbit Lab 3D pack ships GLB files with a README that gives the Godot 4 import settings. For a quick test you can also use our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">house and living room test kit</a> (52 KB): 13 GLB pieces with 64 px, 16-colour textures and an assembled 392-triangle room.</li>
+</ul>
+<p>After importing a GLB, open each material and set Sampling, Filter to Nearest, or the textures will be smoothed. The general guide to <a href="../make-a-ps1-game/">making a PS1 style game</a> explains why each setting matters, and the <a href="../ps1-texture-converter/">PS1 texture converter</a> turns your own images into 16 or 256 colour textures of the right size.</p>
 </section>
 
 <section id="related">
@@ -210,10 +214,9 @@ void fragment() {
 <ul>
 <li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
 <li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
-<li><a href="../make-a-horror-game/">How to make a horror game in Godot or Unity, step by step</a></li>
 <li><a href="../vhs-crt-effect/">How to make a VHS effect and a CRT shader</a></li>
-<li><a href="../ps2-style-graphics/">How to make PS2 style graphics in Godot, Unity and Blender</a></li>
-<li><a href="../ps2-style-graphics-godot/">PS2 style graphics in Godot: a step-by-step setup</a></li>
+<li><a href="../ps2-style-graphics/#godot">PS2 style graphics in Godot 4</a></li>
+<li><a href="../make-a-horror-game/">How to make a horror game in Godot or Unity, step by step</a></li>
 </ul>
 </section>
 
