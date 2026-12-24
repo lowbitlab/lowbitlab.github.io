@@ -69,13 +69,8 @@
 <h1>How to make PS2 style graphics in Godot, Unity and Blender</h1>
 <p class="answer">PS2 style graphics keep low-poly shapes but use what the PS2 could do and the PS1 could not: a few hundred to a few thousand triangles per object, 256 to 512 px textures with bilinear filtering and mipmaps, steady perspective-correct textures, light per vertex, fog and a soft bloom. In practice you render the 3D at a reduced resolution with smooth upscaling, light the scene with few lamps and turn off modern extras such as real-time soft shadows and ambient occlusion.</p>
 <p class="lead">Last checked: <time datetime="2026-12-22">22 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
-<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>. The Godot and Unity settings are named after the official reference pages linked in each step; they were not re-tested in either engine for this update. The renders in the side-by-side section were made and measured for it.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>. The Godot and Unity settings are named after the official reference pages linked in each step; they were not re-tested in either engine for this update. The renders in the side-by-side section were made and measured for it.</p>
 </header>
-
-<section id="asset-packs">
-<h2>PS2 style 3D asset packs</h2>
-<p>If you would rather start from ready-made models, Lowbit Lab has four PS2-style low-poly 3D asset packs on itch.io, each 5.99 USD: <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> (122 models), <a href="https://lowbitlab.itch.io/ps2-foggy-town-streets" rel="noopener">PS2 Foggy Town Streets</a> (123 models), <a href="https://lowbitlab.itch.io/ps2-abandoned-hospital" rel="noopener">PS2 Abandoned Hospital</a> (122 models) and <a href="https://lowbitlab.itch.io/ps2-old-school" rel="noopener">PS2 Old School</a> (136 models), all in GLB, FBX and OBJ plus a Blender file for Unity, Godot and Unreal. Each page has a free sample of 6 models, and <a href="https://itch.io/s/240140/ps2-complete-every-lowbit-lab-ps2-3d-pack" rel="noopener">PS2 Complete</a> bundles all four packs (503 models) for 16.99 USD.</p>
-</section>
 
 <figure>
 <img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk2MS5wbmc=/original/rs6voB.png" width="1280" height="720" alt="Split view of a dim 1990s living room: on the left the final render with floral wallpaper, a floor lamp and a small CRT television; on the right the same camera as a green wireframe with large triangles on the walls and table and denser lines only on the curtains and radiator">
@@ -96,7 +91,7 @@
 <tr><td>Vertices</td><td>Jitter on a coarse grid</td><td>Steady</td></tr>
 <tr><td>Colour</td><td>15-bit, dithered</td><td>32-bit, smooth gradients</td></tr>
 <tr><td>Light</td><td>Per vertex (Gouraud) on few vertices, so blocky</td><td>Per vertex (Gouraud) on more vertices, so smoother</td></tr>
-<tr><td>Screen</td><td>256 x 224 to 640 x 240</td><td>640 x 448 (NTSC) or 640 x 512 (PAL), among other modes</td></tr>
+<tr><td>Screen</td><td>256 x 224 to 640 x 480 (interlaced)</td><td>640 x 448 (NTSC) or 640 x 512 (PAL), among other modes</td></tr>
 <tr><td>Atmosphere</td><td>Fog to hide the draw distance</td><td>Fog, glow and bloom as a style</td></tr>
 </tbody>
 </table>
@@ -106,20 +101,16 @@
 
 <section id="measured">
 <h2>Filtering and texture size, side by side</h2>
-<p>The same test room rendered three ways in Blender 5.3.1 (Cycles), cropped to the same area of a 640 x 448 frame and shown at twice their size with square pixels. Only the texture interpolation, the texture size and the pixel filter change; models, light and camera are identical.</p>
+<p>The same test room rendered two ways in Blender 5.3.1 (Cycles), cropped to the same area of a 640 x 448 frame and shown at twice their size with square pixels. Only the texture size, the texture interpolation and the pixel filter change; models, light and camera are identical.</p>
 <figure>
 <img class="px" src="../img/measured/ps1-640-crop.png" width="320" height="240" loading="lazy" alt="Crop of a low-poly test room with a red brick wall, wooden barrels and a checkered floor: 128 px textures with nearest filtering and hard, aliased pixel edges">
 <figcaption>PS1-style: 128 px textures, nearest (Closest) filtering, no anti-aliasing (pixel filter width 0.01).</figcaption>
 </figure>
 <figure>
-<img class="px" src="../img/measured/ps2-closest-crop.png" width="320" height="240" loading="lazy" alt="The same crop with 256 px textures, still nearest filtering, and softer anti-aliased edges on the barrels">
-<figcaption>256 px textures, nearest filtering, anti-aliased edges (pixel filter width 1.5): finer texels, but the bricks still shimmer as blocks.</figcaption>
-</figure>
-<figure>
 <img class="px" src="../img/measured/ps2-linear-crop.png" width="320" height="240" loading="lazy" alt="The same crop with 256 px textures and bilinear filtering: bricks and wood grain are smooth and slightly soft">
-<figcaption>PS2-style: 256 px textures with bilinear (Linear) filtering and anti-aliased edges.</figcaption>
+<figcaption>PS2-style: 256 px textures, bilinear (Linear) filtering, anti-aliased edges (pixel filter width 1.5).</figcaption>
 </figure>
-<p>At 640 x 448 the back wall, 3.3 m from the camera, shows 2 m of wall across 152 pixels. A 256 px texture per 2 m therefore puts about 1.7 texels on each screen pixel: nearest filtering then has to drop texels and the pattern breaks up, while bilinear filtering blends them, which is the soft PS2 look. The scene, its textures and the script that rendered it are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a>.</p>
+<p>At 640 x 448 the back wall, 5.6 m from the camera (24 mm lens), shows 2 m of wall across 152 pixels, so a 256 px texture per 2 m puts about 1.7 texels on each screen pixel. Between the two pictures, 18 % of the pixels changed by more than 10 of 255 levels. We also rendered the PS2 setup with Closest instead of Linear filtering and changed nothing else: only 0.7 % of the pixels changed by that much. In a still frame at this distance, the softer PS2 look comes from the bigger textures and the anti-aliased edges much more than from bilinear filtering. Filtering shows most where one texel covers several screen pixels, close to the camera, and when the camera moves; neither case was measured here. The scene, its textures and the script that rendered it are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a>.</p>
 </section>
 
 <section id="godot">
@@ -158,7 +149,7 @@
 <p>Add a WorldEnvironment node with a new Environment. The property names are from the <a href="https://docs.godotengine.org/en/stable/classes/class_environment.html" rel="noopener">Environment reference</a>.</p>
 <ol>
 <li>Fog: Enabled. Set Mode to Depth for a clear start and end, Depth Begin around 8 m and Depth End around 40 m indoors, Density between 0.6 and 1.0, and a Light Color close to your darkest lit wall. Exponential mode with a Density of about 0.02 to 0.05 also works for open spaces.</li>
-<li>Glow: Enabled. Leave Intensity at 0.3, raise Bloom to 0.05 to 0.15, and lower HDR Threshold if lamps do not bloom. On the Mobile renderer, the reference suggests a threshold of 0.9 and an intensity of 1.5.</li>
+<li>Glow: Enabled. Set Intensity to 0.3, raise Bloom to 0.05 to 0.15, and lower HDR Threshold if lamps do not bloom. On the Mobile renderer, the reference suggests a threshold of 0.9 and an intensity of 1.5.</li>
 <li>Tonemap: try Filmic or AgX with a slightly lower exposure; PS2 games rarely had pure white.</li>
 <li>Adjustments: Enabled, Saturation around 0.85, for the slightly washed-out colour of that era.</li>
 </ol>
@@ -195,7 +186,7 @@
 </tbody>
 </table>
 </div>
-<p>Do not leave Upscaling Filter on Automatic: the reference says it picks Nearest-Neighbor when integer scaling is possible, which gives a pixelated PS1 edge instead of a soft one. The main light is always per pixel in URP, so keep it dim, or set Main Light to None for interiors lit only by lamps. In the Lighting section, SH Evaluation Mode, shown after Show All Advanced Properties in the More menu, can be set to Per Vertex as well.</p>
+<p>Do not leave Upscaling Filter on Automatic: the reference says it picks Nearest-Neighbor when integer scaling is possible, which gives a pixelated PS1 edge instead of a soft one. The main light is always per pixel in URP, so keep it dim, or set Main Light to Disabled for interiors lit only by lamps. In the Lighting section, SH Evaluation Mode, shown after Show All Advanced Properties in the More menu, can be set to Per Vertex as well.</p>
 <h3 id="unity-materials">Unity step 3: materials</h3>
 <p>Use the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/built-in/shaders-in-universalrp/reference/simple-lit-shader" rel="noopener">Simple Lit shader</a> instead of Lit. It skips the physically based reflections that make surfaces look modern, and its Specular Highlights option can be turned off for matte walls and fabric. If your models carry baked grime in vertex colours, you will need a shader that reads them: a short Shader Graph with a Vertex Color node multiplied into Base Color does it.</p>
 <h3 id="unity-fog-bloom">Unity step 4: fog and post-processing</h3>
@@ -220,6 +211,11 @@
 <img src="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzg4NS5wbmc=/original/NB6OzH.png" width="1280" height="720" alt="Dim 1990s apartment living room lit by a single floor lamp: brown floral wallpaper, a small CRT television on a wooden stand, a radiator, a window with blinds and a round rug, with soft filtered textures and slight grain">
 <figcaption>Soft filtered textures, one warm light and grain: the PS2-era mood in one room.</figcaption>
 </figure>
+
+<section id="asset-packs">
+<h2>PS2 style 3D asset packs</h2>
+<p>If you would rather start from ready-made models, Lowbit Lab has four PS2-style low-poly 3D asset packs on itch.io, each 5.99 USD: <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> (122 models), <a href="https://lowbitlab.itch.io/ps2-foggy-town-streets" rel="noopener">PS2 Foggy Town Streets</a> (123 models), <a href="https://lowbitlab.itch.io/ps2-abandoned-hospital" rel="noopener">PS2 Abandoned Hospital</a> (122 models) and <a href="https://lowbitlab.itch.io/ps2-old-school" rel="noopener">PS2 Old School</a> (136 models), all in GLB, FBX and OBJ plus a Blender file, for Unity, Godot and Unreal. Each page has a free sample of 6 models, and <a href="https://itch.io/s/240140/ps2-complete-every-lowbit-lab-ps2-3d-pack" rel="noopener">PS2 Complete</a> bundles all four packs (503 models) for 16.99 USD.</p>
+</section>
 
 <section id="next">
 <h2>Test with a known scene</h2>

@@ -68,7 +68,7 @@
 <h1>PS1 texture size and how to make PSX style textures</h1>
 <p class="answer">On the original PlayStation a texture could be at most 256 x 256 pixels, stored with a 16 or 256-colour palette or in 15-bit colour, and every texture had to share 1 MB of video memory with the frame buffer. For a PSX style today, use 64 x 64 to 128 x 128 px textures, limit each one to 16 to 32 colours, add little or no dithering and display them with nearest filtering.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
-<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>, with measured sizes and colour depths and free CC0 test textures.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>, with measured sizes and colour depths and free CC0 test textures.</p>
 </header>
 
 <figure>
@@ -102,7 +102,7 @@
 <thead><tr><th>Use</th><th>Size</th><th>Why</th></tr></thead>
 <tbody>
 <tr><td>Tiling walls, floors, ground</td><td>64 x 64</td><td>At 320 x 240, 64 px per 2 m of wall gave about one texel per screen pixel in our <a href="../make-a-ps1-game/#measured-texels">measured test room</a></td></tr>
-<tr><td>Props and furniture</td><td>64 x 64 or a share of a 128 px atlas</td><td>Matches the density of the walls</td></tr>
+<tr><td>Props and furniture</td><td>16 to 64 px each, or a share of a 128 px atlas</td><td>Sized to the object, so the texel density matches the walls</td></tr>
 <tr><td>Signs, screens, posters</td><td>128 x 128</td><td>Needs a little more detail to stay readable</td></tr>
 <tr><td>Character</td><td>128 x 128 for the whole body</td><td>Faces stay suggestive, which suits horror</td></tr>
 <tr><td>Skybox side</td><td>128 to 256 px</td><td>Large on screen, seen from far away</td></tr>
@@ -145,7 +145,7 @@
 </tbody>
 </table>
 </div>
-<p>The brick texture uses only about a hundred different 15-bit colours, so an 8-bit palette keeps all of them in half the memory, and a 4-bit palette keeps the look in a quarter. That is the main reason PS1 textures were palette textures.</p>
+<p>The brick texture uses only about a hundred different 15-bit colours, so an 8-bit palette keeps nearly all of them (102 of 108) in half the memory, and a 4-bit palette keeps the look in a quarter. That is the main reason PS1 textures were palette textures.</p>
 <figure>
 <img class="px" src="../img/measured/plaster-colour-depths.png" width="1048" height="256" loading="lazy" alt="Four copies of a pale plaster texture: the first and third show visible blotchy bands of flat colour, the second and fourth are smooth with a fine dither pattern">
 <figcaption>Plaster at 128 px: 15-bit, 15-bit with dither, 4-bit palette, 4-bit palette with dither.</figcaption>

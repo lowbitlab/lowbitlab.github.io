@@ -77,9 +77,13 @@
   function convert() {
     if (!src) return;
     var w = +$("tw").value, h = +$("th").value, mode = $("mode").value;
-    var dither = $("dither").checked, liftBlack = $("black").checked;
+    var dither = $("dither").checked, liftBlack = $("black").checked, keepAlpha = $("alpha").checked;
     var px = sourcePixels(w, h, $("fit").value);
     var n = w * h, rgb = new Uint8ClampedArray(n * 4), idx = null, pal = null, i, x, y;
+    /* Transparent texels: alpha below 128 becomes colour 0000h, which the PS1 does not draw. */
+    var clear = new Uint8Array(n), nClear = 0;
+    if (keepAlpha) for (i = 0; i < n; i++) if (px[i * 4 + 3] < 128) { clear[i] = 1; nClear++; }
+    var reserve = nClear > 0 && mode !== "15";
     var spread = mode === "4" ? 28 : mode === "8" ? 10 : 8;
     if (mode === "15") {
       for (i = 0; i < n; i++) {
@@ -89,24 +93,28 @@
         rgb[i * 4 + 3] = 255;
       }
     } else {
-      pal = medianCut(px, mode === "4" ? 16 : 256);
+      var size = mode === "4" ? 16 : 256;
+      pal = medianCut(px, reserve ? size - 1 : size);
       idx = new Uint8Array(n);
       for (i = 0; i < n; i++) {
         x = i % w; y = (i / w) | 0;
         var d = dither ? (BAYER[(y & 3) * 4 + (x & 3)] / 16 - 0.5) * spread : 0;
-        idx[i] = nearest(pal, px[i * 4] + d, px[i * 4 + 1] + d, px[i * 4 + 2] + d);
+        idx[i] = nearest(pal, px[i * 4] + d, px[i * 4 + 1] + d, px[i * 4 + 2] + d) + (reserve ? 1 : 0);
       }
     }
     if (liftBlack) {
-      /* Texture colour 0000h is drawn as transparent on the PS1, so pure black becomes the darkest stored blue. */
+      /* Texture colour 0000h is not drawn by the PS1, so pure black becomes the darkest stored blue. */
       var fix = function (p) { if (p[0] === 0 && p[1] === 0 && p[2] === 0) { p[2] = from5(1); } };
       if (pal) pal.forEach(fix);
       else for (i = 0; i < n; i++) { var q = [rgb[i * 4], rgb[i * 4 + 1], rgb[i * 4 + 2]]; fix(q); rgb[i * 4 + 2] = q[2]; }
     }
+    if (reserve) { pal.unshift([0, 0, 0]); for (i = 0; i < n; i++) if (clear[i]) idx[i] = 0; }
     if (pal) {
-      for (i = 0; i < n; i++) { var p = pal[idx[i]]; rgb[i * 4] = p[0]; rgb[i * 4 + 1] = p[1]; rgb[i * 4 + 2] = p[2]; rgb[i * 4 + 3] = 255; }
+      for (i = 0; i < n; i++) { var p = pal[idx[i]]; rgb[i * 4] = p[0]; rgb[i * 4 + 1] = p[1]; rgb[i * 4 + 2] = p[2]; rgb[i * 4 + 3] = reserve && idx[i] === 0 ? 0 : 255; }
+    } else if (nClear) {
+      for (i = 0; i < n; i++) if (clear[i]) { rgb[i * 4] = rgb[i * 4 + 1] = rgb[i * 4 + 2] = 0; rgb[i * 4 + 3] = 0; }
     }
-    result = { w: w, h: h, idx: idx, rgb: rgb, pal: pal, bpp: +mode === 15 ? 16 : +mode };
+    result = { w: w, h: h, idx: idx, rgb: rgb, pal: pal, bpp: +mode === 15 ? 16 : +mode, clear: nClear, reserve: reserve };
     draw();
   }
 
@@ -115,7 +123,7 @@
     cv.width = r.w; cv.height = r.h;
     cv.getContext("2d").putImageData(new ImageData(r.rgb, r.w, r.h), 0, 0);
     var used = new Set();
-    for (var i = 0; i < r.w * r.h; i++) used.add((r.rgb[i * 4] << 16) | (r.rgb[i * 4 + 1] << 8) | r.rgb[i * 4 + 2]);
+    for (var i = 0; i < r.w * r.h; i++) if (r.rgb[i * 4 + 3]) used.add((r.rgb[i * 4] << 16) | (r.rgb[i * 4 + 1] << 8) | r.rgb[i * 4 + 2]);
     var texBytes = r.w * r.h * r.bpp / 8;
     var clutBytes = r.bpp === 4 ? 32 : r.bpp === 8 ? 512 : 0;
     var hw = r.w * r.bpp / 16;
@@ -123,7 +131,7 @@
     var lines = [
       ["Size", r.w + " x " + r.h + " texels"],
       ["Colour mode", r.bpp === 16 ? "15-bit direct, no palette" : r.bpp + "-bit, palette of " + (r.bpp === 4 ? 16 : 256) + " colours"],
-      ["Colours in the result", String(used.size)],
+      ["Colours in the result", String(used.size) + (r.clear ? ", plus " + r.clear + " transparent texels (colour 0000h" + (r.reserve ? ", palette entry 0" : "") + ")" : "")],
       ["Texture data", fmtBytes(texBytes)],
       ["Palette (CLUT)", clutBytes ? fmtBytes(clutBytes) + " (" + (r.bpp === 4 ? "16" : "256") + " x 1 halfwords)" : "none"],
       ["Space in VRAM", hw + " x " + r.h + " halfwords" + (clutBytes ? " plus the palette" : "")],
@@ -140,7 +148,7 @@
         sw.appendChild(s);
       });
     }
-    $("palnote").textContent = r.pal ? "The " + r.pal.length + " palette colours, each a 15-bit value the PS1 can store:" : "";
+    $("palnote").textContent = r.pal ? "The " + r.pal.length + " palette colours in use, each a 15-bit value the PS1 can store" + (r.reserve ? " (the first is the transparent colour 0000h)" : "") + ":" : "";
     $("dl").disabled = false;
     addRowFromResult(false);
   }
@@ -175,9 +183,12 @@
     }
     var ihdr = new Uint8Array(13), dv = new DataView(ihdr.buffer);
     dv.setUint32(0, r.w); dv.setUint32(4, r.h); ihdr[8] = bits; ihdr[9] = 3;
-    var plte = new Uint8Array(r.pal.length * 3);
+    /* The palette is padded to the full 16 or 256 entries, the size the PS1 stores. */
+    var plte = new Uint8Array((bits === 4 ? 16 : 256) * 3);
     r.pal.forEach(function (p, i) { plte.set(p, i * 3); });
-    var parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("PLTE", plte), chunk("IDAT", await zlib(raw)), chunk("IEND", new Uint8Array(0))];
+    var parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), chunk("IHDR", ihdr), chunk("PLTE", plte)];
+    if (r.reserve) parts.push(chunk("tRNS", new Uint8Array([0])));
+    parts.push(chunk("IDAT", await zlib(raw)), chunk("IEND", new Uint8Array(0)));
     return new Blob(parts, { type: "image/png" });
   }
   async function download() {
@@ -193,9 +204,11 @@
   }
 
   function loadFile(f) {
-    if (!f || !/^image\//.test(f.type)) return;
+    if (!f) return;
+    if (f.type && !/^image\//.test(f.type)) { $("srcname").textContent = f.name + " is not an image"; return; }
     var img = new Image();
     img.onload = function () { src = img; $("srcname").textContent = f.name + ", " + img.naturalWidth + " x " + img.naturalHeight + " px"; convert(); };
+    img.onerror = function () { $("srcname").textContent = "this browser cannot open " + f.name + "; try a PNG or JPG"; };
     img.src = URL.createObjectURL(f);
   }
   function loadSample() {
@@ -213,6 +226,7 @@
   function addRowFromResult(force) {
     if (!force) return;
     addRow(1, result.w, result.h, result.bpp);
+    $("addmsg").textContent = "Added one " + result.w + " x " + result.h + " " + (result.bpp === 16 ? "15-bit" : result.bpp + "-bit") + " texture as row " + rows.length + " of the plan below.";
   }
   function opt(vals, cur, label) {
     return vals.map(function (v) { return "<option value=\"" + v + "\"" + (v === cur ? " selected" : "") + ">" + (label ? label(v) : v) + "</option>"; }).join("");
@@ -232,23 +246,23 @@
     var fbHw = Math.ceil(fw * (depth === 24 ? 1.5 : 1));
     var used = []; // occupied rectangles in halfwords: {x,y,w,h,kind}
     var msgs = [];
+    if (depth === 24) msgs.push("In 24-bit mode the PS1 can only show pictures copied into VRAM, such as video frames; it cannot draw polygons into it, so a 3D game uses 15-bit buffers.");
     if (fh * nb > 512) msgs.push("Two " + fw + " x " + fh + " buffers need " + fh * nb + " lines; the 1 MB VRAM has 512. Use one buffer or a lower height.");
     for (var b = 0; b < nb && (b + 1) * fh <= 512; b++) used.push({ x: 0, y: b * fh, w: fbHw, h: fh, kind: "fb" });
     var list = [];
     rows.forEach(function (r) { for (var k = 0; k < r.count; k++) list.push(r); });
     list.sort(function (a, b) { return b.h - a.h || (b.w * b.bpp) - (a.w * a.bpp); });
-    var placed = 0, failed = 0, clutHw = 0;
+    var placed = 0, failed = 0, placedPal = [];
     var occ = new Uint8Array(1024 * 512);
     used.forEach(function (u) { mark(occ, u); });
     list.forEach(function (t) {
       var w = t.w * t.bpp / 16, h = t.h, spot = findSpot(occ, w, h);
-      if (spot) { var u = { x: spot[0], y: spot[1], w: w, h: h, kind: "tex" + t.bpp }; mark(occ, u); used.push(u); placed++; if (t.bpp < 16) clutHw += t.bpp === 4 ? 16 : 256; }
+      if (spot) { var u = { x: spot[0], y: spot[1], w: w, h: h, kind: "tex" + t.bpp }; mark(occ, u); used.push(u); placed++; if (t.bpp < 16) placedPal.push(t); }
       else failed++;
     });
     /* palettes: one per paletted texture, 16 or 256 halfwords wide, 1 line high, X on a multiple of 16 */
     var clutFail = 0;
-    list.forEach(function (t, i) {
-      if (t.bpp === 16) return;
+    placedPal.forEach(function (t) {
       var w = t.bpp === 4 ? 16 : 256, s = findClut(occ, w);
       if (s) { var u = { x: s[0], y: s[1], w: w, h: 1, kind: "clut" }; mark(occ, u); used.push(u); } else clutFail++;
     });
@@ -257,9 +271,9 @@
     $("planres").innerHTML =
       "<tr><th scope=\"row\">Frame buffers</th><td>" + Math.min(nb, Math.floor(512 / fh)) + " x " + fw + " x " + fh + " at " + (depth === 24 ? "24" : "15") + "-bit = " + fmtBytes(fbHw * fh * 2 * Math.min(nb, Math.floor(512 / fh))) + "</td></tr>" +
       "<tr><th scope=\"row\">Textures placed</th><td>" + placed + " of " + total + (failed ? " (" + failed + " do not fit)" : "") + "</td></tr>" +
-      "<tr><th scope=\"row\">Palettes placed</th><td>" + (total ? (list.filter(function (t) { return t.bpp < 16; }).length - clutFail) : 0) + (clutFail ? " (" + clutFail + " do not fit)" : "") + "</td></tr>" +
+      "<tr><th scope=\"row\">Palettes placed</th><td>" + (placedPal.length - clutFail) + " of " + placedPal.length + " needed by the placed textures" + (clutFail ? " (" + clutFail + " do not fit)" : "") + "</td></tr>" +
       "<tr><th scope=\"row\">Free VRAM left</th><td>" + fmtBytes(free * 2) + " (" + (free / (1024 * 512) * 100).toFixed(1) + " %)</td></tr>";
-    $("planmsg").textContent = msgs.join(" ") + (failed ? " Some textures do not fit: lower their size or colour depth." : "");
+    $("planmsg").textContent = msgs.join(" ") + (failed ? " Some textures do not fit: lower their size or colour depth." : "") + (clutFail ? " Some palettes do not fit." : "");
     drawMap(used, fbHw);
   }
   function mark(occ, u) { for (var y = u.y; y < u.y + u.h; y++) occ.fill(1, y * 1024 + u.x, y * 1024 + u.x + u.w); }
@@ -292,7 +306,7 @@
     var dark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
     g.fillStyle = dark ? "#22262d" : "#eef1f5"; g.fillRect(0, 0, 1024, 512);
     var col = { fb: "#6b7a90", tex4: "#2f8f5b", tex8: "#c58a1a", tex16: "#b5473a", clut: "#7a3fb5" };
-    used.forEach(function (u) { g.fillStyle = col[u.kind]; g.fillRect(u.x, u.y, u.w, u.h); g.strokeStyle = dark ? "#14171c" : "#ffffff"; g.lineWidth = 1; if (u.kind !== "clut") g.strokeRect(u.x + 0.5, u.y + 0.5, u.w - 1, u.h - 1); });
+    used.forEach(function (u) { g.fillStyle = col[u.kind]; g.fillRect(u.x, u.kind === "clut" ? Math.max(0, u.y - 2) : u.y, u.w, u.kind === "clut" ? 3 : u.h); g.strokeStyle = dark ? "#14171c" : "#ffffff"; g.lineWidth = 1; if (u.kind !== "clut") g.strokeRect(u.x + 0.5, u.y + 0.5, u.w - 1, u.h - 1); });
     g.strokeStyle = dark ? "#5b6472" : "#9aa3b2"; g.setLineDash([4, 4]); g.lineWidth = 1;
     for (var x = 64; x < 1024; x += 64) { g.beginPath(); g.moveTo(x + 0.5, 0); g.lineTo(x + 0.5, 512); g.stroke(); }
     g.beginPath(); g.moveTo(0, 256.5); g.lineTo(1024, 256.5); g.stroke(); g.setLineDash([]);
@@ -300,7 +314,7 @@
 
   function init() {
     ["tw", "th", "mode", "fit"].forEach(function (id) { $(id).addEventListener("change", convert); });
-    ["dither", "black"].forEach(function (id) { $(id).addEventListener("change", convert); });
+    ["dither", "black", "alpha"].forEach(function (id) { $(id).addEventListener("change", convert); });
     $("file").addEventListener("change", function (e) { loadFile(e.target.files[0]); });
     $("sample").addEventListener("click", loadSample);
     $("dl").addEventListener("click", download);

@@ -44,7 +44,7 @@
      "@type": "HowToStep",
      "position": 1,
      "name": "Step 1: set a polygon budget before you model",
-     "text": "The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are the ones we use for our own PS1-style packs; they are starting points, not rules of the console."
+     "text": "The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are starting points, not rules of the console; the measured test kit on the PSX houses page sits at the low end."
     },
     {
      "@type": "HowToStep",
@@ -74,13 +74,13 @@
      "@type": "HowToStep",
      "position": 6,
      "name": "Step 6: render a still at PS1 resolution",
-     "text": "For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size: the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free PS1-style filter does the same in the browser for a photo or a .glb file."
+     "text": "For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size (EEVEE) or Pixel Filter, Width (Cycles): the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free PS1-style filter does the same in the browser for a photo or a .glb file."
     },
     {
      "@type": "HowToStep",
      "position": 7,
      "name": "Step 7: export as GLB",
-     "text": "Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Keep Images on PNG, which the manual describes as lossless, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export."
+     "text": "Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Leave Images on Automatic, which keeps PNG textures as PNG, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export."
     }
    ]
   },
@@ -112,7 +112,7 @@
 <h1>How to make PS1 style graphics in Blender</h1>
 <p class="answer">To get a PS1 style in Blender, model each object with tens to a few hundred triangles, use textures of 64 to 128 px and set every Image Texture node&#x27;s interpolation to Closest so the texels stay sharp. Put grime and shading in vertex colours, export as GLB, and set nearest filtering again in your engine; for stills, render at 320 x 240 and scale up by a whole number.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
-<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>, with five Python snippets run in Blender 5.3.1.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>, with five Python snippets run in Blender 5.3.1.</p>
 </header>
 
 <figure>
@@ -122,7 +122,7 @@
 
 <section id="steps">
 <h2>Step 1: set a polygon budget before you model</h2>
-<p>The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are the ones we use for our own PS1-style packs; they are starting points, not rules of the console.</p>
+<p>The PS1 look starts with fewer polygons than you are used to. Decide the budget per object first, then model to it. The ranges below are starting points, not rules of the console; the measured test kit on the PSX houses page sits at the low end.</p>
 <div class="table-wrap">
 <table>
 <thead><tr><th>Object</th><th>Triangles</th><th>Texture</th></tr></thead>
@@ -148,15 +148,15 @@
 <h2>Step 4: set every Image Texture node to Closest</h2>
 <p>In the Shader Editor, open each Image Texture node and change Interpolation from Linear to Closest. The <a href="https://docs.blender.org/manual/en/latest/render/shader_nodes/textures/image.html" rel="noopener">Blender manual</a> describes Closest as no interpolation, nearest neighbour, useful for pixel art. This is what keeps the texels square and sharp in the viewport and in renders. Use the Texture colour mode in Solid shading to check the look quickly.</p>
 
-<h2>Step 5: put grime and shading in vertex colours</h2>
+<h2 id="step-5">Step 5: put grime and shading in vertex colours</h2>
 <p>The PS1 could give each vertex a colour and blend it across the triangle (Gouraud shading), a cheap way to darken corners and add dirt without another texture. In Vertex Paint mode, paint darker colours into corners, under tables and along the floor line. In the material, multiply a Color Attribute node into the Base Color with a Mix node set to Multiply.</p>
 <p>The <a href="https://docs.blender.org/manual/en/latest/addons/scene_gltf2.html" rel="noopener">glTF exporter</a> exports vertex colours when they are used in the node tree as a Base Color multiplier, so this setup survives the trip to the engine.</p>
 
 <h2>Step 6: render a still at PS1 resolution</h2>
-<p>For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size: the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free <a href="../ps1ify/">PS1-style filter</a> does the same in the browser for a photo or a .glb file.</p>
+<p>For screenshots and store images, set Resolution X and Y in the Output properties to 320 x 240 (or 427 x 240 for 16:9) at 100 %. In the Film panel, lower Filter Size (EEVEE) or Pixel Filter, Width (Cycles): the manual says lower values give crisper renders. Then scale the image up by a whole number (x3 or x4) with nearest-neighbour scaling in an image editor, so the pixels stay square. Our free <a href="../ps1ify/">PS1-style filter</a> does the same in the browser for a photo or a .glb file.</p>
 
 <h2>Step 7: export as GLB</h2>
-<p>Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Keep Images on PNG, which the manual describes as lossless, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export.</p>
+<p>Use File, Export, glTF 2.0 and choose the glTF Binary (.glb) format, so the mesh and its textures travel in one file. Leave Images on Automatic, which keeps PNG textures as PNG, keep +Y Up (the glTF convention), and tick Apply Modifiers if a modifier is still on the object. Set the scale to metres before you export.</p>
 <p>After import, set the filter to nearest again in the engine; do not count on it being read from the file. The <a href="../godot-ps1-graphics/">Godot 4 guide</a> and the <a href="../unity-ps1-graphics/">Unity guide</a> show where.</p>
 </section>
 
@@ -171,7 +171,7 @@
 <tr><td>Texture size</td><td>Image, New, or your image editor</td><td>64 x 64 or 128 x 128 px</td></tr>
 <tr><td>Grime and shading</td><td>Vertex Paint mode, Color Attribute node</td><td>Multiplied into Base Color</td></tr>
 <tr><td>Still render size</td><td>Output properties, Resolution</td><td>320 x 240 or 427 x 240, 100 %</td></tr>
-<tr><td>Crisp render</td><td>Render properties, Film, Filter Size</td><td>As low as possible</td></tr>
+<tr><td>Crisp render</td><td>Render properties, Film, Filter Size (EEVEE) or Pixel Filter Width (Cycles)</td><td>As low as possible</td></tr>
 <tr><td>Export</td><td>File, Export, glTF 2.0</td><td>glTF Binary (.glb), PNG images, +Y Up</td></tr>
 </tbody>
 </table>

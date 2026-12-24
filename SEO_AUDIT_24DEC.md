@@ -81,7 +81,7 @@ All measurements were made in this environment with scripts that are in the CC0 
 2. ps1-textures: six procedural tileable textures. Every size by box filter from the 256 px master; 15-bit by rounding to 32 levels; palettes by median cut on 15-bit colours; 4 x 4 Bayer dither. VRAM bytes = w × h × bits / 8 + palette (32 or 512 bytes). Distinct colours counted in each result. CC0 zip of the textures.
 3. blender-ps1-style: five Python snippets, each run as printed on the page against the assembled room GLB; the outputs quoted are the real outputs (5 nodes set, 392 triangles, 64 x 64 textures, a 49,684-byte GLB).
 4. godot-ps1-graphics: integer scale and screen coverage per monitor (arithmetic). Settings come from the Godot docs and are marked as not run here.
-5. ps2-style-graphics: the same room at 640 x 448: 128 px Closest without anti-aliasing, 256 px Closest with a 1.5 px filter, 256 px Linear with a 1.5 px filter.
+5. ps2-style-graphics: the same room at 640 x 448: 128 px Closest without anti-aliasing against 256 px Linear with a 1.5 px filter (18 % of pixels differ by more than 10 of 255 levels). A third render, 256 px Closest with everything else equal, differed from the Linear one on only 0.7 % of pixels, so the page now says that in a still frame at this distance the bigger textures and the anti-aliasing matter far more than bilinear filtering, and shows two pictures instead of three. The back wall is 5.6 m from the camera (24 mm lens); an earlier draft said 3.3 m, which was wrong and is corrected on every page.
 6. psx-style-houses: 13-piece CC0 kit on a 2 m grid with a triangle and file-size table, and the assembled room render (392 triangles, 17 pieces).
 7. 16x16-vs-32x32-tileset: scale and coverage for four base resolutions on six monitor sizes (arithmetic, formula stated).
 8. ps1-horror-assets: merged checklist, Godot 4 pack checks, and the dated pack facts.
@@ -130,6 +130,20 @@ From PR 6 (open since 13 Dec, out of date, not merged): the "what a farming game
 
 - Ten itch.io images used on eight existing pages returned "not found" (nine from the image server, one only to the browser). Their figures were removed, and share images and structured data were pointed to images that load.
 - The PS2 page would have weighed 6.4 MB after the merge; the two heaviest merged images (a 2.7 MB GIF and a 1.2 MB PNG) were left out, since the measured crops show the same thing.
+
+## Fresh review
+
+A reviewer that had not written the pages read the 8 guides and the converter as a developer arriving from Google. Its overall verdict: the pages are unusually honest and checkable, with numbers that can be repeated from the kit, but several errors had to be fixed first. What it found and what was done:
+
+- The test-room wall was given as 3.3 m from the camera; the scene file puts it at 5.6 m. Fixed in make-a-ps1-game, godot-ps1-graphics (text and HowTo data) and ps2-style-graphics.
+- The PS2 Closest and Linear crops looked the same. Measured (0.7 % of pixels differ), the claim was dropped and the finding is stated instead.
+- blender-ps1-style said its ranges were the ones used for our own packs: removed. Setting names corrected (glTF Images: Automatic; Cycles: Pixel Filter Width). Step 5 has an anchor so the houses page links to it.
+- ps1-textures said an 8-bit palette keeps "all" colours of the brick: it keeps 102 of 108. Props row made consistent with the measured section.
+- make-a-ps1-game: an alt text named crates that are not in the picture; the kit description and the "every texture repeats" line were imprecise. Fixed after looking at the image.
+- ps2-style-graphics: Godot glow and Unity Main Light settings worded as the reference pages name them; PS1 screen modes now include 480 interlaced; the pack section moved below the technical sections.
+- godot-ps1-graphics: the add-on was pitched twice; the second mention now points to the first.
+- ps1-horror-assets: the "A place" line offered a graveyard set for a building; it now points to the CC0 house kit first. Monster triangle range replaced with the measured range of our free sampler. Dates explained.
+- Converter: black handling now quotes psx-spx (0000h transparent, 8000h black only for opaque polygons, 0400h as the safe dark colour); transparent pixels become 0000h on palette entry 0; palettes are padded to 16 or 256 entries; palettes are only counted for textures that fit; the preview keeps a square box for non-square textures; "Add to plan" confirms; 24-bit display mode explains that the GPU cannot draw into it (psx-spx); a file the browser cannot decode gives a message. The reviewer also asked for 224 and 256 line heights: psx-spx lists only 240 and 480 as display modes (224 and 256 are visible lines on a TV), so they were not added.
 
 ## Checks run before the PR
 

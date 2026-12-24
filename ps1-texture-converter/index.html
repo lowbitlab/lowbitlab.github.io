@@ -65,8 +65,8 @@
 <p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
 <header>
 <h1>PS1 texture converter and VRAM calculator</h1>
-<p class="answer">Load an image, pick a size and a colour mode, and the converter gives you a texture the PlayStation 1 could have stored: 8 to 256 texels a side, a 16 or 256 colour palette made of 15-bit colours, or 15-bit colour without a palette. It shows how many bytes that texture and its palette take, and the planner below lays out a whole set of textures next to your frame buffers in the 1 MB of video memory. Nothing is uploaded: everything runs on your device.</p>
-<p class="lead">Published: <time datetime="2026-12-24">24 December 2026</time>. Free, no account, works on a phone.</p>
+<p class="answer">Turn an image into a texture the PlayStation 1 could store (16 or 256 colours, or 15-bit), see the bytes it takes, and check that all your textures fit beside the frame buffers in 1 MB of video memory. Nothing is uploaded.</p>
+<p class="lead">Published: <time datetime="2026-12-24">24 Dec 2026</time>. Free, no account, works on a phone.</p>
 </header>
 <section id="converter">
 <h2>Convert a texture</h2>
@@ -81,13 +81,15 @@
 <p><label for="fit">Shape</label><br><select id="fit"><option value="crop" selected>Crop to fit</option><option value="stretch">Stretch to fit</option></select></p>
 </div>
 <p><label><input id="dither" type="checkbox"> Ordered dither (4 x 4)</label><br>
-<label><input id="black" type="checkbox" checked> Keep pure black visible (the PS1 draws texture colour 0 as transparent)</label></p>
+<label><input id="black" type="checkbox" checked> Keep pure black visible (the PS1 does not draw texture colour 0000h)</label><br>
+<label><input id="alpha" type="checkbox" checked> Make transparent pixels colour 0000h, so the PS1 skips them</label></p>
 <canvas id="out" width="64" height="64" role="img" aria-label="The converted texture, enlarged with square pixels"></canvas>
 <p id="palnote"></p>
 <div id="swatches"></div>
 <div class="table-wrap"><table class="kv"><tbody id="stats"></tbody></table></div>
 <p><button type="button" id="dl" disabled>Download PNG</button> <button type="button" id="addres">Add this texture to the VRAM plan</button></p>
-<p class="small">In the 4-bit and 8-bit modes the PNG is saved as an indexed file with the palette inside, so other tools see exactly 16 or 256 colours.</p>
+<p id="addmsg" class="small" role="status"></p>
+<p class="small">In the 4-bit and 8-bit modes the PNG is saved as an indexed file whose palette has exactly 16 or 256 entries, as the PS1 stores it; unused entries are black. Transparent texels use entry 0.</p>
 </section>
 
 <section id="vram">
@@ -97,7 +99,7 @@
 <p><label for="fbw">Screen width</label><br><select id="fbw"><option>256</option><option selected>320</option><option>368</option><option>512</option><option>640</option></select></p>
 <p><label for="fbh">Screen height</label><br><select id="fbh"><option selected>240</option><option>480</option></select></p>
 <p><label for="fbd">Display colour</label><br><select id="fbd"><option value="16" selected>15-bit</option><option value="24">24-bit</option></select></p>
-<p><label for="fbn">Buffers</label><br><select id="fbn"><option value="1">1</option><option value="2" selected>2 (draw one, show the other)</option></select></p>
+<p><label for="fbn">Buffers</label><br><select id="fbn"><option value="1">1</option><option value="2" selected>2 (double buffer)</option></select></p>
 </div>
 <div class="table-wrap"><table class="rowsedit">
 <thead><tr><th>Count</th><th>Width</th><th>Height</th><th>Colours</th><th></th></tr></thead>
@@ -105,7 +107,7 @@
 </table></div>
 <p><button type="button" id="addrow">Add a row</button></p>
 <canvas id="map" width="1024" height="512" role="img" aria-label="Map of the 1024 by 512 halfword VRAM with frame buffers, textures and palettes"></canvas>
-<p class="small">Grey: frame buffers. Green: 4-bit textures. Amber: 8-bit textures. Red: 15-bit textures. Purple: palettes (one line high). Dashed lines: texture page borders, every 64 halfwords across and at line 256.</p>
+<p class="small">Grey: frame buffers. Green: 4-bit textures. Amber: 8-bit textures. Red: 15-bit textures. Purple: palettes (each takes one line; drawn three lines high so they show). Dashed lines: texture page borders, every 64 halfwords across and at line 256.</p>
 <div class="table-wrap"><table class="kv"><tbody id="planres"></tbody></table></div>
 <p id="planmsg" role="status"></p>
 </section>
@@ -117,7 +119,8 @@
 <li>"A Texture Page is a 256x256 texel region in VRAM". Pages start "on X multiples of 64 halfwords and Y multiples of 256 lines", so a single texture cannot be wider or taller than 256 texels.</li>
 <li>Three texture modes: a 4-bit palette, an 8-bit palette and 15-bit direct colour. One full 256 x 256 page takes 32 KB at 4-bit, 64 KB at 8-bit and 128 KB at 15-bit.</li>
 <li>A palette is "a 16x1 image for the 4bit clut mode" or "a 256x1 image for the 8bit clut mode", placed "at X multiples of 16". That is 32 or 512 bytes.</li>
-<li>Colours are 5 bits each for red, green and blue. "Color 0000h = Fully-transparent", so a texture cannot contain pure black; the converter lifts it to the darkest blue unless you untick that option.</li>
+<li>Colours are 5 bits each for red, green and blue. "Texture color 0000h is fully-transparent". Black can be stored as 8000h, which is "Non-Transparent Black" for opaque polygons but semi-transparent for semi-transparent ones; for those the reference gives "the only workaround is to use colors like 0001h (dark red) or 0400h (dark blue)". The converter uses 0000h for transparent pixels and, by default, turns pure black into 0400h, which works in both cases.</li>
+<li>"The rendering commands GP0(20h..7Fh) cannot output 24bit data": 24-bit display is for pictures copied into VRAM, "used mostly for MDEC videos", so a game that draws 3D uses 15-bit frame buffers.</li>
 <li>One 320 x 240 frame buffer takes 150 KB at 15-bit; two of them, as most games used, take 300 KB, close to a third of the VRAM.</li>
 </ul>
 <div class="table-wrap">
@@ -141,6 +144,7 @@
 <li>For a palette, colours are first rounded to 15 bits (32 levels per channel), then split into 16 or 256 groups by median cut; each palette colour is the average of its group, so every entry is a colour the PS1 can store.</li>
 <li>Each texel takes the nearest palette colour. With dithering on, a 4 x 4 ordered pattern is added first, which trades flat bands for a fine checker.</li>
 <li>15-bit mode rounds each channel to 32 levels, without a palette.</li>
+<li>Pixels less than half opaque become colour 0000h; in the palette modes they take palette entry 0, and the rest of the image shares the other 15 or 255 entries.</li>
 <li>The planner places frame buffers at the top left, then textures from the tallest down, each inside one texture page, then the palettes. It finds one valid layout, not always the tightest one.</li>
 </ol>
 <p>The tool makes PNG files, not the PS1's own TIM format; a PS1 homebrew toolchain converts the indexed PNG to TIM. For a whole photo or a 3D model seen through a PS1-style screen, use the <a href="../ps1ify/">PS1-style filter</a> instead.</p>

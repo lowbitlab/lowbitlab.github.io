@@ -120,7 +120,7 @@
 <h1>How to make a PS1 style game</h1>
 <p class="answer">To make a PS1-style game, render at a low resolution such as 320 x 240, use small textures (64 to 256 px) with nearest filtering and reduced colours with dithering, keep models to a few hundred triangles, and hide the distance with fog. Vertex snapping and affine texture warping imitate the original hardware too, but they are optional: resolution, texture size, colour depth and fog do most of the work.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
-<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>, with measured renders of one test room.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 Dec 2026</time>, with measured renders of one test room.</p>
 </header>
 
 <figure>
@@ -155,7 +155,7 @@
 <thead><tr><th>Setting</th><th>Starting value</th><th>Why</th></tr></thead>
 <tbody>
 <tr><td>Internal resolution</td><td>320 x 240, or 426 x 240 for 16:9, scaled up by a whole number</td><td>Whole-number scaling keeps every pixel the same size</td></tr>
-<tr><td>Texture size</td><td>64 or 128 px for props, 256 px at most</td><td>Matches the texture window of the console</td></tr>
+<tr><td>Texture size</td><td>64 or 128 px for props, 256 px at most</td><td>Well under the console&#x27;s 256 px limit, and enough at 320 x 240 (measured below)</td></tr>
 <tr><td>Texture filtering</td><td>Nearest (point), no anisotropic filtering</td><td>Keeps texels sharp instead of blurred</td></tr>
 <tr><td>Colour</td><td>5 bits per channel with ordered dithering</td><td>Gives the banded, dithered gradients</td></tr>
 <tr><td>Triangle count</td><td>A few hundred per prop or character</td><td>Silhouettes stay chunky; for scale, the six characters in our free horror sampler have 496 to 668 triangles each</td></tr>
@@ -169,10 +169,10 @@
 
 <section id="measured">
 <h2>Measured: resolution, texture size and triangles in one test room</h2>
-<p>To put numbers on the settings above, we built one small test room in Blender 5.3.1 with a Python script and rendered it with Cycles, changing one thing at a time. The room is 6 x 6 x 3 m, with a brick wall 3.3 m in front of the camera, a tiled floor, two crates and five barrels; 348 triangles in all. Every texture repeats once per 2 m and uses Closest (nearest) filtering; the pixel filter is set to 0.01 so there is no anti-aliasing, as on the console. The script, the textures and the scene are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a> (52 KB), so you can repeat every number.</p>
+<p>To put numbers on the settings above, we built one small test room in Blender 5.3.1 with a Python script and rendered it with Cycles, changing one thing at a time. The room is 6 x 6 x 3 m, with a brick wall 5.6 m in front of the camera (24 mm lens), a tiled floor, two crates and five barrels; 348 triangles in all. Wall and floor textures repeat once per 2 m, and every texture uses Closest (nearest) filtering; the pixel filter is set to 0.01 so there is no anti-aliasing, as on the console. The scripts that draw the textures, build the scene, render it and print every number below are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a> (52 KB), so you can repeat them.</p>
 <h3 id="measured-resolution">The same view at three resolutions</h3>
 <figure>
-<img class="px" src="../img/measured/crop-320.png" width="160" height="120" loading="lazy" alt="Crop of the test room at 320 by 240: the brick wall, two crates and barrels drawn with large, blocky pixels">
+<img class="px" src="../img/measured/crop-320.png" width="160" height="120" loading="lazy" alt="Crop of the test room at 320 by 240: a red brick wall, five wooden barrels and a checkered floor drawn with large, blocky pixels">
 <figcaption>320 x 240: the same quarter of the frame, enlarged with square pixels.</figcaption>
 </figure>
 <figure>
