@@ -148,7 +148,9 @@
         sw.appendChild(s);
       });
     }
-    $("palnote").textContent = r.pal ? "The " + r.pal.length + " palette colours in use, each a 15-bit value the PS1 can store" + (r.reserve ? " (the first is the transparent colour 0000h)" : "") + ":" : "";
+    var usedIdx = 0;
+    if (r.pal) { var seen = new Uint8Array(r.pal.length); for (var k = 0; k < r.w * r.h; k++) seen[r.idx[k]] = 1; seen.forEach(function (v) { usedIdx += v; }); }
+    $("palnote").textContent = r.pal ? "The palette made for this image has " + r.pal.length + " entries" + (r.pal.length < (r.bpp === 4 ? 16 : 256) ? " (the PNG fills it up to " + (r.bpp === 4 ? 16 : 256) + " with black)" : "") + "; the texture uses " + usedIdx + " of them. Each is a 15-bit value the PS1 can store" + (r.reserve ? "; the first is the transparent colour 0000h" : "") + ":" : "";
     $("dl").disabled = false;
     addRowFromResult(false);
   }

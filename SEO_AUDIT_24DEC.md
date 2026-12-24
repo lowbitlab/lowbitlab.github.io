@@ -145,6 +145,14 @@ A reviewer that had not written the pages read the 8 guides and the converter as
 - ps1-horror-assets: the "A place" line offered a graveyard set for a building; it now points to the CC0 house kit first. Monster triangle range replaced with the measured range of our free sampler. Dates explained.
 - Converter: black handling now quotes psx-spx (0000h transparent, 8000h black only for opaque polygons, 0400h as the safe dark colour); transparent pixels become 0000h on palette entry 0; palettes are padded to 16 or 256 entries; palettes are only counted for textures that fit; the preview keeps a square box for non-square textures; "Add to plan" confirms; 24-bit display mode explains that the GPU cannot draw into it (psx-spx); a file the browser cannot decode gives a message. The reviewer also asked for 224 and 256 line heights: psx-spx lists only 240 and 480 as display modes (224 and 256 are visible lines on a TV), so they were not added.
 
+## Owner review, 25 Dec 2026
+
+The owner side reviewed PR 7 and read the itch.io pages live on 25 Dec 2026 (they cannot be read from this environment). Changes made from that review:
+
+- Mega Bundle and PSX Complete counts updated to the counts read that day and dated 25 Dec 2026. The Mega has 64 PS1 packs, 4 PS2 packs and 2 Heavy Duty packs (7,147 models), and every new PS1, PS2 and Heavy Duty 3D pack is added as a free update. PSX Complete has the 64 PS1 packs. The old counts (55 / 5,089 on /bundles/, 63 + 3 / 6,733 in llms.txt and on solo-dev-asset-pipeline) are gone. /bundles/ no longer describes the Mega as PS1 only, no longer gives one texture size for every pack, and its last-checked date is 25 Dec 2026. Still no Mega price anywhere; pack names unchanged.
+- Converter: the palette note said "palette colours in use" for every palette entry (102) while the texture used 93. It now gives the palette size and the number of entries the texture really uses, which matches the table, in 4-bit and 8-bit.
+- /godot-ps1-assets/ redirect: the meta refresh and the visible link now go to /godot-ps1-graphics/#ready, as stated above. The redirect test now checks the anchor too.
+
 ## Checks run before the PR
 
 - `python3 tools/check_jsonld.py` with the online image check: 35 pages, 0 errors.

@@ -6,8 +6,8 @@ Product facts below were read on the linked itch.io pages on 14 Dec 2026. Prices
 
 ## Products
 
-- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (63 PS1 packs + 3 PS2 packs, 6,733 models), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
-- [PSX Complete](https://itch.io/s/214873): the same PS1 3D packs as an itch.io bundle, each pack as its own library entry, without future packs.
+- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1, PS2 and Heavy Duty 3D pack in one download (64 PS1 packs + 4 PS2 packs + 2 Heavy Duty packs, 7,147 models, read on 25 Dec 2026), GLB, FBX, OBJ and Blender files, every new PS1, PS2 and Heavy Duty 3D pack added as a free update.
+- [PSX Complete](https://itch.io/s/214873): the 64 PS1 3D packs (25 Dec 2026) as an itch.io bundle, each pack as its own library entry, without the PS2 and Heavy Duty packs and without future packs.
 - [PS1 Horror Game Kit](https://itch.io/s/223862): seven horror packs in one purchase: hospital, asylum props, 12 rigged characters, 200 sounds, analog horror UI, VHS overlays and pixel fonts.
 - [Free PSX Starter Pack](https://lowbitlab.itch.io/free-psx-starter-pack): 55 free low-poly PS1-style models from 11 packs, free for commercial games, no resale of the files.
 - [Free PSX Horror NPCs Sampler](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler): 6 free rigged and animated PS1-style horror characters.
