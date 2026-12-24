@@ -73,3 +73,6 @@ ol li, ul li { margin: 0.35rem 0; }
 @media (max-width: 36rem) {
   .table-wrap table { min-width: 34rem; }
 }
+
+/* Renders kept at their real pixel size and enlarged with square pixels. */
+img.px { image-rendering: pixelated; }

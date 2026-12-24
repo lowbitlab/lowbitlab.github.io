@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS1 texture size and PSX style textures: 64, 128 or 256 px?</title>
+<title>PS1 texture size and PSX style textures: 64, 128 or 256 px, measured</title>
 <meta name="description" content="What texture size the PS1 used (256 x 256 at most, 4-bit or 8-bit palettes, 1 MB of VRAM) and how to make PSX style textures today: size, colours, dithering and nearest filtering.">
 <link rel="canonical" href="https://lowbitlab.github.io/ps1-textures/">
 <meta property="og:type" content="article">
@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/ps1-textures/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -38,24 +38,6 @@
     "@type": "Organization",
     "name": "Lowbit Lab",
     "url": "https://lowbitlab.github.io/"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "PSX Retro Textures",
-   "description": "64 seamless low-resolution PS1-style textures, each as a 128 x 128 master and a 64 x 64 version (PNG), at most 28 colours with light ordered dithering.",
-   "image": "https://img.itch.zone/aW1nLzMzMjYxMDY0LnBuZw==/original/GeoMLO.png",
-   "url": "https://lowbitlab.itch.io/psx-retro-textures",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/psx-retro-textures",
-    "price": "3.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
    }
   },
   {
@@ -86,6 +68,7 @@
 <h1>PS1 texture size and how to make PSX style textures</h1>
 <p class="answer">On the original PlayStation a texture could be at most 256 x 256 pixels, stored with a 16 or 256-colour palette or in 15-bit colour, and every texture had to share 1 MB of video memory with the frame buffer. For a PSX style today, use 64 x 64 to 128 x 128 px textures, limit each one to 16 to 32 colours, add little or no dithering and display them with nearest filtering.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>, with measured sizes and colour depths and free CC0 test textures.</p>
 </header>
 
 <figure>
@@ -118,7 +101,7 @@
 <table>
 <thead><tr><th>Use</th><th>Size</th><th>Why</th></tr></thead>
 <tbody>
-<tr><td>Tiling walls, floors, ground</td><td>64 x 64</td><td>Texels stay visible at 320 x 240 and up close</td></tr>
+<tr><td>Tiling walls, floors, ground</td><td>64 x 64</td><td>At 320 x 240, 64 px per 2 m of wall gave about one texel per screen pixel in our <a href="../make-a-ps1-game/#measured-texels">measured test room</a></td></tr>
 <tr><td>Props and furniture</td><td>64 x 64 or a share of a 128 px atlas</td><td>Matches the density of the walls</td></tr>
 <tr><td>Signs, screens, posters</td><td>128 x 128</td><td>Needs a little more detail to stay readable</td></tr>
 <tr><td>Character</td><td>128 x 128 for the whole body</td><td>Faces stay suggestive, which suits horror</td></tr>
@@ -140,7 +123,41 @@
 <li>Save as PNG, never as JPEG: compression smears the few pixels you have.</li>
 <li>In the engine, set the filter to nearest (point) and turn off mipmaps or their smoothing.</li>
 </ol>
-<p>For a quick test on a photo, our free <a href="../ps1ify/">PS1-style filter</a> reduces the resolution and colours in the browser. In Blender, the matching setting is Closest interpolation on the Image Texture node, as shown in the <a href="../blender-ps1-style/">Blender PS1 guide</a>.</p>
+<p>Our <a href="../ps1-texture-converter/">PS1 texture converter</a> does steps 3 to 6 in the browser and saves an indexed PNG; for a whole photo seen through a PS1-style screen, use the <a href="../ps1ify/">PS1-style filter</a>. In Blender, the matching setting is Closest interpolation on the Image Texture node, as shown in the <a href="../blender-ps1-style/">Blender PS1 guide</a>.</p>
+</section>
+
+<section id="measured">
+<h2>Measured: one texture at four sizes and five colour modes</h2>
+<p>We drew six tileable test textures with a Python script, then made every size and colour mode from the same 256 px master: box-filtered down, rounded to 15-bit colour, and for the palette modes reduced by median cut to colours the PS1 could store. Memory is width x height x bits per texel, plus 32 bytes for a 16-colour palette or 512 bytes for a 256-colour one.</p>
+<figure>
+<img class="px" src="../img/measured/brick-32-64-128-256.png" width="1048" height="256" loading="lazy" alt="Four copies of the same red brick texture, each enlarged to the same size with square pixels: at 32 px the bricks are blurred blocks, at 64, 128 and 256 px the bricks and mortar are sharp">
+<figcaption>The brick texture at 32, 64, 128 and 256 px, all shown at the same size. Each step up costs four times the memory.</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Brick, 128 x 128</th><th>Memory on a PS1</th><th>Colours in the result</th></tr></thead>
+<tbody>
+<tr><td>15-bit direct</td><td>32,768 bytes</td><td>108</td></tr>
+<tr><td>15-bit with 4 x 4 ordered dither</td><td>32,768 bytes</td><td>151</td></tr>
+<tr><td>8-bit palette</td><td>16,896 bytes</td><td>102</td></tr>
+<tr><td>4-bit palette</td><td>8,224 bytes</td><td>16</td></tr>
+<tr><td>4-bit palette with dither</td><td>8,224 bytes</td><td>16</td></tr>
+</tbody>
+</table>
+</div>
+<p>The brick texture uses only about a hundred different 15-bit colours, so an 8-bit palette keeps all of them in half the memory, and a 4-bit palette keeps the look in a quarter. That is the main reason PS1 textures were palette textures.</p>
+<figure>
+<img class="px" src="../img/measured/plaster-colour-depths.png" width="1048" height="256" loading="lazy" alt="Four copies of a pale plaster texture: the first and third show visible blotchy bands of flat colour, the second and fourth are smooth with a fine dither pattern">
+<figcaption>Plaster at 128 px: 15-bit, 15-bit with dither, 4-bit palette, 4-bit palette with dither.</figcaption>
+</figure>
+<p>The pale plaster shows the opposite case. Its gentle shading falls into only 12 colours once stored at 15 bits, so even direct colour shows flat bands. A 4 x 4 ordered dither breaks the bands into a fine pattern at no memory cost; this is the dither you see on PS1 gradients. On busy textures like the brick it adds noise instead, so use it on smooth surfaces only.</p>
+<p>To run the same conversion on your own images, with the memory cost shown for each setting, use our <a href="../ps1-texture-converter/">PS1 texture converter</a>.</p>
+</section>
+
+<section id="cc0">
+<h2>Free PSX textures under CC0</h2>
+<p>The six test textures from this page are free to download under CC0 1.0, which means you can use, change and sell them without credit: <a href="../files/lowbit-ps1-textures-cc0.zip">lowbit-ps1-textures-cc0.zip</a> (251 KB). It holds brick, wood, floor tiles, plaster, fabric and dark plastic, each as a 256 px full-colour master and as 128 px and 64 px indexed PNGs with at most 16 colours. They are plain test textures, enough to try the settings on this page, not a full material library.</p>
+<p>For more free PSX textures, our <a href="../free-ps1-assets/#cat-textures">list of free PS1-style assets</a> gives the licence of each source as its page states it; several are CC0. Check the licence line on the page itself before you use a texture: "free" on itch.io does not always mean CC0.</p>
 </section>
 
 <figure>
@@ -161,8 +178,10 @@
 <section id="related">
 <h2>Related guides</h2>
 <ul>
+<li><a href="../ps1-texture-converter/">PS1 texture converter and VRAM calculator</a></li>
 <li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
 <li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../psx-style-houses/">PSX style houses: how a PS1 house is built</a></li>
 <li><a href="../ps2-style-graphics/">How to make PS2 style graphics in Godot, Unity and Blender</a></li>
 </ul>
 </section>

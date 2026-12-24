@@ -2,42 +2,37 @@
 
 > Lowbit Lab is a small studio that makes PS1-style low-poly 3D packs, game sound effects and pixel art assets for indie game developers, sold on itch.io.
 
-Facts below were read on the linked itch.io pages on 14 Dec 2026. Prices and counts change; the itch.io page is the reference.
-
-Winter Sale: from 18 Dec 2026 10:00 SGT until 26 Dec 2026 10:00 SGT (02:00 UTC), most single packs on lowbitlab.itch.io, lowbitlab-retrofx.itch.io and lowbitlab-pixelart.itch.io are 30% off. Bundles and the newest releases are not included. Prices elsewhere on this site are regular prices.
+Product facts below were read on the linked itch.io pages on 14 Dec 2026. Prices and counts change; the itch.io page is the reference.
 
 ## Products
 
-- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (63 PS1 packs + 3 PS2 packs, 6,733 models, $39.99 on 18 Dec 2026), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
+- [PSX 3D Mega Bundle](https://lowbitlab.itch.io/psx-3d-mega-bundle): every Lowbit Lab PS1-style 3D pack in one download (63 PS1 packs + 3 PS2 packs, 6,733 models), GLB, FBX, OBJ and Blender files, future PS1 3D packs added for free.
 - [PSX Complete](https://itch.io/s/214873): the same PS1 3D packs as an itch.io bundle, each pack as its own library entry, without future packs.
-- [PS1 Horror Game Kit](https://itch.io/s/223862): seven horror packs in one purchase: hospital, asylum props, 12 rigged characters, 200 synthesised sounds, analog horror UI, VHS overlays and pixel fonts.
+- [PS1 Horror Game Kit](https://itch.io/s/223862): seven horror packs in one purchase: hospital, asylum props, 12 rigged characters, 200 sounds, analog horror UI, VHS overlays and pixel fonts.
 - [Free PSX Starter Pack](https://lowbitlab.itch.io/free-psx-starter-pack): 55 free low-poly PS1-style models from 11 packs, free for commercial games, no resale of the files.
 - [Free PSX Horror NPCs Sampler](https://lowbitlab.itch.io/free-psx-horror-npcs-sampler): 6 free rigged and animated PS1-style horror characters.
 - [PSX Horror Game Template v2 for Godot 4](https://lowbitlab.itch.io/psx-horror-game-template-v2): a first-person PS1 survival horror project for Godot 4 with two demo chapters.
 - [PSX Retro Shader Kit for Godot 4](https://lowbitlab.itch.io/psx-shader-kit-godot): Godot 4 shaders for a steady PS1 look: low resolution, 15-bit colour and dither, per-vertex light, fog, CRT and VHS.
 - [Lowbit PS1 Look](https://github.com/lowbitlab/godot-ps1-look): a free MIT-licensed Godot 4 add-on that lowers resolution, reduces colours, dithers and adds fog to the finished image.
-- [PSX Horror Footsteps](https://lowbitlab-retrofx.itch.io/psx-horror-footsteps): 64 footstep sounds cut from real recordings, walks on 14 surfaces, walk loops and a run.
-- [Footsteps Pro SFX](https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx): 64 footstep sounds from real CC0 recordings: walk, run and land on concrete, wood, gravel and metal.
-- [PSX Horror Doors & Locks](https://lowbitlab.itch.io/psx-horror-doors-locks): 81 door, key and lock sounds recorded from real sources.
+- [PSX Horror Footsteps](https://lowbitlab-retrofx.itch.io/psx-horror-footsteps): 64 footstep sounds, walks on 14 surfaces, walk loops and a run.
+- [Footsteps Pro SFX](https://lowbitlab-retrofx.itch.io/footsteps-pro-sfx): 64 footstep sounds: walk, run and land on concrete, wood, gravel and metal.
+- [PSX Horror Doors & Locks](https://lowbitlab.itch.io/psx-horror-doors-locks): 81 door, key and lock sounds.
 - [Lowbit Lab Audio & FX store](https://lowbitlab-retrofx.itch.io/): sound effect packs, VHS and CRT effects.
 - [Lowbit Lab pixel art store](https://lowbitlab-pixelart.itch.io/): Honeyfield cozy farm pixel art packs and audio.
 
 ## Guides
 
-- [How to make a PS1 style game](https://lowbitlab.github.io/make-a-ps1-game/): resolution, texture size, polygon budget, nearest filtering, vertex snapping, affine warping, light, fog and sound.
-- [How to make PS1 style graphics in Godot 4](https://lowbitlab.github.io/godot-ps1-graphics/): project settings and a spatial shader with vertex snapping and affine textures.
+- [How to make a PS1 style game](https://lowbitlab.github.io/make-a-ps1-game/): resolution, texture size, polygon budget, nearest filtering, vertex snapping, affine warping, light, fog and sound, with one test room measured at three resolutions, four texture sizes and five barrel side counts.
+- [How to make PS1 style graphics in Godot 4](https://lowbitlab.github.io/godot-ps1-graphics/): project settings, integer scaling per monitor, and a spatial shader with vertex snapping and affine textures.
 - [How to make PS1 graphics in Unity](https://lowbitlab.github.io/unity-ps1-graphics/): texture import settings, a low-resolution render texture and a URP shader.
-- [How to make PS1 style graphics in Blender](https://lowbitlab.github.io/blender-ps1-style/): polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, low-resolution renders and GLB export.
-- [PS1 style character models: traits and a gallery](https://lowbitlab.github.io/ps1-style-characters/): triangle range, atlas size, bones and animations of a PS1 character, with captioned images of real rigged models.
-- [PSX style houses: how a PS1 house is built](https://lowbitlab.github.io/psx-style-houses/): modular walls on a grid, small atlases, interior kits, and a captioned gallery of real house models.
-- [Getting the PS1 look without AI prompts: real low-poly models](https://lowbitlab.github.io/ps1-look-without-ai-prompts/): why a generated PS1 image is not a game asset, and how to get the look with real meshes.
-- [PS1 texture size and PSX style textures](https://lowbitlab.github.io/ps1-textures/): the 256 x 256 limit, 4-bit and 8-bit palettes, 1 MB of VRAM, memory cost per size, and how to make PSX textures today.
-- [PS2 style graphics in Godot, Unity and Blender](https://lowbitlab.github.io/ps2-style-graphics/): what changes from PS1 (filtering, texture size, polygons, fog, bloom) and the settings in each tool.
-- [PS2 style graphics in Godot: a step-by-step setup](https://lowbitlab.github.io/ps2-style-graphics-godot/): Godot 4 project, material and WorldEnvironment settings by name, with values and what to turn off.
-- [PS2 style graphics in Unity: URP and Built-in setup](https://lowbitlab.github.io/ps2-style-graphics-unity/): texture import, URP Asset, Simple Lit, fog and bloom settings, and the Built-in pipeline equivalents.
+- [How to make PS1 style graphics in Blender](https://lowbitlab.github.io/blender-ps1-style/): polygon budgets, 64 to 128 px textures, Closest interpolation, vertex colours, low-resolution renders, GLB export, and five Python snippets run in Blender 5.3.1.
+- [PS1 style character models: traits and a gallery](https://lowbitlab.github.io/ps1-style-characters/): triangle range, atlas size, bones and animations of a PS1 character, with captioned images of real rigged models, and free CC0 characters.
+- [PSX style houses: how a PS1 house is built](https://lowbitlab.github.io/psx-style-houses/): modular walls on a grid, small atlases, interior kits, a captioned gallery of real house models, a free CC0 house and living room kit with triangle counts, and what a PS1 living room needs.
+- [PS1 texture size and PSX style textures](https://lowbitlab.github.io/ps1-textures/): the 256 x 256 limit, 4-bit and 8-bit palettes, 1 MB of VRAM, memory cost per size, measured sizes and colour depths, free CC0 test textures, and how to make PSX textures today.
+- [PS2 style graphics in Godot 4, Unity and Blender](https://lowbitlab.github.io/ps2-style-graphics/): what changes from PS1, a measured filtering comparison, and every Godot 4 and Unity (URP and Built-in) setting step by step.
 - [PS2 style graphics in Blender: models, textures and baking](https://lowbitlab.github.io/ps2-style-blender/): triangle budgets, 256 to 512 px textures on Linear, AO baked into colour attributes, EEVEE preview, GLB export.
 - [VHS effect and CRT shader](https://lowbitlab.github.io/vhs-crt-effect/): the layers of a tape and CRT look, a Godot 4 shader, Unity URP Full Screen Pass steps and a DaVinci Resolve method.
-- [PSX horror assets: what you need for a first horror game](https://lowbitlab.github.io/ps1-horror-asset-list/): a checklist of models, sounds and UI with free options.
+- [PS1 horror game assets: what a first horror game needs](https://lowbitlab.github.io/ps1-horror-assets/): a checklist of models, sounds and UI with free options, and what to check in a PSX horror asset pack for Godot 4.
 - [How to make a horror game in Godot or Unity, step by step](https://lowbitlab.github.io/make-a-horror-game/): scope, controller, flashlight, keys and doors, enemy, sound and playtesting.
 - [Puppet Combo style and the Haunted PS1 Demo Discs](https://lowbitlab.github.io/puppet-combo-style/): the ingredients of VHS-era PS1 slasher horror, how to make an original game in that spirit, and the Demo Disc editions.
 - [Backrooms game assets and liminal space 3D models](https://lowbitlab.github.io/backrooms-liminal-assets/): the modules a Backrooms level needs and how to build Level 0 on a grid.
@@ -45,24 +40,26 @@ Winter Sale: from 18 Dec 2026 10:00 SGT until 26 Dec 2026 10:00 SGT (02:00 UTC),
 - [Horror sound effects you can use in a commercial game](https://lowbitlab.github.io/horror-sound-effects-license/): CC0, CC BY, NC and royalty-free licences for sounds.
 - [Footstep sounds per surface in Godot, Unity and UE5](https://lowbitlab.github.io/footstep-sounds/): surface detection and random takes, with code.
 - [Free CC0 low-poly 3D models for commercial games](https://lowbitlab.github.io/free-cc0-low-poly-models/): Kenney, Quaternius, KayKit, Poly Haven and others, with their stated licences.
-- [Stardew Valley style tilesets: 16x16 top-down tiles](https://lowbitlab.github.io/stardew-style-tileset/): 16 x 16 tiles, 16x16 vs 32x32 with numbers, pixel-art engine settings and a cozy game asset list.
-- [Cozy farm pixel art assets](https://lowbitlab.github.io/cozy-farm-pixel-art/): what a cozy farming game needs (tiles, crops, buildings, animals, tools, UI, sounds), sizes on a 16 px grid, palettes, a style check, and the Honeyfield packs, bundle and free samples.
-- [16x16 vs 32x32 tilesets](https://lowbitlab.github.io/16x16-vs-32x32-tileset/): tiles on screen at four base resolutions, camera zoom, detail, workload, and pixel-perfect settings in Godot 4 and Unity.
+- [Stardew Valley style tilesets: 16x16 top-down tiles](https://lowbitlab.github.io/stardew-style-tileset/): 16 x 16 tiles, a short 16x16 vs 32x32 summary, pixel-art engine settings and a cozy game asset list.
+- [Cozy farm pixel art assets](https://lowbitlab.github.io/cozy-farm-pixel-art/): what a cozy farming game needs (tiles, crops, buildings, animals, tools, UI, sounds), sizes on a 16 px grid, palettes, a style check, what to check in a pixel art pack and in a farm sound effects pack, and the Honeyfield packs, bundle and free samples.
+- [16x16 vs 32x32 tilesets](https://lowbitlab.github.io/16x16-vs-32x32-tileset/): tiles on screen at four base resolutions, how much of six monitor sizes each fills, camera zoom, detail, workload, and pixel-perfect settings in Godot 4 and Unity.
 - [Pixel art farm animals](https://lowbitlab.github.io/pixel-art-farm-animals/): canvas sizes, four directions, frame counts and timing at 16x16, animation basics and sprite sheet import in Godot 4 and Unity.
 - [Can I use this asset in a commercial game?](https://lowbitlab.github.io/asset-licenses/): CC0, CC BY, CC BY-SA, CC BY-NC and royalty-free explained.
 - [How to make money from indie games](https://lowbitlab.github.io/make-money-indie-games/): realistic income options with public sources.
 - [Selling game assets on itch.io: the steps that matter](https://lowbitlab.github.io/sell-game-assets-itch/): files, page, cover size, description, price, free samples and bundles.
 - [A solo dev's asset pipeline: buy, kitbash, ship](https://lowbitlab.github.io/solo-dev-asset-pipeline/): style budget, a consistent base, kitbashing, import presets, a licence file per asset, shipping.
-- [How to make a game that doesn't look AI-made](https://lowbitlab.github.io/avoid-the-ai-look/): consistent style, inspected models, sounds checked by ear, real store images.
-- [Pixel art fishing assets for a cozy 16x16 game](https://lowbitlab.github.io/pixel-art-fishing-assets/): what a fishing minigame needs and the Honeyfield fishing packs (146 sprites, 169 real-recorded sounds, free sample).
-- [Retro vehicle engine sound effects for games](https://lowbitlab.github.io/retro-car-engine-sounds/): idle and drive loops pitched with speed in Godot 4 and Unity, and 83 real recorded vehicle sounds.
-- [PS1-style sound effects](https://lowbitlab.github.io/ps1-sound-effects/): what makes a sound PS1, and 16 sound packs with counts, recorded or synthesised source and prices.
+- [How to make a game that doesn't look AI-made](https://lowbitlab.github.io/avoid-the-ai-look/): consistent style, inspected models, why a PS1 graphics prompt gives a picture and not a game asset, sounds checked by ear, real store images.
+- [Pixel art fishing assets for a cozy 16x16 game](https://lowbitlab.github.io/pixel-art-fishing-assets/): what a fishing minigame needs and the Honeyfield fishing packs (146 sprites, 169 sounds, free sample).
+- [Retro vehicle engine sound effects for games](https://lowbitlab.github.io/retro-car-engine-sounds/): idle and drive loops pitched with speed in Godot 4 and Unity, and a pack of 83 vehicle sounds.
+- [PS1-style sound effects](https://lowbitlab.github.io/ps1-sound-effects/): what makes a sound PS1, and 16 sound packs with counts and prices.
 
 ## Tools and lists
 
-- [PS1-Style Filter Online](https://lowbitlab.github.io/ps1ify/): turn a photo or a .glb model into a low-resolution, dithered retro image in the browser.
-- [Free PS1-style assets from every creator](https://lowbitlab.github.io/free-ps1-assets/): a checked list of free PS1 / PSX assets with licences copied from each page.
+- [Free CC0 PS1 test textures](https://lowbitlab.github.io/files/lowbit-ps1-textures-cc0.zip): six tileable textures at 256 px full colour and 128 and 64 px with 16 colours, CC0 1.0.
+- [Free CC0 PS1 house and living room kit](https://lowbitlab.github.io/files/lowbit-ps1-house-kit-cc0.zip): 13 GLB pieces on a 2 m grid, an assembled room and the Blender scripts that made and measured them, CC0 1.0.
+
+- [PS1 texture converter and VRAM calculator](https://lowbitlab.github.io/ps1-texture-converter/): convert an image to a 4-bit (16 colour) or 8-bit (256 colour) PS1 texture in the browser, download an indexed PNG, and plan textures, palettes and frame buffers in the 1 MB of PS1 video memory.
+- [PS1-Style Filter Online](https://lowbitlab.github.io/ps1ify/): turn a photo or a .glb model into a low-resolution, dithered retro image in the browser, and what to do to turn a photo into a low-poly model.
+- [Free PS1-style assets from many creators](https://lowbitlab.github.io/free-ps1-assets/): a checked list of free PS1 / PSX assets with licences copied from each page.
 - [Which Lowbit Lab PS1 bundle should I buy?](https://lowbitlab.github.io/bundles/): the bundles compared.
-- [PS1-style assets for Godot 4](https://lowbitlab.github.io/godot-ps1-assets/): Lowbit Lab add-on, shaders, template and packs for Godot 4.
-- [PS1 horror game assets](https://lowbitlab.github.io/ps1-horror-assets/): Lowbit Lab horror packs: places, monsters, sounds, UI and VHS overlays.
 - [Lowbit Lab home](https://lowbitlab.github.io/): what the studio makes.

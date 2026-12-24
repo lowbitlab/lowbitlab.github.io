@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/avoid-the-ai-look/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -68,6 +68,7 @@
 <h1>How to make a game that doesn&#x27;t look AI-made</h1>
 <p class="answer">A game looks AI-made when its parts disagree: mixed art styles, details that fall apart up close, sounds that do not match the screen, and store images that are not the game. Fix it with one written style, models and sounds you have inspected yourself, real captures on the store page and an honest disclosure.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>.</p>
 </header>
 
 <section id="signs">
@@ -96,6 +97,35 @@
 <section id="models">
 <h2>2. Use real models you have inspected</h2>
 <p>Open every model before you use it. Look at the wireframe, the UVs, the texture size and the scale. A clean, simple mesh with a small texture reads as deliberate; a dense mesh with melted details reads as generated or scanned, even at a distance. If you mix sources, retexture them to your style rules so they share a palette and a texel density. Our list of <a href="../free-cc0-low-poly-models/">free CC0 low-poly models</a> includes sources whose pages show every model.</p>
+</section>
+
+<section id="ps1-prompt">
+<h2>A PS1 graphics prompt gives a picture, not a game asset</h2>
+<p>Prompts such as "ps1 graphics, low poly, psx style, 1998" produce convincing screenshots, and that is the trap. The result is a flat grid of pixels. Everything that makes a game asset useful has to exist as data, and an image has none of it.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>What the game needs</th><th>A generated PS1-style image</th><th>A real low-poly model</th></tr></thead>
+<tbody>
+<tr><td>Seen from any angle</td><td>One fixed view</td><td>Yes, it is a mesh</td></tr>
+<tr><td>Triangle count you can control</td><td>No triangles at all, only the look of them</td><td>Counted, usually a few hundred</td></tr>
+<tr><td>UV map and texture</td><td>None; texture and shape are baked into one image</td><td>A UV map and a 64 to 128 px texture you can edit</td></tr>
+<tr><td>Collision</td><td>None</td><td>Built from the mesh or a simple box</td></tr>
+<tr><td>Animation</td><td>None</td><td>Rig, bones and clips</td></tr>
+<tr><td>Same style on the next object</td><td>Drifts from image to image</td><td>Same atlas, same budget, same filter</td></tr>
+<tr><td>Light and fog from your engine</td><td>Painted in, cannot react</td><td>Lit per vertex, fogged by the engine</td></tr>
+</tbody>
+</table>
+</div>
+<p>The PS1 look is also not only a still image. It is the way textures snap between pixels with nearest filtering, the way light slides across large triangles as you walk, the fog that swallows the end of a corridor. Those come from the engine rendering real geometry, frame after frame. The rules for that look, with measured examples, are in <a href="../make-a-ps1-game/">how to make a PS1 style game</a>.</p>
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI0MjcxNS8zMTcxMjI1NC5wbmc=/original/OxFuoT.png" width="427" height="240" alt="Low-resolution render of a night campsite in a pine forest: a campfire with log benches, a tent, coolers, a white caravan, a picnic table and a wooden fence">
+<figcaption>A 427 x 240 render of real meshes: every object here can be walked around, collided with and moved.</figcaption>
+</figure>
+<div id="fair-uses">
+<h3>Where a generated image can still help</h3>
+<p>This is a point of view about what works as a game asset, not about the people who use image generators. A generated picture can be a quick mood reference before a game jam or a way to agree on a direction with a teammate. If you use one that way, treat it like any reference: it tells you colours, fog density and composition, then you build the scene for real. If any generated material ends up in a game or on its store page, see the disclosure section below.</p>
+<p>The same check applies to tools that turn an image into a mesh: open what they give you and look at the triangle count, the UV layout and the texture size before deciding whether it fits next to your other models.</p>
+</div>
 </section>
 
 <section id="sound">
@@ -140,7 +170,7 @@
 <li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
 <li><a href="../sell-game-assets-itch/">Selling game assets on itch.io: the steps that matter</a></li>
 <li><a href="../free-cc0-low-poly-models/">Free CC0 low-poly 3D models for commercial games</a></li>
-<li><a href="../ps1-look-without-ai-prompts/">Getting the PS1 look without AI prompts: real low-poly models</a></li>
+<li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
 </ul>
 </section>
 

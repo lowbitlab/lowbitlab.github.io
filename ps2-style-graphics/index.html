@@ -3,12 +3,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS2 style graphics in Godot, Unity and Blender: what changes from PS1</title>
+<title>PS2 style graphics in Godot 4, Unity and Blender: every setting, step by step</title>
 <meta name="description" content="PS2 style graphics in short: what changes from PS1 (polygons, 256 to 512 px textures, bilinear filtering, per-vertex light, fog and bloom), with step-by-step guides for Godot 4, Unity and Blender.">
 <link rel="canonical" href="https://lowbitlab.github.io/ps2-style-graphics/">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Lowbit Lab">
-<meta property="og:title" content="PS2 style graphics in Godot, Unity and Blender: what changes from PS1">
+<meta property="og:title" content="PS2 style graphics in Godot 4, Unity and Blender: every setting, step by step">
 <meta property="og:description" content="PS2 style graphics in short: what changes from PS1 (polygons, 256 to 512 px textures, bilinear filtering, per-vertex light, fog and bloom), with step-by-step guides for Godot 4, Unity and Blender.">
 <meta property="og:url" content="https://lowbitlab.github.io/ps2-style-graphics/">
 <meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTU2OTg4MS8zMzYyNzk2MS5wbmc=/original/rs6voB.png">
@@ -29,7 +29,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/ps2-style-graphics/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-22",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -39,78 +39,6 @@
     "@type": "Organization",
     "name": "Lowbit Lab",
     "url": "https://lowbitlab.github.io/"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "PS2 Horror Apartment",
-   "description": "122 low-poly PS2-style models for a run-down 1990s apartment block, GLB, FBX, OBJ and Blender, textures mostly 256 px, with a free 6-model sample.",
-   "image": "https://img.itch.zone/aW1nLzM0MjQ2NTEyLnBuZw==/original/Q%2FYBR1.png",
-   "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/ps2-horror-apartment",
-    "price": "5.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "PS2 Foggy Town Streets",
-   "description": "123 low-poly PS2-style models for the streets of a foggy 1990s American town: modular facades, shop fronts, a diner, road tiles, street props and six cars, GLB, FBX, OBJ and Blender, with a free 6-model sample.",
-   "image": "https://img.itch.zone/aW1nLzMzODI4NTMyLnBuZw==/original/z9QVxF.png",
-   "url": "https://lowbitlab.itch.io/ps2-foggy-town-streets",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/ps2-foggy-town-streets",
-    "price": "5.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "PS2 Abandoned Hospital",
-   "description": "122 low-poly PS2-style models of an abandoned 1990s hospital: ward, corridors, operating theatre, morgue, reception and carts, GLB, FBX, OBJ and Blender, with a free 6-model sample.",
-   "image": "https://img.itch.zone/aW1nLzM0MDg4NDUyLnBuZw==/original/52UyCv.png",
-   "url": "https://lowbitlab.itch.io/ps2-abandoned-hospital",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/ps2-abandoned-hospital",
-    "price": "5.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
-  },
-  {
-   "@type": "Product",
-   "name": "PS2 Old School",
-   "description": "136 low-poly PS2-style models of a 1990s school after hours: classrooms, locker corridors, gym and washrooms, GLB, FBX, OBJ and Blender, with a free 6-model sample.",
-   "image": "https://img.itch.zone/aW1nLzM0MjM5Nzk2LnBuZw==/original/KNbvTx.png",
-   "url": "https://lowbitlab.itch.io/ps2-old-school",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/ps2-old-school",
-    "price": "5.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
    }
   },
   {
@@ -141,6 +69,7 @@
 <h1>How to make PS2 style graphics in Godot, Unity and Blender</h1>
 <p class="answer">PS2 style graphics keep low-poly shapes but use what the PS2 could do and the PS1 could not: a few hundred to a few thousand triangles per object, 256 to 512 px textures with bilinear filtering and mipmaps, steady perspective-correct textures, light per vertex, fog and a soft bloom. In practice you render the 3D at a reduced resolution with smooth upscaling, light the scene with few lamps and turn off modern extras such as real-time soft shadows and ambient occlusion.</p>
 <p class="lead">Last checked: <time datetime="2026-12-22">22 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>. The Godot and Unity settings are named after the official reference pages linked in each step; they were not re-tested in either engine for this update. The renders in the side-by-side section were made and measured for it.</p>
 </header>
 
 <section id="asset-packs">
@@ -175,15 +104,116 @@
 <p>In short: keep the low-poly shapes, but make textures bigger and soft, keep everything steady, light per vertex, and add fog and a gentle bloom. The PS1 rules are in the <a href="../make-a-ps1-game/">PS1 style guide</a> if you want to compare.</p>
 </section>
 
-<section id="engines">
-<h2>The setup in each tool</h2>
-<p>Each tool has its own guide with every setting by name, the values we use and what to switch off.</p>
-<h3><a href="../ps2-style-graphics-godot/">PS2 style graphics in Godot 4</a></h3>
-<p>Linear Mipmap and Per-Vertex shading on every material, the 3D rendered at 0.4 to 0.5 scale with bilinear upscaling and a mipmap bias that keeps textures soft, depth fog and a little glow in a WorldEnvironment, and SSAO, SSIL, SDFGI and reflections left off.</p>
-<h3><a href="../ps2-style-graphics-unity/">PS2 style graphics in Unity</a></h3>
-<p>Bilinear textures with mipmaps at 256 or 512 px, a URP Render Scale of 0.4 to 0.5 with the Bilinear upscaling filter, additional lights per vertex, Simple Lit materials, fog from the Lighting window and a Volume with bloom, without the SSAO renderer feature or soft shadows. The Built-in pipeline is covered too.</p>
-<h3><a href="../ps2-style-blender/">PS2 style models in Blender</a></h3>
-<p>Triangle budgets per object, 256 to 512 px textures on Linear interpolation, smooth shading on round parts, ambient occlusion and lamp light baked into a colour attribute, an EEVEE preview and a GLB export that keeps the vertex colours.</p>
+<section id="measured">
+<h2>Filtering and texture size, side by side</h2>
+<p>The same test room rendered three ways in Blender 5.3.1 (Cycles), cropped to the same area of a 640 x 448 frame and shown at twice their size with square pixels. Only the texture interpolation, the texture size and the pixel filter change; models, light and camera are identical.</p>
+<figure>
+<img class="px" src="../img/measured/ps1-640-crop.png" width="320" height="240" loading="lazy" alt="Crop of a low-poly test room with a red brick wall, wooden barrels and a checkered floor: 128 px textures with nearest filtering and hard, aliased pixel edges">
+<figcaption>PS1-style: 128 px textures, nearest (Closest) filtering, no anti-aliasing (pixel filter width 0.01).</figcaption>
+</figure>
+<figure>
+<img class="px" src="../img/measured/ps2-closest-crop.png" width="320" height="240" loading="lazy" alt="The same crop with 256 px textures, still nearest filtering, and softer anti-aliased edges on the barrels">
+<figcaption>256 px textures, nearest filtering, anti-aliased edges (pixel filter width 1.5): finer texels, but the bricks still shimmer as blocks.</figcaption>
+</figure>
+<figure>
+<img class="px" src="../img/measured/ps2-linear-crop.png" width="320" height="240" loading="lazy" alt="The same crop with 256 px textures and bilinear filtering: bricks and wood grain are smooth and slightly soft">
+<figcaption>PS2-style: 256 px textures with bilinear (Linear) filtering and anti-aliased edges.</figcaption>
+</figure>
+<p>At 640 x 448 the back wall, 3.3 m from the camera, shows 2 m of wall across 152 pixels. A 256 px texture per 2 m therefore puts about 1.7 texels on each screen pixel: nearest filtering then has to drop texels and the pattern breaks up, while bilinear filtering blends them, which is the soft PS2 look. The scene, its textures and the script that rendered it are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a>.</p>
+</section>
+
+<section id="godot">
+<h2>The setup in Godot 4</h2>
+<p>In short: Linear Mipmap and Per-Vertex shading on every material, the 3D rendered at 0.4 to 0.5 scale with bilinear upscaling and a mipmap bias that keeps textures soft, depth fog and a little glow in a WorldEnvironment, and SSAO, SSIL, SDFGI and reflections left off. The PS1 version of this setup is in <a href="../godot-ps1-graphics/">PS1 style graphics in Godot 4</a>.</p>
+<h3 id="godot-project">Godot step 1: project settings</h3>
+<p>Open Project, Project Settings and switch on Advanced Settings. The names below are the property paths from the <a href="https://docs.godotengine.org/en/stable/classes/class_projectsettings.html" rel="noopener">ProjectSettings reference</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Setting</th><th>Value</th><th>Why</th></tr></thead>
+<tbody>
+<tr><td>Rendering, Scaling 3D, Mode</td><td>Bilinear</td><td>Smooth upscaling, the soft PS2 edge</td></tr>
+<tr><td>Rendering, Scaling 3D, Scale</td><td>0.4 to 0.5</td><td>At 1920 x 1080, 0.4 renders the 3D at 768 x 432</td></tr>
+<tr><td>Rendering, Textures, Default Filters, Texture Mipmap Bias</td><td>1.3 (with Scale 0.4)</td><td>Cancels the automatic sharpening added at low scale</td></tr>
+<tr><td>Rendering, Textures, Default Filters, Anisotropic Filtering Level</td><td>Disabled</td><td>Floors blur into the distance as they did</td></tr>
+<tr><td>Rendering, Anti Aliasing, Quality, MSAA 3D</td><td>Disabled</td><td>The upscale already softens edges</td></tr>
+<tr><td>Rendering, Lights and Shadows, Directional Shadow, Soft Shadow Filter Quality</td><td>Hard</td><td>No modern soft shadow edges</td></tr>
+<tr><td>Rendering, Lights and Shadows, Positional Shadow, Soft Shadow Filter Quality</td><td>Hard</td><td>The same for lamps and spotlights</td></tr>
+</tbody>
+</table>
+</div>
+<p>The mipmap bias needs a word. When Scale is below 1.0, Godot picks sharper mipmaps on its own: the reference gives the formula log2(scale) + bias. At 0.4 that is about -1.3, so a bias of 1.3 brings it back to zero and textures stay as soft as they were authored. At 0.5, use 1.0.</p>
+<p>Scaling 3D only touches the 3D view. Your interface stays at full resolution, which is also how PS2 menus looked next to their softer 3D.</p>
+<h3 id="godot-materials">Godot step 2: materials</h3>
+<p>On every StandardMaterial3D, in the <a href="https://docs.godotengine.org/en/stable/classes/class_basematerial3d.html" rel="noopener">BaseMaterial3D</a> sections:</p>
+<ol>
+<li>Sampling, Filter: Linear Mipmap. This is the PS2 bilinear filter with mipmaps. Keep Nearest only for interface textures you want crisp.</li>
+<li>Shading, Shading Mode: Per-Vertex. Light is computed at each vertex and blended across the face, which the reference describes as cheaper and lower quality. That lower quality is the look.</li>
+<li>Shading, Specular Mode: Disabled on walls, wood, fabric and anything matte. Keep the default only on glass, tiles and metal, where a highlight helps.</li>
+<li>Vertex Color, Use as Albedo: On, if your models carry baked grime or ambient occlusion in vertex colours.</li>
+<li>Albedo texture: 256 px for props and 512 px for walls and floors.</li>
+</ol>
+<p>To set per-vertex light for the whole project at once, Rendering, Shading, Overrides, Force Vertex Shading does the same for every material. It is handy for a quick test; per material gives you the option to keep a few surfaces per pixel.</p>
+<p>Per-vertex light needs vertices to land on. A large floor made of two triangles gets one flat tone. Cut floors and walls into 1 or 2 metre squares so lamps leave a visible pool of light.</p>
+<h3 id="godot-environment">Godot step 3: fog, glow and tone in a WorldEnvironment</h3>
+<p>Add a WorldEnvironment node with a new Environment. The property names are from the <a href="https://docs.godotengine.org/en/stable/classes/class_environment.html" rel="noopener">Environment reference</a>.</p>
+<ol>
+<li>Fog: Enabled. Set Mode to Depth for a clear start and end, Depth Begin around 8 m and Depth End around 40 m indoors, Density between 0.6 and 1.0, and a Light Color close to your darkest lit wall. Exponential mode with a Density of about 0.02 to 0.05 also works for open spaces.</li>
+<li>Glow: Enabled. Leave Intensity at 0.3, raise Bloom to 0.05 to 0.15, and lower HDR Threshold if lamps do not bloom. On the Mobile renderer, the reference suggests a threshold of 0.9 and an intensity of 1.5.</li>
+<li>Tonemap: try Filmic or AgX with a slightly lower exposure; PS2 games rarely had pure white.</li>
+<li>Adjustments: Enabled, Saturation around 0.85, for the slightly washed-out colour of that era.</li>
+</ol>
+<h3 id="godot-turn-off">Godot step 4: what to turn off</h3>
+<p>Each of these makes a scene read as modern at once. In the same Environment, leave SSAO, SSIL, SDFGI, SSR and Volumetric Fog disabled. On your lights, keep Shadow on for one or two key lamps only; small fill lights should cast none. On the Camera3D, leave the Depth of Field options off in its attributes.</p>
+<p>Instead of real-time ambient occlusion, bake darkness into vertex colours or textures in Blender: the <a href="../ps2-style-blender/">PS2 style Blender guide</a> shows how.</p>
+</section>
+
+<section id="unity">
+<h2>The setup in Unity</h2>
+<p>In short: bilinear textures with mipmaps at 256 or 512 px, a URP Render Scale of 0.4 to 0.5 with the Bilinear upscaling filter, additional lights per vertex, Simple Lit materials, fog and a Volume with bloom, and no SSAO or soft shadows. The PS1 version is in <a href="../unity-ps1-graphics/">PS1 graphics in Unity</a>.</p>
+<h3 id="unity-textures">Unity step 1: texture import settings</h3>
+<p>With all the scene's textures selected at once, change these four fields and press Apply (names from the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/textures/textures-reference/texture-type-default" rel="noopener">Default texture type reference</a>):</p>
+<ol>
+<li>Generate Mipmap: on. Without mipmaps, distant floors sparkle, which reads as PS1 or as a bug.</li>
+<li>Filter Mode: Bilinear, or Trilinear if you see a visible line where one mipmap level meets the next on long floors.</li>
+<li>Aniso Level: 0 or 1, so floors soften with distance.</li>
+<li>Max Size: 256 for props, 512 for walls, floors and large furniture. Authoring at 1024 and letting Max Size shrink it is fine.</li>
+</ol>
+<h3 id="unity-urp">Unity step 2: the URP Asset</h3>
+<p>Select the URP Asset used by your Quality level. Property names are from the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/render-pipelines/universal-render-pipeline/urp-reference/universalrp-asset" rel="noopener">URP Asset reference</a>.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Section</th><th>Property</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td>Quality</td><td>Render Scale</td><td>0.4 to 0.5</td></tr>
+<tr><td>Quality</td><td>Upscaling Filter</td><td>Bilinear</td></tr>
+<tr><td>Quality</td><td>Anti Aliasing (MSAA)</td><td>Disabled</td></tr>
+<tr><td>Quality</td><td>HDR</td><td>On, so bloom has bright values to work with</td></tr>
+<tr><td>Lighting</td><td>Additional Lights</td><td>Per Vertex</td></tr>
+<tr><td>Lighting</td><td>Additional Lights, Cast Shadows</td><td>Off</td></tr>
+<tr><td>Shadows</td><td>Soft Shadows</td><td>Off</td></tr>
+<tr><td>Shadows</td><td>Max Distance</td><td>15 to 25 m</td></tr>
+</tbody>
+</table>
+</div>
+<p>Do not leave Upscaling Filter on Automatic: the reference says it picks Nearest-Neighbor when integer scaling is possible, which gives a pixelated PS1 edge instead of a soft one. The main light is always per pixel in URP, so keep it dim, or set Main Light to None for interiors lit only by lamps. In the Lighting section, SH Evaluation Mode, shown after Show All Advanced Properties in the More menu, can be set to Per Vertex as well.</p>
+<h3 id="unity-materials">Unity step 3: materials</h3>
+<p>Use the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/materials-and-shaders/built-in/shaders-in-universalrp/reference/simple-lit-shader" rel="noopener">Simple Lit shader</a> instead of Lit. It skips the physically based reflections that make surfaces look modern, and its Specular Highlights option can be turned off for matte walls and fabric. If your models carry baked grime in vertex colours, you will need a shader that reads them: a short Shader Graph with a Vertex Color node multiplied into Base Color does it.</p>
+<h3 id="unity-fog-bloom">Unity step 4: fog and post-processing</h3>
+<ol>
+<li>Open Window, Rendering, Lighting, and in the Environment tab, Other Settings, tick Fog. Set Fog Mode to Linear with Start about 5 m and End about 40 m indoors, or Exponential Squared with a small Density outdoors (<a href="https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-reference/lighting-window" rel="noopener">Lighting window reference</a>).</li>
+<li>Add a Global Volume with a new profile. Add Bloom with Threshold around 0.9, Intensity 0.3 to 0.6 and Scatter 0.7; the <a href="https://docs.unity.com/en-us/engine/6000.0/manual/post-processing-and-full-screen-effects/urp/effect-list/bloom" rel="noopener">Bloom reference</a> notes that Intensity 0 means off.</li>
+<li>Add Film Grain with a low Intensity, and Color Adjustments with Saturation around -10 for a slightly faded image.</li>
+<li>Tick Post Processing on the Camera, or none of the Volume shows.</li>
+</ol>
+<h3 id="unity-turn-off">Unity step 5: what to turn off</h3>
+<p>Remove the Screen Space Ambient Occlusion Renderer Feature from the URP Renderer if your template added it. Leave Depth of Field, Motion Blur, Chromatic Aberration and Lens Distortion out of the Volume. Set Reflection Probes to a single baked probe, or none. Bake lighting with Mixed or Baked lights where the scene is static, and let only one or two real-time lights cast shadows.</p>
+<h3 id="unity-builtin">Unity: the Built-in Render Pipeline instead</h3>
+<p>The same ideas apply with different switches. In Edit, Project Settings, Quality, set Pixel Light Count to 0 or 1, so the remaining lights are computed per vertex, as described in <a href="https://docs.unity.com/en-us/engine/6000.0/manual/lighting-overview/lighting-light-sources/components/per-pixel-lights" rel="noopener">Per-pixel and per-vertex lights</a>. Set the Render Mode of small lights to Not Important to force them per vertex. For the reduced resolution, render the camera into a Render Texture of 768 x 432 with Filter Mode Bilinear and show it on a full-screen RawImage. Fog is in the same Lighting window; bloom comes from the Post Processing package.</p>
+</section>
+
+<section id="blender">
+<h2>Models in Blender</h2>
+<p>Triangle budgets per object, 256 to 512 px textures on Linear interpolation, smooth shading on round parts, ambient occlusion and lamp light baked into a colour attribute, an EEVEE preview and a GLB export that keeps the vertex colours: every step is in <a href="../ps2-style-blender/">PS2 style graphics in Blender</a>.</p>
 </section>
 
 <figure>
@@ -192,18 +222,19 @@
 </figure>
 
 <section id="next">
-<h2>Reference models to compare budgets</h2>
-<p>The images on this page are from our <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> pack (5.99 USD on itch.io when checked on 22 Dec 2026), which gives concrete numbers for this style: props from 124 to 3,816 triangles, textures mostly 256 px (512 px on large surfaces) with vertex-colour grime and ambient occlusion. A free sample of 6 models in GLB, FBX and OBJ is in its download list if you want to open them in your engine and compare. What to build with this look is covered in <a href="../ps2-style-horror/">PS2 style horror games</a>.</p>
+<h2>Test with a known scene</h2>
+<p>Settings are hard to judge on a cube. Build one room with real furniture, put a single warm lamp in it and walk through at the reduced resolution. You should see soft but readable textures, a pool of light that follows the vertices, fog swallowing the end of the corridor and a small halo around the lamp. If textures look crisp and shimmering, check the material filter and, in Godot, the mipmap bias first.</p>
+<p>The screenshots of finished rooms on this page are from our <a href="https://lowbitlab.itch.io/ps2-horror-apartment" rel="noopener">PS2 Horror Apartment</a> pack (5.99 USD on itch.io when checked on 22 Dec 2026), which gives concrete numbers for this style: props from 124 to 3,816 triangles, textures mostly 256 px (512 px on large surfaces) with vertex-colour grime and ambient occlusion. A free sample of 6 models in GLB, FBX and OBJ is in its download list if you want to open them in your engine and compare. What to build with this look is covered in <a href="../ps2-style-horror/">PS2 style horror games</a>.</p>
 </section>
 
 <section id="related">
 <h2>Related guides</h2>
 <ul>
-<li><a href="../ps2-style-graphics-godot/">PS2 style graphics in Godot: a step-by-step setup</a></li>
-<li><a href="../ps2-style-graphics-unity/">PS2 style graphics in Unity: URP and Built-in setup</a></li>
 <li><a href="../ps2-style-blender/">PS2 style graphics in Blender: models, textures and baking</a></li>
 <li><a href="../ps2-style-horror/">PS2 style horror games and the assets to make one</a></li>
 <li><a href="../make-a-ps1-game/">How to make a PS1 style game</a></li>
+<li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
+<li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
 </ul>
 </section>
 

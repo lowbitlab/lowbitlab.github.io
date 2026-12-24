@@ -3,21 +3,43 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PS1 horror game assets: low-poly hospital, monsters, sounds, VHS UI</title>
-<meta name="description" content="Everything for a PS1-style survival horror game: low-poly hospital, asylum and mansion packs, 12 rigged monsters, recorded horror sounds, analog horror UI, VHS overlays and a Godot 4 starter template.">
+<title>PS1 horror game assets: checklist, Godot 4 packs and what to check</title>
+<meta name="description" content="What a first PS1-style horror game needs: one modular place, props, pickups, a rigged monster, footsteps, door and ambience sounds, a pixel font and the screen look. How to judge a PSX horror pack, what to check for Godot 4, and our horror packs.">
 <link rel="canonical" href="https://lowbitlab.github.io/ps1-horror-assets/">
-<meta property="og:type" content="website">
+<meta property="og:type" content="article">
 <meta property="og:site_name" content="Lowbit Lab">
-<meta property="og:title" content="PS1 horror game assets">
-<meta property="og:description" content="Low-poly horror places, rigged monsters, recorded sounds, analog horror UI and VHS overlays for a PS1-style horror game.">
+<meta property="og:title" content="PS1 horror game assets: checklist, Godot 4 packs and what to check">
+<meta property="og:description" content="What a first PS1-style horror game needs: one modular place, props, pickups, a rigged monster, footsteps, door and ambience sounds, a pixel font and the screen look. How to judge a PSX horror pack, what to check for Godot 4, and our horror packs.">
 <meta property="og:url" content="https://lowbitlab.github.io/ps1-horror-assets/">
-<meta property="og:image" content="https://lowbitlab.github.io/free-ps1-assets/og-image.png">
+<meta property="og:image" content="https://img.itch.zone/aW1hZ2UvNTI1ODQ5OS8zMTU2NDg3OC5wbmc=/original/3TiC2t.png">
+<meta property="article:published_time" content="2026-12-04">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../guide.css">
 <script type="application/ld+json">
 {
  "@context": "https://schema.org",
  "@graph": [
+  {
+   "@type": "Article",
+   "headline": "PS1 horror game assets: what a first horror game needs",
+   "description": "What a first PS1-style horror game needs: one modular place, props, pickups, a rigged monster, footsteps, door and ambience sounds, a pixel font and the screen look. How to judge a PSX horror pack, what to check for Godot 4, and our horror packs.",
+   "image": "https://img.itch.zone/aW1hZ2UvNTI1ODQ5OS8zMTU2NDg3OC5wbmc=/original/3TiC2t.png",
+   "url": "https://lowbitlab.github.io/ps1-horror-assets/",
+   "mainEntityOfPage": "https://lowbitlab.github.io/ps1-horror-assets/",
+   "inLanguage": "en",
+   "datePublished": "2026-12-04",
+   "dateModified": "2026-12-24",
+   "author": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   },
+   "publisher": {
+    "@type": "Organization",
+    "name": "Lowbit Lab",
+    "url": "https://lowbitlab.github.io/"
+   }
+  },
   {
    "@type": "BreadcrumbList",
    "itemListElement": [
@@ -30,7 +52,7 @@
     {
      "@type": "ListItem",
      "position": 2,
-     "name": "PS1 horror game assets",
+     "name": "PS1 horror game assets: what a first horror game needs",
      "item": "https://lowbitlab.github.io/ps1-horror-assets/"
     }
    ]
@@ -41,93 +63,115 @@
 </head>
 <body>
 <main>
+<p class="back"><a href="../#guides">Lowbit Lab guides</a></p>
 <header>
-<h1>PS1 horror game assets</h1>
-<p class="lead">What you need for a PlayStation 1 style horror game, in the order you will need it: a place to walk through, someone to meet in it, sounds, a menu and a tape look over the picture. Last checked: <time datetime="2026-12-04">4 Dec 2026</time>.</p>
+<h1>PS1 horror game assets: what a first horror game needs</h1>
+<p class="answer">For a first PS1-style horror game you need one modular location, 30 to 60 props, a few pickups, one rigged monster with idle, walk and attack animations, footsteps per surface, door and ambience sounds, a pixel font and a low-resolution screen look. The checklist below says what to look for in each, with a free option for most lines, followed by what to check in a PSX horror pack for Godot 4.</p>
+<p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>.</p>
 </header>
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI1ODQ5OS8zMTU2NDg3OC5wbmc=/original/3TiC2t.png" width="1280" height="720" alt="Low-poly hospital corridor with green tiled walls, a gurney, a wheelchair and a yellow wet-floor sign, lit by ceiling lamps">
+<figcaption>One modular location is enough for a first horror game: a hospital corridor from PSX Abandoned Hospital.</figcaption>
+</figure>
 
-<section id="short">
-<h2>The short answer</h2>
+<section id="checklist">
+<h2>The checklist</h2>
+<p>This is the list we would hand to someone starting a short first-person horror game of 15 to 30 minutes. Quantities are a scope suggestion, not a rule.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Need</th><th>For a first game</th><th>Look for</th><th>Free option</th></tr></thead>
+<tbody>
+<tr><td>A place</td><td>One building: modular walls, floors, doors and stairs on one grid</td><td>Pieces that snap on a 2 or 4 m grid, real-world scale in metres</td><td><a href="https://kaylousberg.itch.io/halloween-bits" rel="noopener">KayKit Halloween Bits</a>: a graveyard set of 60+ models, CC0 (not PS1-style; retexture it)</td></tr>
+<tr><td>Props</td><td>30 to 60 objects that make rooms believable: beds, shelves, boxes, lamps, papers</td><td>The same texture size and filter as the walls</td><td><a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a>: 55 PS1-style props</td></tr>
+<tr><td>Pickups</td><td>Keys, notes, a battery or fuel, one healing item</td><td>Separate models with a clear silhouette, and an inventory icon for each</td><td>Model them as simple boxes and cylinders; pickups can be tiny</td></tr>
+<tr><td>A threat</td><td>One monster, maybe a second one late in the game</td><td>A rig with idle, walk and attack animations; 500 to 1,000 triangles</td><td><a href="https://lowbitlab.itch.io/free-psx-horror-npcs-sampler" rel="noopener">Free PSX Horror NPCs Sampler</a>: 6 rigged characters</td></tr>
+<tr><td>Footsteps</td><td>Every floor the player walks on, 4 takes or more per surface</td><td>Takes levelled to the same loudness</td><td>Our <a href="../footstep-sounds/">footstep guide</a> shows how to switch them per floor</td></tr>
+<tr><td>Doors and locks</td><td>Open, close, locked rattle, key unlock</td><td>Recorded sounds if you want realism, listed one by one</td><td>CC0 recordings, if you edit them yourself</td></tr>
+<tr><td>Ambience</td><td>One loop per area, a few stingers for scares</td><td>Seamless loops, quiet enough to sit under everything</td><td>See our <a href="../horror-sound-effects-license/">guide to horror sound licences</a></td></tr>
+<tr><td>Interface</td><td>A pixel font, an inventory screen, a note reader</td><td>A font that stays sharp at 320 x 240</td><td>Use one bitmap font for everything</td></tr>
+<tr><td>Screen look</td><td>Low resolution, fewer colours, dither, fog; maybe a VHS layer</td><td>Settings you can change in a menu</td><td>The free <a href="https://github.com/lowbitlab/godot-ps1-look" rel="noopener">Lowbit PS1 Look add-on</a> for Godot 4</td></tr>
+</tbody>
+</table>
+</div>
+<p>You do not need a player model in first person, a large outdoor map, many enemy types or a full soundtrack. A first game that is short and finished is worth more than a big one that is not.</p>
+</section>
+
+<section id="judge">
+<h2>How to judge a PSX horror pack before you buy it</h2>
+<p>Most PSX horror assets on itch.io look similar in a cover image. The page and the download list tell you more:</p>
 <ul>
-<li>You want to try our style first: the <a href="#free">free samplers</a>.</li>
-<li>You want a first playable horror scene: the <a href="#kit">PS1 Horror Game Kit</a>, seven packs in one purchase.</li>
-<li>You need many horror places: the <a href="#places">horror 3D bundle</a> with 14 packs.</li>
-<li>You are making the game in Godot 4: the <a href="#template">Survival Horror Starter Template</a>.</li>
+<li>The page says how many models or sounds there are, and shows most of them, not only one staged scene.</li>
+<li>Texture sizes are stated (64, 128 or 256 px) and match the other packs you use. Mixing a 512 px pack with 64 px packs is the quickest way to lose the PS1 look.</li>
+<li>Triangle counts are given, at least for characters.</li>
+<li>Formats fit your engine: GLB for Godot, FBX for Unity and Unreal, plus OBJ as a fallback.</li>
+<li>Models are at real-world scale, so a door is about 2 m tall when you import it.</li>
+<li>The licence is written on the page in plain words: can you use it in a game you sell, and must you credit the author?</li>
+<li>For sound, listen to the preview in your own mix and read the page for how the sounds were made; our <a href="../horror-sound-effects-license/">guide to horror sound licences</a> lists what else to check.</li>
 </ul>
-<p>Prices change during store events, so the current price is always the one on itch.io.</p>
-</section>
-
-<section id="free">
-<h2>Free first</h2>
-<dl>
-<dt><a href="https://lowbitlab.itch.io/free-psx-horror-npcs-sampler" rel="noopener">Free PSX Horror NPCs Sampler</a></dt><dd>6 rigged, animated low-poly PS1 horror characters with idle, walk and attack. GLB, FBX, OBJ.</dd>
-<dt><a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a></dt><dd>Free samples from every Lowbit Lab PS1 pack: 55 low-poly props, textures, a skybox and a Godot 4 shader.</dd>
-</dl>
-</section>
-
-<section id="kit">
-<h2>PS1 Horror Game Kit</h2>
-<p>Seven packs for a first playable horror scene: the Abandoned Hospital (86 models), Horror Asylum Props (70 models), Horror NPCs &amp; Monsters (12 rigged characters), Horror SFX (200 sounds), the Analog Horror UI Kit, VHS &amp; Camcorder Overlays (61 overlays) and Pixel Fonts. Each pack keeps its own page and files.</p>
-<p><a href="https://itch.io/s/223862" rel="noopener">See the PS1 Horror Game Kit on itch.io</a></p>
-</section>
-
-<section id="places">
-<h2>Places to get lost in</h2>
-<p>Every 3D pack ships GLB, FBX and OBJ files at real-world scale, with small dithered textures and import notes for Unity, Godot 4 and Unreal.</p>
-<dl>
-<dt><a href="https://lowbitlab.itch.io/psx-abandoned-hospital" rel="noopener">PSX Abandoned Hospital</a></dt><dd>86 models: modular wards and corridors, beds, gurneys, surgery, morgue.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-victorian-mansion" rel="noopener">PSX Haunted Victorian Mansion</a></dt><dd>90 models: modular rooms, furniture and spooky props.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-cabin-in-the-woods-cult" rel="noopener">PSX Cabin in the Woods &amp; Cult</a></dt><dd>90 models: log cabin, ritual circle, altar, candles, forest, campfire and an old truck.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-church-graveyard" rel="noopener">PSX Church &amp; Graveyard</a></dt><dd>90 models: an old stone church, tombstones, crypts, pews and candles.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-research-lab" rel="noopener">PSX Underground Research Lab</a></dt><dd>90 models for sci-fi horror: modular facility, cryo pods, specimens, terminals.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-night-watch-security-office" rel="noopener">PSX Night Watch</a></dt><dd>130 models: guard office with a 9-screen CCTV wall, lobby, server room, gatehouse and a demo level.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-backrooms" rel="noopener">PSX Backrooms Levels Kit</a></dt><dd>118 models: yellow rooms, pool rooms, office and maintenance levels.</dd>
-</dl>
-<p>The <a href="https://itch.io/s/215057" rel="noopener">PSX Horror 3D bundle</a> groups 14 horror packs, among them the hospital, asylum, mansion, cabin, church, research lab, prison, sewers, bunker, the Backrooms kit, the weapons and pickups and the 12 monsters.</p>
 </section>
 
 <section id="characters">
-<h2>Someone to meet</h2>
-<dl>
-<dt><a href="https://lowbitlab.itch.io/psx-horror-npcs-monsters" rel="noopener">PSX Horror NPCs &amp; Monsters</a></dt><dd>12 rigged characters with idle, walk and attack animations: a zombie, a crawler, an undead dog, a nurse, a surgeon, a cultist, a mannequin, a porcelain doll and more.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-weapons-pickups" rel="noopener">PSX Survival Horror Weapons &amp; Pickups</a></dt><dd>70 models: guns, melee, ammo, healing, keys and puzzle items, each with a 128 px icon.</dd>
-</dl>
+<h2>Monsters: what to check in the rig</h2>
+<figure>
+<img src="https://img.itch.zone/aW1hZ2UvNTI2NTM0Ni8zMjk0NDA3Mi5wbmc=/original/pspx2x.png" width="1920" height="1080" alt="Twelve low-poly horror characters standing in a row, including a dog, a zombie, a nurse, a hooded figure, a surgeon and a porcelain doll">
+<figcaption>Twelve rigged characters from PSX Horror NPCs &amp; Monsters, posed from their own animations.</figcaption>
+</figure>
+<p>A monster for a first game needs three animations: idle, walk and attack. Walk should be in place, so your code moves the character and the feet do not slide. Check the bone count if you target the web or old hardware, and check that the texture is one small atlas per character so it matches your props. The traits of a PS1 character, with triangle counts and a gallery, are in <a href="../ps1-style-characters/">PS1 style character models</a>.</p>
 </section>
 
-<section id="sound">
-<h2>Sound</h2>
-<dl>
-<dt><a href="https://lowbitlab.itch.io/psx-horror-sfx" rel="noopener">PSX Horror SFX</a></dt><dd>200 PS1-style horror sounds: doors, footsteps, monsters, menu blips, pickups, weapons and 14 loops. WAV, OGG and lo-fi versions.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-horror-doors-locks" rel="noopener">PSX Horror Doors &amp; Locks</a></dt><dd>85 real recorded door, key and lock sounds: 82 one-shots and 3 creak loops.</dd>
-<dt><a href="https://lowbitlab.itch.io/psx-horror-items-ui" rel="noopener">PSX Horror Items &amp; UI</a></dt><dd>108 real recorded pickup, inventory, note, typewriter save and menu sounds.</dd>
-<dt><a href="https://lowbitlab.itch.io/horror-ambience-sfx" rel="noopener">Horror Ambience &amp; SFX</a></dt><dd>20 seamless dark ambience loops and 90 one-shots: stingers, creaks, whispers, growls, static.</dd>
-</dl>
-<iframe class="itch-widget" style="display:block;width:100%;max-width:552px;height:167px;border:0;margin:1rem 0 0" src="https://itch.io/embed/5265959?linkback=true&amp;dark=true" width="552" height="167" frameborder="0" loading="lazy" title="PSX Horror SFX on itch.io"><a href="https://lowbitlab.itch.io/psx-horror-sfx">PSX Horror SFX by Lowbit Lab</a></iframe>
+<section id="godot">
+<h2>A PSX horror 3D asset pack for Godot 4: what to check</h2>
+<p>Any GLB model opens in Godot 4, so most PSX horror packs work there. What differs is how much is already set up for you. There are three kinds of product:</p>
+<ul>
+<li>A template: a small playable game with a player, doors, keys, notes and an enemy, which you open, play and then change. Check the Godot version on the page first; a project saved in a newer Godot may not open in an older one.</li>
+<li>A kit or shader pack: the PS1 rendering and a few building blocks, with the game design left to you.</li>
+<li>A model pack: the place, props and monsters as GLB files. Look for real-world scale, one small texture size across the pack, and a note on the import settings.</li>
+</ul>
+<p>For the look itself you do not need to buy anything: the settings and a shader are in our guide to <a href="../godot-ps1-graphics/">PS1 style graphics in Godot 4</a>. Our own Godot options are the <a href="https://lowbitlab.itch.io/psx-horror-game-template-v2" rel="noopener">PSX Horror Game Template v2</a>, a first-person survival horror project with two demo chapters, the <a href="https://lowbitlab.itch.io/psx-shader-kit-godot" rel="noopener">PSX Retro Shader Kit for Godot 4</a> and the free <a href="https://github.com/lowbitlab/godot-ps1-look" rel="noopener">Lowbit PS1 Look add-on</a> (MIT licence). Every Lowbit Lab 3D pack ships GLB, FBX and OBJ files at real-world scale with a README that gives the Godot 4 import settings; set the material filter to Nearest after import.</p>
 </section>
 
-<section id="screen">
-<h2>Menus and the tape look</h2>
-<dl>
-<dt><a href="https://lowbitlab.itch.io/analog-horror-ui-kit" rel="noopener">Analog Horror UI Kit</a></dt><dd>VCR blue-screen menus, broadcast cards, 63 nine-slice UI parts, 30 icons and 8 tape transitions.</dd>
-<dt><a href="https://lowbitlab.itch.io/vhs-camcorder-overlays" rel="noopener">VHS &amp; Camcorder Overlays</a></dt><dd>61 transparent overlays: REC HUD, VCR on-screen display, tracking, static, blue screens and glitch cuts. PNG and WEBM.</dd>
-<dt><a href="https://lowbitlab.itch.io/crt-vhs-screen-shader" rel="noopener">CRT &amp; VHS Screen Shader for Godot 4</a></dt><dd>8 presets and 16 switchable effects, with a Unity URP version.</dd>
-</dl>
+<section id="ours">
+<h2>Our horror packs</h2>
+<p>Counts below are from the pack pages read on 4 Dec 2026; the current price of each is on its itch.io page.</p>
+<p>The <a href="https://itch.io/s/223862" rel="noopener">PS1 Horror Game Kit</a> groups seven packs for a first playable horror scene: the Abandoned Hospital (86 models), Horror Asylum Props (70 models), Horror NPCs &amp; Monsters (12 rigged characters), Horror SFX (200 sounds), the Analog Horror UI Kit, VHS &amp; Camcorder Overlays (61 overlays) and Pixel Fonts. The <a href="https://itch.io/s/215057" rel="noopener">PSX Horror 3D bundle</a> groups 14 horror packs. The <a href="../bundles/">bundle guide</a> compares the larger bundles.</p>
+<h3>Places</h3>
+<ul>
+<li><a href="https://lowbitlab.itch.io/psx-abandoned-hospital" rel="noopener">PSX Abandoned Hospital</a>: 86 models, modular wards and corridors, beds, gurneys, surgery, morgue.</li>
+<li><a href="https://lowbitlab.itch.io/psx-victorian-mansion" rel="noopener">PSX Haunted Victorian Mansion</a>: 90 models, modular rooms, furniture and props.</li>
+<li><a href="https://lowbitlab.itch.io/psx-cabin-in-the-woods-cult" rel="noopener">PSX Cabin in the Woods &amp; Cult</a>: 90 models, log cabin, ritual circle, forest and an old truck.</li>
+<li><a href="https://lowbitlab.itch.io/psx-church-graveyard" rel="noopener">PSX Church &amp; Graveyard</a>: 90 models, stone church, tombstones, crypts, pews.</li>
+<li><a href="https://lowbitlab.itch.io/psx-research-lab" rel="noopener">PSX Underground Research Lab</a>: 90 models for sci-fi horror.</li>
+<li><a href="https://lowbitlab.itch.io/psx-night-watch-security-office" rel="noopener">PSX Night Watch</a>: 130 models, a guard office with a CCTV wall, lobby, server room and gatehouse.</li>
+<li><a href="https://lowbitlab.itch.io/psx-backrooms" rel="noopener">PSX Backrooms Levels Kit</a>: 118 models; the <a href="../backrooms-liminal-assets/">Backrooms guide</a> shows how to build Level 0 with it.</li>
+</ul>
+<h3>Characters and items</h3>
+<ul>
+<li><a href="https://lowbitlab.itch.io/psx-horror-npcs-monsters" rel="noopener">PSX Horror NPCs &amp; Monsters</a>: 12 rigged characters with idle, walk and attack animations.</li>
+<li><a href="https://lowbitlab.itch.io/psx-weapons-pickups" rel="noopener">PSX Survival Horror Weapons &amp; Pickups</a>: 70 models with a 128 px icon each.</li>
+</ul>
+<h3>Sound, menus and the tape look</h3>
+<ul>
+<li><a href="https://lowbitlab.itch.io/psx-horror-sfx" rel="noopener">PSX Horror SFX</a>: 200 sounds, among them doors, footsteps, monsters, menu blips and 14 loops.</li>
+<li><a href="https://lowbitlab.itch.io/psx-horror-doors-locks" rel="noopener">PSX Horror Doors &amp; Locks</a>, <a href="https://lowbitlab.itch.io/psx-horror-items-ui" rel="noopener">PSX Horror Items &amp; UI</a> and <a href="https://lowbitlab.itch.io/horror-ambience-sfx" rel="noopener">Horror Ambience &amp; SFX</a> for doors, pickups, menus and ambience loops.</li>
+<li><a href="https://lowbitlab.itch.io/analog-horror-ui-kit" rel="noopener">Analog Horror UI Kit</a> and <a href="https://lowbitlab.itch.io/vhs-camcorder-overlays" rel="noopener">VHS &amp; Camcorder Overlays</a> for menus and a tape look; to build that look yourself, see <a href="../vhs-crt-effect/">how to make a VHS effect and a CRT shader</a>.</li>
+</ul>
+<p>Start with the two free samplers in the checklist to see if the style fits. Next step: <a href="../make-a-horror-game/">how to make a horror game, step by step</a>.</p>
 </section>
 
-<section id="template">
-<h2>Godot 4: Survival Horror Starter Template</h2>
-<p>A first-person PS1 horror starter project with inventory, keys and doors, notes, saves, a flashlight and a stalker AI. More Godot tools, including a free PS1 look add-on, are on our <a href="../godot-ps1-assets/">PS1-style assets for Godot 4</a> page.</p>
-<p><a href="https://lowbitlab.itch.io/psx-horror-template-godot" rel="noopener">See the template on itch.io</a></p>
+<section id="related">
+<h2>Related guides</h2>
+<ul>
+<li><a href="../make-a-horror-game/">How to make a horror game in Godot or Unity, step by step</a></li>
+<li><a href="../horror-sound-effects-license/">Horror sound effects you can use in a commercial game</a></li>
+<li><a href="../footstep-sounds/">Footstep sounds per surface in Godot, Unity and UE5</a></li>
+<li><a href="../puppet-combo-style/">Puppet Combo style: how to make a VHS-era PS1 horror game</a></li>
+<li><a href="../ps2-style-horror/">PS2 style horror games and the assets to make one</a></li>
+<li><a href="../ps1-sound-effects/">PS1-style sound effects: what makes them sound PS1</a></li>
+</ul>
 </section>
-
-<section id="more">
-<h2>Need more than horror?</h2>
-<p>The PSX 3D Mega Bundle has every Lowbit Lab PS1 3D pack in one download, and future 3D packs are added to it for free. The <a href="../bundles/">bundle guide</a> compares it with the other bundles.</p>
-<iframe class="itch-widget" style="display:block;width:100%;max-width:552px;height:167px;border:0;margin:1rem 0 0" src="https://itch.io/embed/5242933?linkback=true&amp;dark=true" width="552" height="167" frameborder="0" loading="lazy" title="PSX 3D Mega Bundle on itch.io"><a href="https://lowbitlab.itch.io/psx-3d-mega-bundle">PSX 3D Mega Bundle by Lowbit Lab</a></iframe>
-</section>
-
 <footer>
-<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>.</p>
+<p>Lowbit Lab makes PS1-style low-poly assets for indie games. <a href="https://lowbitlab.itch.io/" rel="noopener">All packs on itch.io</a>. <a href="../#guides">All guides</a>.</p>
 </footer>
 </main>
 </body>

@@ -28,7 +28,7 @@
    "mainEntityOfPage": "https://lowbitlab.github.io/make-a-ps1-game/",
    "inLanguage": "en",
    "datePublished": "2026-12-11",
-   "dateModified": "2026-12-11",
+   "dateModified": "2026-12-24",
    "author": {
     "@type": "Organization",
     "name": "Lowbit Lab",
@@ -93,24 +93,6 @@
    ]
   },
   {
-   "@type": "Product",
-   "name": "PSX 3D Mega Bundle",
-   "description": "Every Lowbit Lab PS1-style low-poly 3D pack in one download (63 PS1 + 3 PS2 packs, 6,733 models on 18 Dec 2026), GLB, FBX, OBJ and Blender files.",
-   "image": "https://img.itch.zone/aW1nLzMzMDUyODIxLnBuZw==/original/zrJGkS.png",
-   "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
-   "brand": {
-    "@type": "Brand",
-    "name": "Lowbit Lab"
-   },
-   "offers": {
-    "@type": "Offer",
-    "url": "https://lowbitlab.itch.io/psx-3d-mega-bundle",
-    "price": "39.99",
-    "priceCurrency": "USD",
-    "availability": "https://schema.org/InStock"
-   }
-  },
-  {
    "@type": "BreadcrumbList",
    "itemListElement": [
     {
@@ -138,6 +120,7 @@
 <h1>How to make a PS1 style game</h1>
 <p class="answer">To make a PS1-style game, render at a low resolution such as 320 x 240, use small textures (64 to 256 px) with nearest filtering and reduced colours with dithering, keep models to a few hundred triangles, and hide the distance with fog. Vertex snapping and affine texture warping imitate the original hardware too, but they are optional: resolution, texture size, colour depth and fog do most of the work.</p>
 <p class="lead">Last checked: <time datetime="2026-12-11">11 Dec 2026</time>. Prices and licences on this page are the ones we read on the linked pages that day.</p>
+<p class="lead">Last updated: <time datetime="2026-12-24">24 December 2026</time>, with measured renders of one test room.</p>
 </header>
 
 <figure>
@@ -184,6 +167,60 @@
 </div>
 </section>
 
+<section id="measured">
+<h2>Measured: resolution, texture size and triangles in one test room</h2>
+<p>To put numbers on the settings above, we built one small test room in Blender 5.3.1 with a Python script and rendered it with Cycles, changing one thing at a time. The room is 6 x 6 x 3 m, with a brick wall 3.3 m in front of the camera, a tiled floor, two crates and five barrels; 348 triangles in all. Every texture repeats once per 2 m and uses Closest (nearest) filtering; the pixel filter is set to 0.01 so there is no anti-aliasing, as on the console. The script, the textures and the scene are in our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">test kit</a> (52 KB), so you can repeat every number.</p>
+<h3 id="measured-resolution">The same view at three resolutions</h3>
+<figure>
+<img class="px" src="../img/measured/crop-320.png" width="160" height="120" loading="lazy" alt="Crop of the test room at 320 by 240: the brick wall, two crates and barrels drawn with large, blocky pixels">
+<figcaption>320 x 240: the same quarter of the frame, enlarged with square pixels.</figcaption>
+</figure>
+<figure>
+<img class="px" src="../img/measured/crop-640.png" width="320" height="240" loading="lazy" alt="The same crop at 640 by 480: bricks and wood grain readable, edges still stepped">
+<figcaption>640 x 480.</figcaption>
+</figure>
+<figure>
+<img src="../img/measured/crop-1280.jpg" width="640" height="480" loading="lazy" alt="The same crop at 1280 by 960: the texture pixels themselves are now larger than the screen pixels, so the textures look blocky while the edges look clean">
+<figcaption>1280 x 960: now each texture pixel covers several screen pixels, so the textures look blocky but the edges do not.</figcaption>
+</figure>
+<p>The PS1 look needs both: blocky edges from the low screen resolution and blocky texels from the small textures. At high resolution you keep only the second, which is why a PS1-style game rendered at 1080p reads as "low-poly", not as "PS1".</p>
+<h3 id="measured-texels">How big a texture can be before it stops showing</h3>
+<p>Projecting the wall into the camera gives the width in pixels of one 2 m repeat of the texture. Texels per pixel is the texture width divided by that number. Above about 1, texels are skipped and the extra detail is lost.</p>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Screen</th><th>2 m of wall on screen</th><th>64 px texture</th><th>128 px texture</th><th>256 px texture</th></tr></thead>
+<tbody>
+<tr><td>320 x 240</td><td>76 px</td><td>0.84 texels per pixel</td><td>1.68</td><td>3.37</td></tr>
+<tr><td>640 x 480</td><td>152 px</td><td>0.42</td><td>0.84</td><td>1.68</td></tr>
+<tr><td>1280 x 960</td><td>304 px</td><td>0.21</td><td>0.42</td><td>0.84</td></tr>
+</tbody>
+</table>
+</div>
+<figure>
+<img class="px" src="../img/measured/room-320-tex64.png" width="320" height="240" loading="lazy" alt="The whole test room at 320 by 240 with 64 pixel textures: brick wall, plaster side walls, crates, five barrels and a checkered floor">
+<figcaption>320 x 240 with 64 px textures. With 128 or 256 px textures the render at this resolution looks almost the same; with 32 px textures the bricks blur into blocks.</figcaption>
+</figure>
+<p>So at 320 x 240, with walls a few metres away, 64 px per 2 m of wall is enough, and 128 px is the useful maximum for things the player walks up to. Bigger textures cost video memory and show nothing. Our <a href="../ps1-textures/">PS1 texture guide</a> measures what each size and colour depth costs.</p>
+<h3 id="measured-triangles">How many sides a round object needs</h3>
+<figure>
+<img class="px" src="../img/measured/barrels-320x240.png" width="320" height="240" loading="lazy" alt="Five wooden barrels in a row at 320 by 240: the first is visibly six-sided, the second eight-sided, the last three look round">
+<figcaption>Barrels with 6, 8, 12, 16 and 32 sides, left to right, at 320 x 240. Each is about 47 pixels wide.</figcaption>
+</figure>
+<div class="table-wrap">
+<table>
+<thead><tr><th>Sides</th><th>Triangles</th><th>Largest gap between outline and true circle, at 47 px wide</th></tr></thead>
+<tbody>
+<tr><td>6</td><td>20</td><td>3.1 px</td></tr>
+<tr><td>8</td><td>28</td><td>1.8 px</td></tr>
+<tr><td>12</td><td>44</td><td>0.8 px</td></tr>
+<tr><td>16</td><td>60</td><td>0.45 px</td></tr>
+<tr><td>32</td><td>124</td><td>0.11 px</td></tr>
+</tbody>
+</table>
+</div>
+<p>Triangles are counted in Blender after triangulation, caps included. The gap is the sagitta of one side, r x (1 - cos(180&deg; / sides)), with r = 23.4 px. Below one pixel the extra sides cannot show, so at this size 12 sides is the most a barrel needs, and 8 sides keeps a visible PS1 facet. Fewer, larger triangles also make per-vertex light blockier, which is part of the look.</p>
+</section>
+
 <section id="steps">
 <h2>How to make a PS1 style game, step by step</h2>
 <ol>
@@ -193,10 +230,10 @@
 <li>Model with a budget. Decide on a triangle budget and a texture size per object and keep the same texel density everywhere, so a cup and a wall have pixels of the same size.</li>
 <li>Light per vertex or bake the light into vertex colours. Avoid real-time soft shadows, screen-space ambient occlusion and bloom; they did not exist on the hardware and they read as modern.</li>
 <li>Add fog that matches your mood colour and ends where your level ends.</li>
-<li>Reduce the colours to 15-bit and add ordered dithering, either on each material or on the final image.</li>
+<li>Reduce the colours to 15-bit and add ordered dithering, either on each material or on the final image. For textures, the <a href="../ps1-texture-converter/">PS1 texture converter</a> does it in your browser and shows the memory each one would take on the console.</li>
 <li>Decide how much wobble you want (next section).</li>
 <li>Use a pixel font for the interface at the same internal resolution as the 3D scene.</li>
-<li>Treat the sound the same way: short effects, a low-pass filter or a lower sample rate, and some room reverb.</li>
+<li>Treat the sound the same way: short effects, a low-pass filter or a lower sample rate, and some room reverb. <a href="../ps1-sound-effects/">PS1-style sound effects</a> explains what makes a sound PS1, and <a href="../retro-car-engine-sounds/">retro engine sounds</a> shows how to pitch a vehicle loop with speed.</li>
 </ol>
 </section>
 
@@ -222,12 +259,21 @@
 <li>Bloom, motion blur, depth of field and lens flares.</li>
 <li>Smooth normals and high-poly bevels on objects that should read as boxes.</li>
 <li>A crisp 48 kHz stereo sound bed under chunky visuals: process the sound too.</li>
+<li>A generated "PS1 graphics" picture used as the target or the store image: it shows no real mesh, texture size or resolution. See <a href="../avoid-the-ai-look/#ps1-prompt">why a PS1 graphics prompt gives a picture, not a game asset</a>.</li>
 </ul>
 </section>
 
 <section id="assets">
-<h2>Testing the look with ready-made models</h2>
-<p>If you want to try these settings before modelling anything, our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 low-poly props with small textures made for nearest filtering, free for commercial games. When you need whole locations, the <a href="https://lowbitlab.itch.io/psx-3d-mega-bundle" rel="noopener">PSX 3D Mega Bundle</a> (39.99 USD on itch.io when checked on 18 Dec 2026) has all of our PS1 3D packs. For free models from other creators, see our <a href="../free-ps1-assets/">checked list of free PS1-style assets</a>, and the <a href="../ps1ify/">PS1-ifier</a> shows any image or model with these settings in your browser.</p>
+<h2>PS1 style assets: what to check before you use them</h2>
+<p>Whether the models are free or paid, the same few things decide whether they will look PS1 in your game:</p>
+<ul>
+<li>Texture size: 64 to 128 px, the same across the set. Mixing a 512 px pack with 64 px walls breaks the look first.</li>
+<li>Triangle counts in the tens to a few hundred per prop, and flat faces rather than smoothed bevels.</li>
+<li>Real-world scale in metres, so a door is about 2 m tall when you import it.</li>
+<li>GLB or FBX files, with a note on the import settings for your engine.</li>
+<li>A licence written on the page in plain words: our guide to <a href="../asset-licenses/">CC0, CC BY and royalty-free</a> explains what each allows.</li>
+</ul>
+<p>To try these settings before modelling anything, our <a href="https://lowbitlab.itch.io/free-psx-starter-pack" rel="noopener">Free PSX Starter Pack</a> has 55 low-poly props with small textures made for nearest filtering, free for commercial games, and our CC0 <a href="../files/lowbit-ps1-house-kit-cc0.zip">house and living room test kit</a> has the 13 pieces measured on <a href="../psx-style-houses/">the PSX house page</a>. When you need whole locations, the <a href="https://lowbitlab.itch.io/psx-3d-mega-bundle" rel="noopener">PSX 3D Mega Bundle</a> has all of our PS1 3D packs; its current price is on its itch.io page. For free models from other creators, see our <a href="../free-ps1-assets/">checked list of free PS1-style assets</a>, and the <a href="../ps1ify/">PS1-ifier</a> shows any image or model with these settings in your browser.</p>
 </section>
 
 <section id="related">
@@ -235,7 +281,6 @@
 <ul>
 <li><a href="../godot-ps1-graphics/">How to make PS1 style graphics in Godot 4</a></li>
 <li><a href="../unity-ps1-graphics/">How to make PS1 graphics in Unity</a></li>
-<li><a href="../avoid-the-ai-look/">How to make a game that doesn&#x27;t look AI-made</a></li>
 <li><a href="../blender-ps1-style/">How to make PS1 style graphics in Blender</a></li>
 <li><a href="../ps1-textures/">PS1 texture size and how to make PSX style textures</a></li>
 <li><a href="../ps1-style-characters/">PS1 style character models: traits and a gallery</a></li>
